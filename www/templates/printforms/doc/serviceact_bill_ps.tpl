@@ -16,11 +16,7 @@
 <text>Тел. {{phone}}</text>    
 <text> {{customer_name}}</text>    
 
-    {{#isdevice}}
-<text>Прийнято від клієнта:</text>       
-<text>{{device}}</text>       
-<text>с/н {{serial}}</text>       
-    {{/isdevice}}
+ 
     {{#iswork}}
 <text>Роботи:</text>       
     {{#slist}}

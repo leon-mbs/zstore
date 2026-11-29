@@ -31,6 +31,8 @@ class SerList extends \App\Pages\Base
     private $_doc = null;
     public $_serlist = [];
     public $_itemlist = [];
+    public $_fllist = [];
+    public $_stlist = [];
 
     /**
      *
@@ -56,7 +58,7 @@ class SerList extends \App\Pages\Base
         $doclist->setPageSize(H::getPG());
 
         $this->add(new Panel("statuspan"))->setVisible(false);
-
+     
         $this->statuspan->add(new Form('statusform'));
 
         $this->statuspan->statusform->add(new SubmitButton('bpos'))->onClick($this, 'statusOnSubmit');
@@ -77,6 +79,7 @@ class SerList extends \App\Pages\Base
 
         $this->listpan->doclist->Reload();
         $this->listpan->add(new ClickLink('csv', $this, 'oncsv'));
+        $this->listpan->add(new ClickLink('options', $this, 'onoptions'));
 
         $this->add(new Panel("editpan"))->setVisible(false);
         $this->editpan->add(new Label('etotal'));
@@ -111,7 +114,23 @@ class SerList extends \App\Pages\Base
         $this->paydolg->add(new TextInput('pbsum'));
         $this->paydolg->add(new DropDownChoice('pbpay', \App\Entity\MoneyFund::getList() ));
         
+        $this->add(new Panel("optiontpan"))->setVisible(false);
+        $this->optiontpan->add(new ClickLink('optsave'))->onClick($this, 'saveoptions');
+        $this->optiontpan->add(new ClickLink('optcancel'))->onClick($this, 'canceloptions');
+        $form=$this->optiontpan->add(new Form("cfieldform")) ;
+        $form->add(new TextInput('fcode')) ;
+        $form->add(new TextInput('fname')) ;
+        $form->add(new SubmitButton('fadd'))->onClick($this, 'faddOnClick') ;
+        $this->optiontpan->add(new DataView('fllist', new ArrayDataSource($this, "_fllist"), $this, 'fllistOnRow'));
+         
         
+        $form=$this->optiontpan->add(new Form("cstatusform")) ;
+        $form->add(new TextInput('scode')) ;
+        $form->add(new TextInput('sname')) ;
+        $form->add(new SubmitButton('sadd'))->onClick($this, 'saddOnClick') ;
+        $this->optiontpan->add(new DataView('stlist', new ArrayDataSource($this, "_stlist"), $this, 'stlistOnRow'));
+     
+      
     }
 
     public function filterOnSubmit($sender) {
@@ -625,6 +644,7 @@ class SerList extends \App\Pages\Base
 
     }
 
+
     public function oncsv($sender) {
         $list = $this->listpan->doclist->getDataSource()->getItems(-1, -1, 'document_id');
 
@@ -722,6 +742,91 @@ class SerList extends \App\Pages\Base
     }
      
 
+    public function onoptions($sender) {
+        
+       $this->listpan->setVisible(false);  
+       $this->statuspan->setVisible(false);  
+       $this->editpan->setVisible(false);  
+       $this->optiontpan->setVisible(true);  
+       
+       $sercustom =System::getOptions('sercustom') ;
+       if(is_array($sercustom) && count($sercustom)==2) {
+           $this->_fllist = $sercustom['fllist'];
+           $this->_stlist = $sercustom['stlist'];
+       }
+       $this->optiontpan->fllist->Reload();    
+       $this->optiontpan->stlist->Reload();  
+         
+    } 
+    
+    public function faddOnClick($sender) {  
+         $form=$this->optiontpan->cfieldform ;
+         $code=$form->fcode->getText();
+         $name=$form->fname->getText();
+      
+         $r= new \app\DataItem()  ;
+         $r->code = $code;
+         $r->name = $name;
+         $r->val = "";
+         $this->_fllist[$code]= $r;
+         $this->optiontpan->fllist->Reload();          
+         $form->clean();
+    }
+    public function fllistOnRow($row) {  
+        $r = $row->getDataItem();
+        $row->add(new Label('frcode', $r->code));
+        $row->add(new Label('frname', $r->name));
+        $row->add(new ClickLink('fdel'))->onClick($this, 'frdelOnClick');
+        
+    }
+    public function frdelOnClick($sender) {  
+        $r = $sender->owner->getDataItem();
+        unset($this->_fllist[$r->code] );
+        $this->optiontpan->fllist->Reload();      
+    }
+  
+    public function saddOnClick($sender) {  
+         $form=$this->optiontpan->cstatusform ;
+         $code=$form->scode->getText();
+         $name=$form->sname->getText();
+      
+         $r= new \app\DataItem()  ;
+         $r->code = $code;
+         $r->name = $name;
+         $this->_stlist[$code]= $r;
+         $this->optiontpan->stlist->Reload();          
+         $form->clean();
+        
+    }
+    public function stlistOnRow($row) {  
+        $r = $row->getDataItem();
+        $row->add(new Label('srcode', $r->code));
+        $row->add(new Label('srname', $r->name));
+        $row->add(new ClickLink('sdel'))->onClick($this, 'srdelOnClick');
+       
+    }
+    public function srdelOnClick($sender) {  
+        $r = $sender->owner->getDataItem();
+        unset($this->_stlist[$r->code] );
+        $this->optiontpan->stlist->Reload();      
+       
+    }
+    
+    public function saveoptions($sender) {
+
+       System::setOptions('sercustom',['fllist'=>$this->_fllist ,'stlist'=>$this->_stlist ]) ;
+ 
+
+       $this->listpan->setVisible(true);  
+       $this->optiontpan->setVisible(false);  
+        
+    }        
+  
+    public function canceloptions($sender) {
+       $this->listpan->setVisible(true);  
+       $this->optiontpan->setVisible(false);  
+    }        
+     
 }
 
 /**

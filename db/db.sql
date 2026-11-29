@@ -97,6 +97,7 @@ CREATE TABLE documents (
   payamount decimal(11, 2) DEFAULT 0,
   payed decimal(11, 2) DEFAULT 0,
   branch_id int(11) DEFAULT 0,
+  tag int(11) DEFAULT 0,
   parent_id bigint(20) DEFAULT 0,
    
  
@@ -578,6 +579,7 @@ CREATE TABLE crontask (
   tasktype varchar(64) DEFAULT NULL,
   taskdata text DEFAULT NULL,
   starton datetime DEFAULT NULL,
+  state int(11) DEFAULT 0,
 
   PRIMARY KEY (id)
 ) ENGINE = INNODB  DEFAULT CHARSET = utf8;
@@ -727,8 +729,7 @@ FROM ((users
     ON ((users.role_id = roles.role_id))) ;
 
 
-CREATE
-VIEW documents_view
+CREATE VIEW documents_view
 AS
 SELECT
   d.document_id AS document_id,
@@ -746,27 +747,9 @@ SELECT
   d.payamount AS payamount,
   d.payed AS payed,
   d.parent_id AS parent_id,
+  d.tag AS tag,
   d.branch_id AS branch_id,
-  b.branch_name AS branch_name,
-    
-  case 
-    when d.state=9 then 1 
-    when d.state=15 then 3  
-    when d.state=22 then 15  
-    when d.state=18 then 20  
-    when d.state=14 then 30  
-    when d.state=16 then 40  
-    when d.state in(7,11,20) then 45  
-    when d.state =3  then 70  
-    when d.state = 21 then 75  
- 
-    when d.state in(19,2,23) then 80  
-    when d.state = 8 then 90
-    when d.state = 1 then 100
-         
-    else 50 end  AS priority ,
-    
- 
+   
   metadata.meta_name AS meta_name,
   metadata.description AS meta_desc
 FROM documents d
@@ -776,8 +759,7 @@ FROM documents d
     ON d.customer_id = c.customer_id
   JOIN metadata
     ON metadata.meta_id = d.meta_id
-  LEFT JOIN branches b
-    ON d.branch_id = b.branch_id ;
+  ;
    
     
 CREATE
@@ -1614,8 +1596,7 @@ INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VA
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Інвентаризація', 'Inventory', 'Склад', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Рахунок, вхідний', 'InvoiceCust', 'Закупівлі', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Рахунок-фактура', 'Invoice', 'Продажі', 0);
-INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 5, 'Імпорт', 'Import', '', 0);
-
+ 
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Касовий чек', 'POSCheck', 'Продажі', 1);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 2, 'ТМЦ в дорозі', 'CustOrder', 'Закупівлі', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Списання ТМЦ', 'OutcomeItem', 'Склад', 0);
@@ -1623,7 +1604,6 @@ INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VA
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 5, 'АРМ касира', 'ARMPos', '', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 3, 'Роботи, послуги', 'SerList', '', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 3, 'ТМЦ на складі', 'ItemList', 'Склад', 0);
-INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 5, 'Експорт', 'Export', '', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Виплата зарплати', 'OutSalary', 'Зарплата', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 2, 'Звіт по зарплаті', 'SalaryRep', 'Каса та платежі', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 4, 'Договори', 'ContractList', '', 0);
@@ -1680,7 +1660,9 @@ INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VA
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 2, 'Звіт по акцизних марках', 'ExciseList', 'Продажі', 1);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 2, 'Форма ведення обліку ТМЦ', 'FormItemsReport', 'Склад', 0);
 INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 1, 'Перемiщення мiж етапами', 'ProdMove', 'Виробництво', 0);
- 
+INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 5, 'Підписки', 'Subscribes', '', 0); 
+INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 4, 'POS термінали', 'PosList', '', 0); 
+  
 
  
    
@@ -1699,9 +1681,10 @@ INSERT INTO `options` (`optname`, `optvalue`) VALUES('discount', 'YToxODp7czo4Oi
 INSERT INTO `options` (`optname`, `optvalue`) VALUES('food', 'YToxNTp7czo4OiJ3b3JrdHlwZSI7czoxOiIyIjtzOjk6InByaWNldHlwZSI7czo2OiJwcmljZTEiO3M6ODoiZGVsaXZlcnkiO2k6MTtzOjY6InRhYmxlcyI7aToxO3M6NDoicGFjayI7aToxO3M6NDoibWVudSI7aToxO3M6NDoibmFtZSI7czo2OiJkZGRkZGQiO3M6NToicGhvbmUiO3M6ODoiNTU1NTU1NTUiO3M6NjoidGltZXBuIjtzOjI6IjExIjtzOjY6InRpbWVzYSI7czowOiIiO3M6NjoidGltZXN1IjtzOjA6IiI7czoxMjoiZm9vZGJhc2VtZW51IjtzOjE6IjAiO3M6MTY6ImZvb2RiYXNlbWVudW5hbWUiO3M6MDoiIjtzOjk6ImZvb2RtZW51MiI7czoxOiIwIjtzOjEyOiJmb29kbWVudW5hbWUiO3M6MDoiIjt9');
 INSERT INTO `options` (`optname`, `optvalue`) VALUES('printer', 'YTo3OntzOjg6InBtYXhuYW1lIjtzOjI6IjIwIjtzOjk6InByaWNldHlwZSI7czo2OiJwcmljZTEiO3M6MTE6ImJhcmNvZGV0eXBlIjtzOjQ6IkMxMjgiO3M6NjoicHByaWNlIjtpOjE7czo1OiJwY29kZSI7aToxO3M6ODoicGJhcmNvZGUiO2k6MTtzOjc6InBxcmNvZGUiO2k6MDt9');
 INSERT INTO `options` (`optname`, `optvalue`) VALUES('salary', 'YTo3OntzOjQ6ImNhbGMiO3M6MjE2OiIgLy/QstGB0YzQvtCz0L4g0L3QsNGA0LDRhdC+0LLQsNC90L4NCiAgdjIwMCA9ICB2MTA1DQoNCiAvL9C/0L7QtNCw0YLQutC4DQp2MjIwID0gIHYyMDAgKiAwLjE4DQp2MzAwID0gIHYyMDAgKiAwLjIyDQovL9Cy0YHRjNC+0LPQviDRg9GC0YDQuNC80LDQvdC+DQp2NjAwID12MjAwICAtIHYyMjAtIHYzMDANCi8v0L3QsCDRgNGD0LrQuA0KdjkwMCA9djIwMCAgLSB2NjAwLXY4NTAiO3M6ODoiY2FsY2Jhc2UiO3M6NjE6Ii8v0L7RgdC90L7QstC90LAgINC30LDRgNC/0LvQsNGC0LANCiB2MTA1PXRhc2tzdW0rc2VsbHZhbHVlDQoiO3M6MTM6ImNvZGViYXNlaW5jb20iO3M6MzoiMTA1IjtzOjEwOiJjb2RlcmVzdWx0IjtzOjM6IjkwMCI7czoxMToiY29kZWFkdmFuY2UiO3M6MToiMCI7czo4OiJjb2RlZmluZSI7czoxOiIwIjtzOjk6ImNvZGVib251cyI7czoxOiIwIjt9');
-INSERT INTO `options` (`optname`, `optvalue`) VALUES('sms', 'YToxMTp7czoxMjoic21zY2x1YnRva2VuIjtzOjA6IiI7czoxMjoic21zY2x1YmxvZ2luIjtzOjA6IiI7czoxMToic21zY2x1YnBhc3MiO3M6MDoiIjtzOjk6InNtc2NsdWJhbiI7czowOiIiO3M6MTA6InNtc2NsdWJ2YW4iO3M6MDoiIjtzOjEyOiJzbXNzZW15dG9rZW4iO3M6MDoiIjtzOjEyOiJzbXNzZW15ZGV2aWQiO3M6MDoiIjtzOjExOiJmbHlzbXNsb2dpbiI7czowOiIiO3M6MTA6ImZseXNtc3Bhc3MiO3M6MDoiIjtzOjg6ImZseXNtc2FuIjtzOjA6IiI7czo3OiJzbXN0eXBlIjtzOjE6IjAiO30=');
+INSERT INTO `options` (`optname`, `optvalue`) VALUES('sms', 'YToxMzp7czo3OiJzbXN0eXBlIjtzOjE6IjAiO3M6MTI6InNtc2NsdWJ0b2tlbiI7czowOiIiO3M6MTI6InNtc2NsdWJsb2dpbiI7czowOiIiO3M6MTE6InNtc2NsdWJwYXNzIjtzOjA6IiI7czo5OiJzbXNjbHViYW4iO3M6MDoiIjtzOjEwOiJzbXNjbHVidmFuIjtzOjA6IiI7czoxMjoic21zc2VteXRva2VuIjtzOjA6IiI7czoxMjoic21zc2VteWRldmlkIjtzOjA6IiI7czoxMToiZmx5c21zbG9naW4iO3M6MDoiIjtzOjEwOiJmbHlzbXNwYXNzIjtzOjA6IiI7czo4OiJmbHlzbXNhbiI7czowOiIiO3M6MTE6InNtc2N1c3RsYW5nIjtOO3M6MTM6InNtc2N1c3RzY3JpcHQiO3M6MDoiIjt9');
 INSERT INTO `options` (`optname`, `optvalue`) VALUES('val', 'YToyOntzOjc6InZhbGxpc3QiO2E6MTp7aToxNjQyNjc1OTU1O086MTI6IkFwcFxEYXRhSXRlbSI6Mjp7czoyOiJpZCI7aToxNjQyNjc1OTU1O3M6OToiACoAZmllbGRzIjthOjM6e3M6NDoiY29kZSI7czozOiJVU0QiO3M6NDoibmFtZSI7czoxMDoi0JTQvtC70LDRgCI7czo0OiJyYXRlIjtzOjI6IjYwIjt9fX1zOjg6InZhbHByaWNlIjtpOjE7fQ==');
-INSERT INTO `options` (`optname`, `optvalue`) VALUES('version', '8.2.0');
+INSERT INTO `options` (`optname`, `optvalue`) VALUES('modules', 'YToxNDp7czo3OiJvY3N0b3JlIjtpOjA7czo0OiJzaG9wIjtpOjA7czoxMDoid29vY29tZXJjZSI7aTowO3M6ODoiaG9yb3Nob3AiO2k6MDtzOjI6Im5wIjtpOjA7czoyOiJkZiI7aTowO3M6NjoicHJvbXVhIjtpOjA7czo0OiJ2ZG9jIjtpOjA7czo1OiJpc3N1ZSI7aTowO3M6NDoibm90ZSI7aTowO3M6MzoicHBvIjtpOjA7czo4OiJjaGVja2JveCI7aTowO3M6Njoidmthc3NhIjtpOjA7czo0OiJmcmVnIjtpOjA7fQ==');
+INSERT INTO `options` (`optname`, `optvalue`) VALUES('version', '8.3.0');
 
 
 

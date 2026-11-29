@@ -172,6 +172,7 @@ class Order extends \App\Pages\Base
         $this->editcust->add(new TextArea('editcustcomment'));
         $this->editcust->add(new Button('cancelcust'))->onClick($this, 'cancelcustOnClick');
         $this->editcust->add(new SubmitButton('savecust'))->onClick($this, 'savecustOnClick');
+        $this->editcust->add(new \ZCL\BT\Tags("editcusttags"))->setSuggestions(\App\Entity\Tag::getSuggestions(\App\Entity\Tag::TYPE_CUSTOMER));
 
         //добавление нового товара
         $this->add(new Form('editnewitem'))->setVisible(false);
@@ -902,6 +903,11 @@ class Order extends \App\Pages\Base
 
         $cust->type = 1;
         $cust->save();
+        
+        $tags = $this->editcust->editcusttags->getTags() ;
+        \App\Entity\Tag::updateTags($tags,\App\Entity\Tag::TYPE_CUSTOMER,(int)$cust->customer_id) ;
+        
+        
         $this->docform->customer->setText($cust->customer_name);
         $this->docform->customer->setKey($cust->customer_id);
         $this->docform->phone->setText($cust->phone);

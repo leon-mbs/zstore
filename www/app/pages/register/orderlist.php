@@ -177,7 +177,7 @@ class OrderList extends \App\Pages\Base
                  $row->send_date->setAttribute('class','text-danger') ;
             }            
             if(date('Ymd')===date('Ymd',$sd) )  {
-                 $row->send_date->setAttribute('class','text-warning') ;
+                 $row->send_date->setAttribute('class','text-warning-emphasis') ;
             }
 
             
@@ -198,7 +198,7 @@ class OrderList extends \App\Pages\Base
         
        
         if($doc->payed < $doc->payamount ) {
-            $row->ispay->setAttribute('class','fa fa-credit-card text-warning');
+            $row->ispay->setAttribute('class','fa fa-credit-card text-warning-emphasis');
             $row->ispay->setAttribute('title','До сплати');            
         }  
         else  {

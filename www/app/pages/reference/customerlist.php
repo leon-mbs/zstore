@@ -252,7 +252,7 @@ class CustomerList extends \App\Pages\Base
         $row->customername->setAttribute('class', $item->class == 1 ? 'text-secondary' : null);
 
         if ($item->customer_id == $this->_customer->customer_id) {
-            $row->setAttribute('class', 'table-success');
+            $row->setAttribute('class', 'table-active');
         }
 
 
@@ -988,9 +988,13 @@ class CustomerList extends \App\Pages\Base
                 $conn->Execute("update customers  set  status=1 where   customer_id={$id}");
             } else {
                 $d++;
-                $conn->Execute("delete from customers  where   customer_id={$id}");
+                Customer::delete($id);
+              
+              //  $conn->Execute("delete from customers  where   customer_id={$id}");
 
             }
+            \App\Entity\Tag::updateTags([],   \App\Entity\Tag::TYPE_CUSTOMER,$id) ;
+
         }
 
 

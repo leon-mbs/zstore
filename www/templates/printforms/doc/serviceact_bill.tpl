@@ -33,17 +33,7 @@
     </tr>
 
 
-    {{#isdevice}}
-    <tr>
-        <td colspan="2"> Прийнято від клієнта</td>
-    </tr>
-    <tr>
-        <td colspan="2"> {{device}}</td>
-    </tr>
-    <tr>
-        <td colspan="2"> с/н {{serial}}</td>
-    </tr>
-    {{/isdevice}}
+ 
 
     {{#iswork}}
 

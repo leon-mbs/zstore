@@ -174,10 +174,10 @@ class ItemList extends \App\Pages\Base
         }
         $row->add(new ClickLink('show'))->onClick($this, 'showOnClick');
         if ($qty == 0) {
-            $row->itemname->setAttribute('class', 'text-warning');
+            $row->itemname->setAttribute('class', 'text-warning-emphasis');
         }
         if ($qty < $item->minqty && $item->minqty > 0 ) {
-            $row->itemname->setAttribute('class', 'text-warning');
+            $row->itemname->setAttribute('class', 'text-warning-emphasis');
         }
         if ($qty < 0) {
             $row->itemname->setAttribute('class', 'text-danger');

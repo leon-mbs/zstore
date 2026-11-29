@@ -157,8 +157,7 @@ class Customer extends \ZCL\DB\Entity
         $conn->Execute("delete from messages where item_type=" . \App\Entity\Message::TYPE_CUST . " and item_id=" . $this->customer_id);
         $conn->Execute("delete from files where item_type=" . \App\Entity\Message::TYPE_CUST . " and item_id=" . $this->customer_id);
         $conn->Execute("delete from filesdata where   file_id not in (select file_id from files)");
-        \App\Entity\Tag::updateTags([],   \App\Entity\Tag::TYPE_CUSTOMER,$this->customer_id) ;
-
+     
     }
 
     public static function getByPhone($phone) {

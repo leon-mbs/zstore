@@ -3,7 +3,7 @@ SET NAMES 'utf8mb4';
 
  
 ALTER TABLE documents ADD tag int DEFAULT 0 ;
-ALTER TABLE crontask ADD state int DEFAULT 0
+ALTER TABLE crontask ADD state int DEFAULT 0  ;
   
  
 
@@ -41,7 +41,8 @@ FROM documents d
     ON metadata.meta_id = d.meta_id
   ;
    
- 
+INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 5, 'Підписки', 'Subscribes', '', 0); 
+INSERT INTO metadata (meta_type, description, meta_name, menugroup, disabled) VALUES( 4, 'POS термінали', 'PosList', '', 0); 
  
 delete from metadata where  meta_name='Import' ;
 delete from metadata where  meta_name='Export' ;
