@@ -1412,9 +1412,9 @@ class Helper
             $conn->Execute("delete  from stats  where category not in   (4) and  dt < ". $dt) ;
             $conn->Execute(" OPTIMIZE TABLE stats  " ) ;
             $conn->Execute("optimize table substitems ")   ;
-          //  $conn->Execute(" OPTIMIZE TABLE store_stock  " ) ;
+            $conn->Execute(" OPTIMIZE TABLE crontask  " ) ;
         
-        //todo  task
+        
                  
  
     }

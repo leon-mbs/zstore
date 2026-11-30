@@ -39,7 +39,7 @@ class CronTab extends \App\Pages\Base
         $this->add(new ClickLink('ton', $this, 'OnToogle'));
         $this->add(new ClickLink('toff', $this, 'OnToogle'));
 
-        $this->ds = new EntityDataSource("\\App\\Entity\\CronTask", "", " id asc");
+        $this->ds = new EntityDataSource("\\App\\Entity\\CronTask", "starton >= ADDDATE( now(), INTERVAL -3 day)", " id desc");
 
         $this->add(new DataView("nlist", $this->ds, $this, 'OnRow'));
         $this->nlist->setPageSize(H::getPG());
@@ -74,6 +74,22 @@ class CronTab extends \App\Pages\Base
         $names = CronTask::getTypes() ;
         $row->add(new Label("ndate"))->setText(\App\Helper::fdt($task->starton));
         $row->add(new Label("ntype"))->setText($names[$task->tasktype]);
+        $row->add(new Label("nstate")) ;   
+        if ($task->state == CronTask::STATE_NEW) {
+            $row->nstate->setText('<span class="badge  text-bg-success">Нове</span>', true);
+        }
+        if ($task->state == CronTask::STATE_REPEAT) {
+            $row->nstate->setText('<span class="badge  text-bg-warning">На  повтор</span>', true);
+        }
+        if ($task->state == CronTask::STATE_DONE) {
+            $row->nstate->setText('<span class="badge  text-bg-secondary">Виконано</span>', true);
+        }
+        if ($task->state == CronTask::STATE_FAIL) {
+            $row->nstate->setText('<span class="badge  text-bg-danger">Помилка</span>', true);
+        }
+       
+        
+        
         $row->add(new ClickLink("nexec", $this, 'OnExec'));
         $row->add(new ClickLink("ndel", $this, 'OnDel'));
 
