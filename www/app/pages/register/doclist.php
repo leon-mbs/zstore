@@ -112,7 +112,8 @@ class DocList extends \App\Pages\Base
 
         $this->statusform->add(new SubmitButton('bprint'))->onClick($this, 'printlabels' );
         $this->statusform->add(new SubmitButton('bcopy'))->onClick($this, 'onCopy' );
-        $this->add(new ClickLink('csv', $this, 'oncsv'));
+        $this->add(new ClickLink('tocsv', $this, 'oncsv'));
+        $this->add(new ClickLink('tojson', $this, 'onjson'));
 
 
         if ($docid > 0) {
@@ -769,6 +770,22 @@ class DocList extends \App\Pages\Base
              
     }
 
+    public function onjson($sender) {
+       $list = $this->doclist->getDataSource()->getItems(-1, -1, 'document_date');
+       $data=[];
+       foreach ($list as $d) {
+          $row=[]; 
+          $row['document_number']= $d->document_number ;
+          $row['document_date']= date('c',$d->document_date);
+          $row['document_name']= $d->meta_desc ;
+          $row['amount']= H::fa($d->getAmountReg() ); ;
+          $row['notes']=  str_replace("\'","`",str_replace("\"","`",$d->notes) )  ;
+          $row['customer_name']=  str_replace("\'","`",str_replace("\"","`",$d->customer_name) )  ;
+          
+          $data[]=$row;
+       }  
+       H::exportJson($data,  'doclist.json');  
+    }
     public function oncsv($sender) {
         $list = $this->doclist->getDataSource()->getItems(-1, -1, 'document_id');
 
@@ -782,7 +799,7 @@ class DocList extends \App\Pages\Base
             $data['B' . $i] = $d->document_number;
             $data['C' . $i] = $d->meta_desc;
             $data['D' . $i] = $d->customer_name ??'';
-            $data['E' . $i] = H::fa(($d->payamount > 0) ? $d->payamount : ($d->amount > 0 ? $d->amount : ""));
+            $data['E' . $i] = H::fa($d->getAmountReg() );
             $data['F' . $i] = $d->notes;
         }
 

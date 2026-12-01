@@ -53,10 +53,10 @@
                                 <ul class="navbar-nav  px-3 px-lg-0">
                              <li class="nav-item active">
                                  {{#logo}}
-                                <a class="container-fluid-img d-none  d-lg-block"  href="/"> <img src="{{logo}}"/> </a>
+                                <a class="container-fluid-img d-none  d-md-block"  href="/"> <img class="container-fluid-img"  src="{{logo}}"/> </a>
                                 {{/logo}}
                                 {{^logo}}
-                                <a  class="container-fluid-img logo-text ms-2 text-dark d-none  d-lg-block" href="/" style="font-family: Georgia;"> {{shopname}} </a>
+                                <a  class="container-fluid-img logo-text ms-2 text-dark d-none  d-md-block" href="/" style="font-family: Georgia;"> {{shopname}} </a>
                                    {{/logo}}
                                    
                               </li>  
@@ -95,7 +95,7 @@
                           <ul class="navbar-nav display-inline flex-row mobile-gap">
                             <li class="nav-item">
                                    
-                                    <form zippy="searchform" class="row justify-content-end my-2 my-lg-0 d-none  d-lg-block">
+                                    <form zippy="searchform" class="row justify-content-end my-2 my-lg-0 d-none  d-md-block">
                                         
                                        <div class="input-group me-3">
                                           <input    zippy="searchitem"   class="form-control" type="search" placeholder="Почніть вводити...">
@@ -107,7 +107,7 @@
                                     </form>
                                    </li>
                                           {{#phone}}
-                                    <li class="nav-item  d-none  d-lg-block ">
+                                    <li class="nav-item  d-none  d-md-block ">
                                       <a class="nav-link" href="tel:{{phone}} " >  <i class="fa fa-phone"></i>  {{phone}}  </a>
                                    </li>
                                      {{/phone}} 

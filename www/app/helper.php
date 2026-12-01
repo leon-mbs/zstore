@@ -889,6 +889,20 @@ class Helper
         die;
     }
 
+
+    public static function exportJson(array $data, $filename) {
+      
+        $json =  json_encode($data, JSON_UNESCAPED_UNICODE)  ;
+        
+        header("Content-type: text/json");
+        header("Content-Disposition: attachment;Filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        echo $json;
+        die;
+    }
+
+   
     public static function exportExcel($data, $header, $filename) {
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
 

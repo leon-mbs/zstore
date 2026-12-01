@@ -81,7 +81,8 @@ class CustomerList extends \App\Pages\Base
         $this->customertable->listform->add(new ClickLink('addnew'))->onClick($this, 'addOnClick');
         $this->customertable->listform->add(new ClickLink('showstat'))->onClick($this, 'showStat');
         $this->customertable->listform->add(new SubmitLink('deleteall'))->onClick($this, 'OnDelAll');
-
+        $this->customertable->add(new ClickLink('tocsv', $this, 'oncsv'));
+     
         $this->add(new Panel('statpan'))->setVisible(false);
         $this->statpan->add(new ClickLink('closestat'))->onClick($this, 'closeStat');
 
@@ -1005,6 +1006,40 @@ class CustomerList extends \App\Pages\Base
 
     }
 
+    
+    public function oncsv($sender) {
+        $list = $this->customertable->listform->customerlist->getDataSource()->getItems(-1, -1, 'customer_name');
+
+        $header = array();
+       
+
+        $header['A1'] = "Найменування";
+        $header['B1'] = "Телефон";
+        $header['C1'] = "Email";
+        $header['D1'] = "Місто";
+        $header['E1'] = "Адреса";
+        $header['F1'] = "ЄДРПОУ";
+        $header['G1'] = "Доданий";
+         
+        $i = 1;
+        foreach ($list as $item) {
+            $i++;
+            $data['A' . $i] = $item->customer_name;
+            $data['B' . $i] = $item->phone;
+            $data['C' . $i] = $item->email;
+            $data['D' . $i] = $item->city;
+            $data['E' . $i] = $item->address;
+            $data['F' . $i] = $item->edrpou;
+            if($item->createdon >0) {
+               $data['G' . $i] = Helper::fd($item->createdon);                
+            }
+
+        }
+
+        Helper::exportExcel($data, $header, 'customers.xlsx');
+    }
+    
+    
 }
 
 class CustomerDataSource implements \Zippy\Interfaces\DataSource
