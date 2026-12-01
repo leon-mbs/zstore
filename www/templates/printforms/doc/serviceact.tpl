@@ -23,7 +23,15 @@
     </tr>
     {{/iscontract}}
 
- 
+   {{#_cf}}
+    <tr>
+        <td colspan="7">
+            {{fname}}: {{fval}}
+        </td>
+
+    </tr>
+    {{/_cf}}
+    
     <tr style="font-weight: bolder;">
         <td colspan="7" align="center">
            

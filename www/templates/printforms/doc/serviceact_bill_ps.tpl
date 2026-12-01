@@ -15,7 +15,11 @@
 <text> {{address}}</text>    
 <text>Тел. {{phone}}</text>    
 <text> {{customer_name}}</text>    
-
+   {{#_cf}}
+   <text> {{fname}}:</text>  
+   <text> {{fval}}</text>  
+ 
+    {{/_cf}}
  
     {{#iswork}}
 <text>Роботи:</text>       

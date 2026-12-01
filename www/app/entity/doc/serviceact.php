@@ -41,9 +41,14 @@ class ServiceAct extends Document
             );
         }
         $totalstr =  \App\Util::money2str($this->payamount);
-
+        $cf=[];
+        
+         foreach ($this->unpackDetails('cflist')  as $f) {
+           $cf[]=   ["fname" => $f->name,"fval" => $f->val];
+         }
         $header = array('date'            => H::fd($this->document_date),
                         "_detail"         => $detail,
+                        "_cf"         => $cf,
                         "customer_name"   => $this->customer_name,
                         "firm_name"       => $firm['firm_name'],
                         "gar"             => $this->headerdata['gar'],
@@ -287,8 +292,14 @@ class ServiceAct extends Document
         $header['isitems'] = count($detail2) > 0;
 
         $header['ilist'] = $detail2;
-
-
+       
+        $cf=[];
+        
+        foreach ($this->unpackDetails('cflist')  as $f) {
+           $cf[] = ["fname" => $f->name,"fval" => $f->val];
+        }       
+        $header['_cf'] = $cf;
+         
         $header['istotal'] = $header['total'] > 0   ;
 
 

@@ -32,7 +32,21 @@
         <td colspan="2"> {{customer_name}}</td>
     </tr>
 
+   {{#_cf}}
+    <tr>
+        <td colspan="2">
+            {{fname}}: 
+        </td>
 
+    </tr>
+   <tr>
+        <td colspan="2">
+             {{fval}}
+        </td>
+
+    </tr>
+    
+    {{/_cf}}
  
 
     {{#iswork}}

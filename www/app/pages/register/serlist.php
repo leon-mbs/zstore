@@ -33,6 +33,7 @@ class SerList extends \App\Pages\Base
     public $_itemlist = [];
     public $_fllist = [];
     public $_stlist = [];
+    public $_cflist = [];
 
     /**
      *
@@ -91,6 +92,7 @@ class SerList extends \App\Pages\Base
         $this->editpan->sform->add(new TextInput('sprice'));
         $this->editpan->sform->add(new SubmitButton('ssubmit'))->onClick($this, 'saveSer');
 
+      
         $this->editpan->add(new Form('iform'));
         $this->editpan->iform->add(new AutocompleteTextInput('iitem'))->onText($this, 'OnAutoItem');
         $this->editpan->iform->iitem->onChange($this, 'OnChangeItem', true);
@@ -100,11 +102,26 @@ class SerList extends \App\Pages\Base
         $this->editpan->iform->add(new SubmitButton('isubmit'))->onClick($this, 'saveItem');
 
 
-        $this->editpan->add(new ClickLink('closeedit', $this, 'onCloseEdit'));
-        $this->editpan->add(new ClickLink('saveedit', $this, 'onSaveEdit'));
         $this->editpan->add(new DataView('slist', new ArrayDataSource($this, "_serlist"), $this, 'slistOnRow'));
         $this->editpan->add(new DataView('ilist', new ArrayDataSource($this, "_itemlist"), $this, 'ilistOnRow'));
-
+        $this->editpan->add(new Form('cfform'));
+    
+        $cstate=[];
+        $sercustom =System::getOptions('sercustom') ;
+        if(is_array($sercustom) && count($sercustom)==2) {
+           $this->_cflist = $sercustom['fllist'];
+           foreach( $sercustom['stlist'] as $s) {
+              $cstate[$s->code] = $s->name ;
+           }
+        }    
+        $this->editpan->cfform->add(new DropDownChoice('cstate', [], 0)) ;
+        $this->editpan->cfform->add(new DataView('cfieldlist', new ArrayDataSource($this, "_cflist"), $this, 'cftlistOnRow')) ;
+                                               
+    
+        $this->editpan->cfform->add(new ClickLink('closeedit', $this, 'onCloseEdit'));
+        $this->editpan->cfform->add(new SubmitButton('saveedit' ))->onClick($this, 'onSaveEdit');
+     
+        
         $this->add(new Form("shiftform"))->onSubmit($this,'shiftOnSubmit');
         $this->shiftform->add(new TextArea('shiftmsg'));
 
@@ -449,7 +466,37 @@ class SerList extends \App\Pages\Base
             $this->editpan->etotal->setText($doc->amount);
             $this->editpan->slist->Reload();
             $this->editpan->ilist->Reload();
+          
+            $cstate=[];
+            $sercustom =System::getOptions('sercustom') ;
+            if(is_array($sercustom) && count($sercustom)==2) {
+               foreach( $sercustom['stlist'] as $s) {
+                  $cstate[$s->code] = $s->name ;
+               }
+               $this->_cflist = $sercustom['fllist'];
+            
+        
+                $cflistf = $this->_doc->unpackDetails('cflist');
+                foreach($this->_cflist as $f ){
+                   if(isset($cflistf[$f->code]) ){
+                      $this->_cflist[$f->code]->val=$cflistf[$f->code]->val; 
+                   }
+                }        
+            }    
 
+              
+            $this->editpan->cfform->cstate->setOptionList($cstate) ;            
+            $this->editpan->cfform->cstate->setValue($doc->headerdata['cstate']??0);
+                 
+                $cflistf = $doc->unpackDetails('cflist');
+            foreach($this->_cflist as $f ){
+               if(isset($cflistf[$f->code]) ){
+                  $this->_cflist[$f->code]->val=$cflistf[$f->code]->val; 
+               }
+            }            
+            
+            $this->editpan->cfform->cfieldlist->Reload();        
+           
             return;
         }
 
@@ -509,15 +556,35 @@ class SerList extends \App\Pages\Base
 
 
     }
+    public function cftlistOnRow($row) {
+      $r = $row->getDataItem();
+      $row->add(new Label('cfieldname', $r->name));
+      $row->add(new TextArea('cfieldval' ))->setText(new \Zippy\Binding\PropertyBinding($r,'val') );
+       
+    }
 
     public function onSaveEdit($sender) {
         $this->_doc->packDetails('detaildata', $this->_serlist) ;
         $this->_doc->packDetails('detail2data', $this->_itemlist) ;
 
         $this->_doc->amount =  H::fa($this->editpan->etotal->getText());
-        $this->_doc->payamount = floatval($this->_doc->amount)+ floatval($this->_doc->headerdata['bonus']) + floatval($this->_doc->headerdata['totaldisc']);
+        $this->_doc->payamount = floatval($this->_doc->amount)+ floatval($this->_doc->headerdata['bonus']??0) + floatval($this->_doc->headerdata['totaldisc']??0);
 
+        $this->_doc->packDetails('cflist', $this->_cflist);
+        $cst=    $this->editpan->cfform->cstate->getValue() ;
+        if($cst !='0' && $cst !=  $this->_doc->getHD('cstate','0')  ) {
+          
+            $msg = new \App\Entity\Message();
+            $msg->message = $this->editpan->cfform->cstate->getValueName();
+            $msg->created = time();
+            $msg->user_id = System::getUser()->user_id;
+            $msg->item_id = $this->_doc->document_id;
+            $msg->item_type = \App\Entity\Message::TYPE_DOC;
 
+            $msg->save();             
+        }
+        $this->_doc->headerdata['cstate'] = $cst;
+           
         $this->_doc->headerdata['timeentry'] = time();
         $this->_doc->save();
         $this->_doc->DoStore();

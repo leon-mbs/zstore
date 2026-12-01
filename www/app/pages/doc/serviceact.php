@@ -190,8 +190,14 @@ class ServiceAct extends \App\Pages\Base
             $this->OnChangeCustomer($this->docform->customer);
             $this->docform->contract->setValue($this->_doc->headerdata['contract_id']);
             $this->docform->cstate->setValue($this->_doc->headerdata['cstate']??0);
-            $this->_cflist = $this->_doc->unpackDetails('cflist');
-          
+           
+             
+            $cflistf = $this->_doc->unpackDetails('cflist');
+            foreach($this->_cflist as $f ){
+               if(isset($cflistf[$f->code]) ){
+                  $this->_cflist[$f->code]->val=$cflistf[$f->code]->val; 
+               }
+            }
             
         } else {
             $this->_doc = Document::create('ServiceAct');

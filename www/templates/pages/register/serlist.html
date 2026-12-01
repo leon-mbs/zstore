@@ -139,31 +139,17 @@
         </div>
 
        <div zippy="editpan" class="row"  >
-          <div  class="col-12 col-md-10 col-xl-8"  >
-               <table class="table  table-sm">
-                    <tr>
-                        <th>Назва</th>
-                 
-                        <th> </th>
-                        <th class="text-end">Кіл.</th>
-
-                        <th class="text-end"><i class="fa fa-gift"></i>,%</th>
-                        <th class="text-end">Ціна</th>
-                        <th class="text-end">Сума</th>
-
-                        <th  ></th>
-                           
-                    </tr>
-                    <tr><td colspan="8">
-                         <form zippy="sform"   >
+          <div  class="col-12 col-md-10 col-xl-8  "  >
+              <form zippy="sform"   >
                               <div class="row  ">
                              <label class="col-form-label col-auto" for="sser"> Робота </label>  
                               
-                                <div class="col-auto  ">  
-                               <select zippy="sser" class="form-select select2">
+                                 
+                               <div class="col-auto  ">
+                               <select zippy="sser" class="form-select  ">
                                   <option value="0">Не вибрана</option>                                  
-                               </select>  </div>
-                              
+                               </select> 
+                                </div>
                                <label class="col-form-label col-auto" for="sdesc"> Коментар </label>  
                                 <div class="col-auto  ">
                                <input  type="text"  class="form-control" zippy="sdesc"  >
@@ -180,7 +166,21 @@
                               <input  zippy="ssubmit" type="submit"  value="+" class="btn btn-success"   >
                               </div></div>
                          </form>
-                    </td></tr> 
+               <table class="table  table-sm">
+                    <tr>
+                        <th   >Назва</th>
+                 
+                        <th> </th>
+                        <th class="text-end">Кіл.</th>
+
+                        <th class="text-end"><i class="fa fa-gift"></i>,%</th>
+                        <th class="text-end">Ціна</th>
+                        <th class="text-end">Сума</th>
+
+                        <th  ></th>
+                           
+                    </tr>   
+                     
                      <tr zippy="slist"   >
                                 <td zippy="rsservice_name"></td>
                               
@@ -191,10 +191,10 @@
                                 <td zippy="rsamount"  class="text-end"></td>
 
 
-                                <td> <a  zippy="rsdel" ><i class="fa fa-trash"></i></a>
-                                </td>
+                                <td> <a  zippy="rsdel" ><i class="fa fa-trash"></i></a>                                </td>
                             </tr>
-                        <tr><td colspan="8">
+                        </table>    
+                        
                           <form zippy="iform"   >
                             <div class="row  ">
                                  <label class="col-form-label col-auto" for="iitem"> ТМЦ </label>
@@ -223,7 +223,22 @@
                                </div>
                               </div> 
                             </form>                    
-                        </td></tr>           
+                        
+                        
+                         <table class="table  table-sm">
+                            <tr>
+                        <th  >Назва</th>
+                 
+                        <th> </th>
+                        <th class="text-end">Кіл.</th>
+
+                        <th class="text-end"><i class="fa fa-gift"></i>,%</th>
+                        <th class="text-end">Ціна</th>
+                        <th class="text-end">Сума</th>
+
+                        <th  ></th>
+                           
+                    </tr>  
                              <tr zippy="ilist" >
                                 <td zippy="riname"  ></td>
                                 <td zippy="ricode"   ></td>
@@ -236,22 +251,41 @@
                                 <td  zippy="riamount" class="text-end"></td>
 
 
-                                <td> <a  zippy="ridel"><i class="fa fa-trash"></i></a>
-                                </td>
+                                <td> <a  zippy="ridel"><i class="fa fa-trash"></i></a>                                </td>
                             </tr>                 
-                             <tr style="font-weight: bolder;">
-                                <td colspan="5" class="text-end">На суму:</td>
-                                <td zippy="etotal"  class="text-end"></td>
-                                <td></td>
-                            </tr>                                 
-                      <tr><td colspan="7">
-                          <a zippy="closeedit"  class="btn btn-secondary me-2">Скасувати</a>
-                          <a zippy="saveedit" class="btn btn-success ">Зберегти</a>
-                    </td></tr>           
-                                           
-                    
-                    
-               </table>
+                         
+                             </table>                                
+                            <b>Всього на суму: </b>       <b zippy="etotal">  </b>
+                      
+                      
+                           <form zippy="cfform" class="mt-2 "   >
+                              <div class="mb-2 ">
+                                <label  class="form-label"  for="cstate">Статус (кастомний) </label>
+                                   
+                                    <select class="form-select" zippy="cstate">
+                                        <option value="0">Не вказано</option>
+
+                                    </select>
+                              
+
+                                </div>   
+                                  <div  zippy="cfieldlist"  >
+                                    <div class="mb-2 "    >
+                                        <label class="form-label" zippy="cfieldname"    > </label>
+                                          
+                                          <textarea class="form-control" zippy="cfieldval"></textarea>
+
+                                        
+                                     </div>  
+                                </div>
+                              
+                                <div  >  
+                              <a zippy="closeedit"  class="btn btn-secondary me-4">Скасувати</a>
+                              <input zippy="saveedit" class="btn btn-success " value="Зберегти"> 
+                          </div>
+                     </form> 
+                       
+           
          </div>
        </div>
     
@@ -259,6 +293,7 @@
      <div zippy="optiontpan" class="row"  >
           <div  class="col-12 col-md-10 col-xl-6 col-xxl-4"  >
                 <h5>Кастомні поля</h5>
+                <small>Виводяться  в  друковані  форми</small>
                <form zippy="cfieldform"   >
                  <div class="row row-cols-sm-auto g-2 align-items-start mb-2">
                   <div class="col-12">
@@ -293,6 +328,7 @@
                     </tr>
                 </table>
                  <h5>Кастомні статуси</h5>
+                 <small>Записуються в  коментарі документа</small>
             <form zippy="cstatusform"   >
                  <div class="row row-cols-sm-auto g-2 align-items-start mb-2">
                   <div class="col-12">
