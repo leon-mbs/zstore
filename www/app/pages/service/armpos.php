@@ -1912,7 +1912,8 @@ class ARMPos extends \App\Pages\Base
         try {
 
             $doc->payed =  \App\Entity\Pay::addPayment($id,time(),$sum,$mf) ;
-            
+            \App\Entity\IOState::addIOState($id, $sum, \App\Entity\IOState::TYPE_BASE_INCOME);                        
+                    
             if($this->pos->usefisc == 1 && strlen($doc->headerdata["fiscalnumber"] ??'') > 0 ) {
             
                 if($this->_tvars['checkbox'] == true) {

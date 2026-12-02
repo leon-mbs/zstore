@@ -10,6 +10,8 @@ use Zippy\Html\Link\ClickLink;
 
 class Base extends \Zippy\Html\WebPage
 {
+    protected $op;
+    
     public function __construct( ) {
 
         \Zippy\Html\WebPage::__construct();
@@ -39,7 +41,7 @@ class Base extends \Zippy\Html\WebPage
 
         }
 
-        if ($shop["uselogin"] == 1) {
+        if ( ($shop["uselogin"] ??0)== 1) {
             if ($customer_id == 0) {
                 App::Redirect("\\App\\Modules\\Shop\\Pages\\Catalog\\Userlogin");
                 return;
@@ -55,7 +57,7 @@ class Base extends \Zippy\Html\WebPage
         $this->_tvars["currencyname"] = $shop["currencyname"] ?? '';
         $this->_tvars["basketcnt"] = false;
         $this->_tvars["comparecnt"] = false;
-        $this->_tvars["phone"] = strlen($shop["phone"]) > 0 ? $shop["phone"] : false;
+        $this->_tvars["phone"] = strlen($shop["phone"]??'') > 0 ? $shop["phone"] : false;
 
         $this->_tvars["usepayment"] =  false ;
         $this->_tvars["qr"] = ($shop["mf_id"]??0) > 0 ;
@@ -81,7 +83,7 @@ class Base extends \Zippy\Html\WebPage
 
         $this->add(new ClickLink('logout', $this, 'LogoutClick'));
 
-        $this->_tvars["shopname"] = $this->op['shopname'];
+        $this->_tvars["shopname"] = $this->op['shopname']??'';
         $this->_tvars["usefilter"] = $this->op['usefilter'] == 1;
         $this->_tvars["usefeedback"] = $this->op['usefeedback'] == 1;
         $this->_tvars["nouseimages"] =  $this->op['nouseimages'] ==1;
