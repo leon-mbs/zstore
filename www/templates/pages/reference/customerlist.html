@@ -119,7 +119,7 @@
                      </div>   </div>  
                             
                     <a zippy="addnew" class="btn btn-primary">Додати нового</a>
-                    <a class="  ms-4  "  > <i class="fa fa-download"></i> Імпорт</a>            
+                    <a zippy="fromcsv" class="  ms-4  "  > <i class="fa fa-download"></i> Імпорт</a>            
                     <a zippy="tocsv" class="  ms-4  "  > <i class="fa fa-upload"></i> Експорт</a>
                 
                      
@@ -588,6 +588,130 @@
                 </div>
             </div>
         </form>
+        
+        
+  <div zippy="importpan" class="col-12 col-md-10 col-xl-6   ">
+                <h3>Імпорт контрагентів
+                    <i class="fa fa-info-circle" style="cursor:pointer;font-size:16px;" data-container="body"
+                       data-bs-toggle="popover"
+                       data-bs-placement="bottom"  data-bs-content="Імпорт контрагентів з Excel файлу.
+                       Для розташування даних необхідно вказати номери відповідних колонок.
+                       Перевіряється на унікальність телефон. 
+                       Також є можливість попереднього перегляду даних. "></i>
+                </h3>
+
+                
+                <form zippy="cform" class="row" enctype="multipart/form-data">
+                 
+                    <div class="col-6  col-xl-6  col-xxl-4">
+                        
+                        <div class="mb-2">
+                            <label class="form-label" for="ctype">Імпортувати як</label>
+                            <select zippy="ctype" class="form-select   ">
+                                <option value="0">Не обрано</option>
+                                <option value="1">Покупці</option>
+                                <option value="2">Постачальники</option>
+                                
+
+                            </select>
+                        </div>
+
+
+                        <div class="mb-2">
+                            <label class="form-label" for="cfilename">Файл імпорту</label>
+                            <input type="file" zippy="cfilename" class="form-control  "/>
+
+                        </div>
+                        <div class="  form-check">
+                            <input class="form-label" zippy="cpassfirst" type="checkbox" class="form-check-input">
+                            <label class="form-check-label" for="cpassfirst">Пропустити першу строку</label>
+                        </div>
+
+                        <div class="  form-check">
+                            <input class="form-label" zippy="cpreview" type="checkbox" class="form-check-input">
+                            <label class="form-check-label" for="cpreview">Попередній перегляд</label>
+                        </div>
+
+                        <div class="mb-2">
+                            <a zippy="cancelimport" class="btn btn-secondary"    >Скасувати</a>
+                            <input  zippy="saveimport" class="btn btn-success ms-4" type="submit" value="Завантажити"/>
+                        </div>
+
+                    </div>
+                    <div class="col-6  col-xl-4  col-xxl-3">
+                        <div class="mb-2">
+                           <b>Номери колонок Excel  </b>  
+
+                        </div>
+                        <div class="mb-2 row">
+                            <label class="col-8 col-form-label" for="colcname">Найменування</label>
+                            <div class="col-4">
+                              <select style="width:100px;" zippy="colcname" class="form-select  ">
+                            </select> </div>
+                        </div>
+                        <div class="mb-2 row">
+                            <label class="col-8 col-form-label" for="colphone">Телефон</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="colphone" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="mb-2 row">
+                            <label class="col-8 col-form-label" for="colemail">E-mail</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="colemail" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="mb-2 row">
+                            <label class="col-8 col-form-label" for="coledrpou">ЄДРПОУ</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="coledrpou" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                       
+                        <div class="mb-2 row">
+                            <label class="col-8 col-form-label" for="coladdress">Адреса</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="coladdress" class="form-select  ">
+                            </select>  </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-6  col-xl-4 col-xxl-3">
+                    
+                    </div>
+
+
+                </form>
+                {{#preview2}}
+                <div class="row">
+                    <div class="col-12 col-lg-10 ">
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Найменування</th>
+                                <th>ЄДРПОУ</th>
+                                <th>Тел.</th>
+                                <th>E-mail</th>
+                                
+                                <th>Адреса</th>
+
+                            </tr>
+                            {{#list2}}
+                            <tr>
+                                <td>{{colname}}</td>
+                                <td>{{coledrpou}}</td>
+                                <td>{{colphone}}</td>
+                                <td>{{colemail}}</td>
+                                <td>{{colcity}}</td>
+                                <td>{{coladdress}}</td>
+                              </tr>
+                                {{/list2}}
+                        </table>
+                    </div>
+                </div>
+                {{/preview2}}
+            </div>        
+        
         {{#leadmode}}  
 
 
@@ -625,12 +749,7 @@
 
         </div>  
 
-
-
-
-
-
-
+      
 
      <script type="text/javascript">
       google.charts.load('current', {'packages':['corechart'], 'language': 'uk'});

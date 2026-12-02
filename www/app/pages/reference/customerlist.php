@@ -82,6 +82,7 @@ class CustomerList extends \App\Pages\Base
         $this->customertable->listform->add(new ClickLink('showstat'))->onClick($this, 'showStat');
         $this->customertable->listform->add(new SubmitLink('deleteall'))->onClick($this, 'OnDelAll');
         $this->customertable->add(new ClickLink('tocsv', $this, 'oncsv'));
+        $this->customertable->add(new ClickLink('fromcsv', $this, 'onfromcsv'));
      
         $this->add(new Panel('statpan'))->setVisible(false);
         $this->statpan->add(new ClickLink('closestat'))->onClick($this, 'closeStat');
@@ -174,6 +175,27 @@ class CustomerList extends \App\Pages\Base
 
         $this->contentview->add(new DataView('dw_doc', new ArrayDataSource(new Bind($this, '_doclist')), $this, 'docListOnRow'));
 
+        
+        $this->add(new Panel('importpan'))->setVisible(false);
+        $form=  $this->importpan->add(new Form('cform'));
+        
+        $form->add(new SubmitButton('saveimport'))->onClick($this, 'saveImportOnClick');
+        $form->add(new ClickLink('cancelimport'))->onClick($this, 'cancelOnClick');
+        $cols = array(0 => '-', 'A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E', 'F' => 'F' );
+    
+        $form->add(new DropDownChoice("ctype", array(), 0));
+        $form->add(new CheckBox("cpreview"));
+        $form->add(new CheckBox("cpassfirst"));
+        $form->add(new DropDownChoice("colcname", $cols));
+        $form->add(new DropDownChoice("colphone", $cols));
+        $form->add(new DropDownChoice("colemail", $cols));
+
+        $form->add(new DropDownChoice("coledrpou", $cols));
+        $form->add(new DropDownChoice("coladdress", $cols));
+        $form->add(new \Zippy\Html\Form\File("cfilename"));
+     
+          
+        
 
         if ($id > 0) {
             $this->_customer = Customer::load($id);
@@ -473,6 +495,7 @@ class CustomerList extends \App\Pages\Base
     public function cancelOnClick($sender) {
         $this->customertable->setVisible(true);
         $this->customerdetail->setVisible(false);
+        $this->importpan->setVisible(false);
         $this->contentview->setVisible(false);
     }
 
@@ -1007,6 +1030,130 @@ class CustomerList extends \App\Pages\Base
     }
 
     
+    public function saveImportOnClick($sender) {
+        
+        $t = $this->cform->ctype->getValue();
+
+        $preview = $this->importpan->cform->cpreview->isChecked();
+        $passfirst = $this->importpan->cform->cpassfirst->isChecked();
+        $this->_tvars['preview2'] = false;
+
+        $colcname = $this->importpan->cform->colcname->getValue();
+        $colphone = $this->importpan->cform->colphone->getValue();
+        $colemail = $this->importpan->cform->colemail->getValue();
+
+        $coledrpou = $this->importpan->cform->coledrpou->getValue();
+        $coladdress = $this->importpan->cform->coladdress->getValue();
+
+        if ($colcname === '0') {
+            $this->setError('Не вказано колонку з назвою');
+            return;
+        }
+
+        $file = $this->importpan->cform->cfilename->getFile();
+        if (strlen($file['tmp_name']) == 0) {
+            $this->setError('Не вибраний файл');
+            return;
+        }
+
+
+        $data = array();
+
+        $oSpreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file['tmp_name']); // Вариант и для xls и xlsX
+
+
+        $oCells = $oSpreadsheet->getActiveSheet()->getCellCollection();
+
+        for ($iRow = ($passfirst ? 2 : 1); $iRow <= $oCells->getHighestRow(); $iRow++) {
+
+            $row = array();
+            for ($iCol = 'A'; $iCol <= $oCells->getHighestColumn(); $iCol++) {
+                $oCell = $oCells->get($iCol . $iRow);
+                if ($oCell) {
+                    $row[$iCol] = $oCell->getValue();
+                }
+            }
+            $data[$iRow] = $row;
+        }
+
+        unset($oSpreadsheet);
+
+        if ($preview) {
+
+            $this->_tvars['preview2'] = true;
+            $this->_tvars['list2'] = array();
+            foreach ($data as $row) {
+
+                $this->_tvars['list2'][] = array(
+                    'colname'    => $row[$colcname] ?? '',
+                    'colphone'   => $row[$colphone] ?? '',
+                    'colemail'   => $row[$colemail] ?? '',
+                    'coledrpou'   => $row[$coledrpou] ?? '',
+
+                    'coladdress' => $row[$coladdress]  ?? ''
+                );
+            }
+            return;
+        }
+
+        $cnt = 0;
+        $newitems = array();
+        foreach ($data as $row) {
+
+            $c = null;
+            $name = $row[$colcname] ?? '';
+            $phone = $row[$colphone] ?? '';
+
+            if (strlen(trim($name)) == 0) {
+                continue;
+            }
+
+            if (strlen(trim($phone)) > 0) {
+                $c = Customer::getFirst('phone=' . Customer::qstr($phone));
+            }
+
+            if ($c == null) {
+
+                $c = new Customer();
+                $c->type = $t;
+                $c->customer_name = $name;
+
+                if (strlen($row[$colphone] ?? '') > 0) {
+                    $c->phone = $row[$colphone];
+                }
+                if (strlen($row[$colemail] ?? '') > 0) {
+                    $c->email = $row[$colemail];
+                }
+                if (strlen($row[$coledrpou] ?? '') > 0) {
+                    $c->edrpou = $row[$coledrpou];
+                }
+                 
+                if (strlen($row[$coladdress] ?? '') > 0) {
+                    $c->address = $row[$coladdress];
+                }
+
+
+                $c->save();
+                $cnt++;
+            }
+        }
+
+        $this->setSuccess("Імпортовано {$cnt} контрагентів ");        
+        
+          
+        $this->customertable->setVisible(true);
+        $this->importpan->setVisible(false);
+      
+        $this->Reload();         
+          
+    }
+    public function onfromcsv($sender) {
+        $this->customertable->setVisible(false);
+        $this->importpan->setVisible(true);
+        $this->contentview->setVisible(false);
+          
+        
+    }
     public function oncsv($sender) {
         $list = $this->customertable->listform->customerlist->getDataSource()->getItems(-1, -1, 'customer_name');
 
