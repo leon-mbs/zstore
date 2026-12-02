@@ -113,7 +113,7 @@ class DocList extends \App\Pages\Base
         $this->statusform->add(new SubmitButton('bprint'))->onClick($this, 'printlabels' );
         $this->statusform->add(new SubmitButton('bcopy'))->onClick($this, 'onCopy' );
         $this->add(new ClickLink('tocsv', $this, 'oncsv'));
-        $this->add(new ClickLink('tojson', $this, 'onjson'));
+     //   $this->add(new ClickLink('tojson', $this, 'onjson'));
 
 
         if ($docid > 0) {

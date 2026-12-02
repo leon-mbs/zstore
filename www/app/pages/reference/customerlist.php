@@ -1032,7 +1032,7 @@ class CustomerList extends \App\Pages\Base
     
     public function saveImportOnClick($sender) {
         
-        $t = $this->cform->ctype->getValue();
+        $t = $this->importpan->cform->ctype->getValue();
 
         $preview = $this->importpan->cform->cpreview->isChecked();
         $passfirst = $this->importpan->cform->cpassfirst->isChecked();
@@ -1163,10 +1163,10 @@ class CustomerList extends \App\Pages\Base
         $header['A1'] = "Найменування";
         $header['B1'] = "Телефон";
         $header['C1'] = "Email";
-        $header['D1'] = "Місто";
-        $header['E1'] = "Адреса";
-        $header['F1'] = "ЄДРПОУ";
-        $header['G1'] = "Доданий";
+       
+        $header['D1'] = "Адреса";
+        $header['E1'] = "ЄДРПОУ";
+        $header['F1'] = "Доданий";
          
         $i = 1;
         foreach ($list as $item) {
@@ -1174,11 +1174,11 @@ class CustomerList extends \App\Pages\Base
             $data['A' . $i] = $item->customer_name;
             $data['B' . $i] = $item->phone;
             $data['C' . $i] = $item->email;
-            $data['D' . $i] = $item->city;
-            $data['E' . $i] = $item->address;
-            $data['F' . $i] = $item->edrpou;
+          
+            $data['D' . $i] = $item->address;
+            $data['E' . $i] = $item->edrpou;
             if($item->createdon >0) {
-               $data['G' . $i] = Helper::fd($item->createdon);                
+               $data['F' . $i] = Helper::fd($item->createdon);                
             }
 
         }
