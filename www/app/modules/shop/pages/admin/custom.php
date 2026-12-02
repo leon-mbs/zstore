@@ -165,7 +165,7 @@ class Custom extends \App\Pages\Base
         $this->_pages[$page->link] = $page;
 
         usort($this->_pages, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
         $pages=array();
         foreach($this->_pages as $p) {

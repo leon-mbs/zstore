@@ -89,7 +89,7 @@ class Menu extends \Zippy\Html\WebPage
 
 
         usort($cats, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
         foreach($cats as $cat) {
             $iw="disabled<>1 and cat_id=".$cat->cat_id;
