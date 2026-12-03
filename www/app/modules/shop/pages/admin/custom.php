@@ -198,6 +198,11 @@ class Custom extends \App\Pages\Base
                 $xml = $xml . " <url><loc>" . _BASEURL . "sp/{$p->item_id}</loc></url>";
             }
         }
+        foreach ( $this->_pages as $p) {
+            if (strlen($p->link) > 0) {
+                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->link}</loc></url>";
+            }  
+        }
         $xml .= "</urlset>";
         file_put_contents($sm, $xml);
 

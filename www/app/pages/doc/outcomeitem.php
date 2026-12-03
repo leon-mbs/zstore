@@ -73,6 +73,7 @@ class OutcomeItem extends \App\Pages\Base
 
         $this->editdetail->add(new TextInput('editquantity'))->setText("1");
         $this->editdetail->add(new TextInput('editsnumber'))->setText("");
+        $this->editdetail->add(new TextInput('editcomment'))->setText("");
 
         $this->editdetail->add(new Label('qtystock'));
         $this->editdetail->add(new SubmitButton('saverow'))->onClick($this, 'saverowOnClick');
@@ -118,6 +119,7 @@ class OutcomeItem extends \App\Pages\Base
         $row->add(new Label('item_code', $item->item_code));
         $row->add(new Label('msr', $item->msr));
         $row->add(new Label('snumber', $item->snumber));
+        $row->add(new Label('comment', $item->comment));
 
         $row->add(new Label('quantity', H::fqty($item->quantity)));
         $row->add(new Label('sum', H::fa($item->sum)));
@@ -149,6 +151,7 @@ class OutcomeItem extends \App\Pages\Base
         $this->docform->setVisible(false);
         $this->editdetail->edititem->setKey(0);
         $this->editdetail->edititem->setValue('');
+        $this->editdetail->editcomment->setText('');
         $this->editdetail->qtystock->setText('');
         $this->editdetail->editsnumber->setText('');
         $this->_rowid = -1;
@@ -164,6 +167,7 @@ class OutcomeItem extends \App\Pages\Base
         $this->editdetail->edititem->setKey($item->item_id);
         $this->editdetail->edititem->setValue($item->itemname);
         $this->editdetail->editsnumber->setValue($item->snumber);
+        $this->editdetail->editcomment->setValue($item->comment);
 
         $this->editdetail->qtystock->setText(H::fqty($item->getQuantity($this->docform->store->getValue())));
 
@@ -183,6 +187,7 @@ class OutcomeItem extends \App\Pages\Base
 
         $item = Item::load($id);
 
+        $item->comment = trim($this->editdetail->editcomment->getText());
         $item->snumber = trim($this->editdetail->editsnumber->getText());
         $item->quantity = $this->editdetail->editquantity->getDouble();
         $item->sum = H::fa($item->quantity * $item->getPartion());

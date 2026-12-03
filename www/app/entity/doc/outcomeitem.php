@@ -52,6 +52,7 @@ class OutcomeItem extends Document
                               "item_name" => $item->itemname,
                               "item_code" => $item->item_code,
                               "snumber"   => $item->snumber,
+                              "comment"   => $item->comment,
                               "msr"       => $item->msr,
                               "quantity"  => H::fqty($item->quantity),
                               "sum"  => H::fa($item->sum));
