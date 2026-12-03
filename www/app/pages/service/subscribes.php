@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Pages;
+namespace App\Pages\Service;
 
 use App\Entity\Subscribe;
 use App\Helper as H;
@@ -27,10 +27,8 @@ class Subscribes extends \App\Pages\Base
     public function __construct() {
         parent::__construct();
 
-        if (System::getUser()->rolename != 'admins') {
-            System::setErrorMsg("До сторінки має доступ тільки користувачі з роллю admins  ");
-            \App\Application::RedirectError();
-            return  ;
+        if (false == \App\ACL::checkShowSer('Subscribes')) {
+            return;
         }
         $this->add(new Panel('plist'));
         $this->plist->add(new ClickLink('addnew', $this, 'onAdd'));

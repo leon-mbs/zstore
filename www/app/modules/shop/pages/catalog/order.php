@@ -52,8 +52,8 @@ class Order extends Base
             $form->delivery->setValue(Document::DEL_BOY);
         }
 
-        $form->add(new Date('deldate', time()))->setVisible($this->_tvars["isfood"]);
-        $form->add(new \Zippy\Html\Form\Time('deltime', time() + 3600))->setVisible($this->_tvars["isfood"]);
+        $form->add(new Date('deldate', time())) ;
+        $form->add(new \Zippy\Html\Form\Time('deltime', time() + 3600)) ;
 
 
         $form->add(new TextInput('email',$_COOKIE['shop_email']??''));
@@ -95,6 +95,8 @@ class Order extends Base
         
         $this->orderform->baycity->setVisible($dt  == Document::DEL_NP ) ;
         $this->orderform->baypoint->setVisible($dt == Document::DEL_NP ) ;
+        $this->orderform->deldate->setVisible($dt == Document::DEL_SELF  || $dt == Document::DEL_BOY) ;
+        $this->orderform->deltime->setVisible($dt == Document::DEL_SELF  || $dt == Document::DEL_BOY) ;
         
     }
 

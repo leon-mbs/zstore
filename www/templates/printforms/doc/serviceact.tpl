@@ -23,14 +23,15 @@
     </tr>
     {{/iscontract}}
 
-    {{#isdevice}}
+   {{#_cf}}
     <tr>
         <td colspan="7">
-           Прийнято від замовника: {{device}} с/н: {{devsn}}
+            {{fname}}: {{fval}}
         </td>
 
     </tr>
-    {{/isdevice}}
+    {{/_cf}}
+    
     <tr style="font-weight: bolder;">
         <td colspan="7" align="center">
            

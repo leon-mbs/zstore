@@ -36,6 +36,7 @@
         <th style="border-top:1px #000 solid;border-bottom:1px #000 solid;">Код</th>
         <th style="border-top:1px #000 solid;border-bottom:1px #000 solid;"></th>
         <th style="border-top:1px #000 solid;border-bottom:1px #000 solid;">Од.</th>
+        <th style="border-top:1px #000 solid;border-bottom:1px #000 solid;"> </th>
 
 
         <th align="right"   style="border-top:1px #000 solid;border-bottom:1px #000 solid;">Кіл.</th>
@@ -50,6 +51,7 @@
 
         <td align="right" data-type="s">{{snumber}}</td>
         <td>{{msr}}</td>
+        <td>{{comment}}</td>
         <td align="right">{{quantity}}</td>
         <td align="right">{{sum}}</td>
 

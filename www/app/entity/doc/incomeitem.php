@@ -60,7 +60,7 @@ class IncomeItem extends Document
             "_detail"         => $detail,
             'date'            => H::fd($this->document_date),
             "total"           => H::fa($this->amount),
-            "to"              => $this->headerdata["storename"],
+            "to"              => $this->headerdata["storename"] ??'',
          
             "storeemp"             => false,
             "notes"           => nl2br($this->notes),

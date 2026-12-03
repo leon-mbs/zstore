@@ -278,14 +278,14 @@ class ABC extends \App\Pages\Base
             $_detail[$i]['percsum'] = $_detail[$i]['perc'] + $val;
             if ($_detail[$i]['percsum'] <= 80) {
                 $_detail[$i]['group'] = 'A';
-                $_detail[$i]['color'] = 'text-success';
+                $_detail[$i]['color'] = '';
             } else {
                 if ($_detail[$i]['percsum'] <= 95) {
                     $_detail[$i]['group'] = 'B';
                     $_detail[$i]['color'] = 'text-info';
                 } else {
                     $_detail[$i]['group'] = 'C';
-                    $_detail[$i]['color'] = 'text-warning';
+                    $_detail[$i]['color'] = ' text-warning-emphasis';
                 }
             }
             $val = $_detail[$i]['percsum'];

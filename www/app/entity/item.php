@@ -523,7 +523,7 @@ class Item extends \ZCL\DB\Entity
     public function getPriceEx($p=array()) {
         $common = \App\System::getOptions("common");
 
-        if(strlen($p['pricetype'])==0) {
+        if(strlen($p['pricetype']??'')==0) {
             $p['pricetype'] = 'price1';
         }
         $p['store']   = intval($p['store'] ?? null);

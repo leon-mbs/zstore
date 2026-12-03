@@ -83,7 +83,7 @@ class ItemOrder extends \App\Pages\Base
 
         
         usort($items,  function ($a, $b) {
-            return $a['itemname'] > $b['itemname'];
+            return $a['itemname'] <=> $b['itemname'];
         });  
         
         foreach ($items as $item) {

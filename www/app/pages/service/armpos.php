@@ -247,6 +247,7 @@ class ARMPos extends \App\Pages\Base
         $this->add(new Form('editcust'))->setVisible(false);
         $this->editcust->add(new TextInput('editcustname'));
         $this->editcust->add(new TextInput('editphone'));
+        $this->editcust->add(new \ZCL\BT\Tags("editcusttags"))->setSuggestions(\App\Entity\Tag::getSuggestions(\App\Entity\Tag::TYPE_CUSTOMER));
 
         $this->editcust->add(new Button('cancelcust'))->onClick($this, 'cancelcustOnClick');
         $this->editcust->add(new SubmitButton('savecust'))->onClick($this, 'savecustOnClick');
@@ -1132,6 +1133,9 @@ class ARMPos extends \App\Pages\Base
 
         $cust->type = 1;
         $cust->save();
+        $tags = $this->editcust->editcusttags->getTags() ;
+        \App\Entity\Tag::updateTags($tags,\App\Entity\Tag::TYPE_CUSTOMER,(int)$cust->customer_id) ;
+         
         $this->docpanel->form2->customer->setText($cust->customer_name);
         $this->docpanel->form2->customer->setKey($cust->customer_id);
 
@@ -1908,7 +1912,8 @@ class ARMPos extends \App\Pages\Base
         try {
 
             $doc->payed =  \App\Entity\Pay::addPayment($id,time(),$sum,$mf) ;
-            
+            \App\Entity\IOState::addIOState($id, $sum, \App\Entity\IOState::TYPE_BASE_INCOME);                        
+                    
             if($this->pos->usefisc == 1 && strlen($doc->headerdata["fiscalnumber"] ??'') > 0 ) {
             
                 if($this->_tvars['checkbox'] == true) {

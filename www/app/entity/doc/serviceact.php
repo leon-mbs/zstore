@@ -41,14 +41,19 @@ class ServiceAct extends Document
             );
         }
         $totalstr =  \App\Util::money2str($this->payamount);
-
+        $cf=[];
+        
+         foreach ($this->unpackDetails('cflist')  as $f) {
+           $cf[]=   ["fname" => $f->name,"fval" => $f->val];
+         }
         $header = array('date'            => H::fd($this->document_date),
                         "_detail"         => $detail,
+                        "_cf"         => $cf,
                         "customer_name"   => $this->customer_name,
                         "firm_name"       => $firm['firm_name'],
                         "gar"             => $this->headerdata['gar'],
-                        "isdevice"        => strlen($this->headerdata["device"]) > 0,
-                        "device"          => $this->headerdata["device"],
+                        
+                        
                         "isfirm"          => strlen($firm["firm_name"]) > 0,
                         "iscontract"      => $this->headerdata["contract_id"] > 0,
                         "totaldisc"           => $this->headerdata["totaldisc"] > 0 ? H::fa($this->headerdata["totaldisc"]) : false,
@@ -56,8 +61,8 @@ class ServiceAct extends Document
                         "stamp"           => _BASEURL . ($firm['stamp'] ?? ''),
                         "isstamp"         => strlen($firm['stamp'] ?? '') > 0 && is_file(_ROOT . '/' . ltrim($firm['stamp'])), 
                         "bonus"           => ($this->headerdata["bonus"]??0) > 0 ? H::fa($this->headerdata["bonus"]) : false,
-                        "devsn"           => $this->headerdata["devsn"],
-                        "devdesc"           => $this->headerdata["devdesc"],
+                      
+                      
                         "notes"           => $this->notes,
                         "nds"           => false,
                         "document_number" => $this->document_number,
@@ -251,9 +256,9 @@ class ServiceAct extends Document
                         "phone"           => $firm['phone'],
                         "notes"           => nl2br($this->notes),
                         "customer_name"   => $this->customer_name,
-                        "isdevice"        => strlen($this->headerdata["device"]) > 0,
-                        "device"          => $this->headerdata["device"],
-                        "serial"          => $this->headerdata["devsn"],
+                     
+                     
+                      
                         "total"           => H::fa($this->amount)
         );
         if (strlen($this->headerdata['gar']) > 0) {
@@ -287,8 +292,14 @@ class ServiceAct extends Document
         $header['isitems'] = count($detail2) > 0;
 
         $header['ilist'] = $detail2;
-
-
+       
+        $cf=[];
+        
+        foreach ($this->unpackDetails('cflist')  as $f) {
+           $cf[] = ["fname" => $f->name,"fval" => $f->val];
+        }       
+        $header['_cf'] = $cf;
+         
         $header['istotal'] = $header['total'] > 0   ;
 
 

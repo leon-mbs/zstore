@@ -13,6 +13,7 @@ use App\Entity\MoneyFund;
 use App\System;
 use App\Helper as H;
 use Zippy\Html\DataList\DataView;
+use Zippy\Html\DataList\ArrayDataSource;
 use Zippy\Html\Form\AutocompleteTextInput;
 use Zippy\Html\Form\Button;
 use Zippy\Html\Form\Date;
@@ -32,6 +33,7 @@ class ServiceAct extends \App\Pages\Base
 {
     public $_itemlist  = array();
     public $_serlist  = array();
+    public $_cflist  = array();
     private $_doc;
     private $_basedocid = 0;
     private $_rowid     = -1;
@@ -66,7 +68,7 @@ class ServiceAct extends \App\Pages\Base
         $this->docform->customer->onChange($this, 'OnChangeCustomer');
 
         $this->docform->add(new DropDownChoice('contract', array(), 0))->setVisible(false);
-
+ 
        
         $this->docform->add(new TextArea('notes'));
 
@@ -74,9 +76,9 @@ class ServiceAct extends \App\Pages\Base
   
     
         $this->docform->add(new TextInput('phone'));
-        $this->docform->add(new TextInput('device'));
-        $this->docform->add(new TextInput('devsn'));
-        $this->docform->add(new TextArea('devdesc'));
+      
+      
+
         $this->docform->add(new TextInput('gar'));
       
         $this->docform->add(new TextInput('editpayed', "0"));
@@ -102,6 +104,19 @@ class ServiceAct extends \App\Pages\Base
         $this->docform->add(new Label('totaldisc', 0));
         $this->docform->add(new TextInput('edittotaldisc'));
         $this->docform->add(new SubmitButton('btotaldisc'))->onClick($this, 'onTotaldisc');
+      
+        //кастомные поля и статусы
+        $cstate=[];
+        $sercustom =System::getOptions('sercustom') ;
+        if(is_array($sercustom) && count($sercustom)==2) {
+           $this->_cflist = $sercustom['fllist'];
+           foreach( $sercustom['stlist'] as $s) {
+              $cstate[$s->code] = $s->name ;
+           }
+        }
+     
+        
+        $this->docform->add(new DropDownChoice('cstate', $cstate, 0)) ;
 
        
         $this->add(new \App\Widgets\ItemSel('wselitem', $this, 'onSelectItem'))->setVisible(false);
@@ -163,10 +178,7 @@ class ServiceAct extends \App\Pages\Base
 
             $this->docform->phone->setText($this->_doc->headerdata['phone'] ??'');
             $this->docform->gar->setText($this->_doc->headerdata['gar']);
-            $this->docform->device->setText($this->_doc->headerdata['device']);
-            $this->docform->devsn->setText($this->_doc->headerdata['devsn']);
-            $this->docform->devdesc->setText($this->_doc->headerdata['devdesc']);
-
+         
             $this->docform->customer->setKey($this->_doc->customer_id);
             $this->docform->customer->setText($this->_doc->customer_name);
 
@@ -177,6 +189,16 @@ class ServiceAct extends \App\Pages\Base
 
             $this->OnChangeCustomer($this->docform->customer);
             $this->docform->contract->setValue($this->_doc->headerdata['contract_id']);
+            $this->docform->cstate->setValue($this->_doc->headerdata['cstate']??0);
+           
+             
+            $cflistf = $this->_doc->unpackDetails('cflist');
+            foreach($this->_cflist as $f ){
+               if(isset($cflistf[$f->code]) ){
+                  $this->_cflist[$f->code]->val=$cflistf[$f->code]->val; 
+               }
+            }
+            
         } else {
             $this->_doc = Document::create('ServiceAct');
             $this->docform->document_number->setText($this->_doc->nextNumber());
@@ -222,8 +244,10 @@ class ServiceAct extends \App\Pages\Base
         }
         $this->OnPayType($this->docform->paytype);
 
-        $this->docform->add(new DataView('detail', new \Zippy\Html\DataList\ArrayDataSource(new \Zippy\Binding\PropertyBinding($this, '_serlist')), $this, 'detailOnRow'))->Reload();
-        $this->docform->add(new DataView('detail2', new \Zippy\Html\DataList\ArrayDataSource(new \Zippy\Binding\PropertyBinding($this, '_itemlist')), $this, 'detail2OnRow'))->Reload();
+        $this->docform->add(new DataView('detail', new ArrayDataSource(   $this, '_serlist'), $this, 'detailOnRow'))->Reload();
+        $this->docform->add(new DataView('detail2', new  ArrayDataSource(   $this, '_itemlist'), $this, 'detail2OnRow'))->Reload();
+        $this->docform->add(new DataView('cfieldlist', new ArrayDataSource($this, "_cflist"), $this, 'stlistOnRow'))->Reload();
+            
         if (false == \App\ACL::checkShowDoc($this->_doc)) {
             return;
         }
@@ -538,9 +562,9 @@ class ServiceAct extends \App\Pages\Base
 
         $this->_doc->headerdata['phone'] = $this->docform->phone->getText();
         $this->_doc->headerdata['gar'] = $this->docform->gar->getText();
-        $this->_doc->headerdata['device'] = $this->docform->device->getText();
-        $this->_doc->headerdata['devsn'] = $this->docform->devsn->getText();
-        $this->_doc->headerdata['devdesc'] = $this->docform->devdesc->getText();
+
+
+
         $this->_doc->headerdata['store'] = $this->docform->store->getValue();
         $this->_doc->headerdata['contract_id'] = $this->docform->contract->getValue();
         $this->_doc->headerdata['paytype'] = $this->docform->paytype->getValue();
@@ -560,7 +584,16 @@ class ServiceAct extends \App\Pages\Base
         }
         if($this->_doc->headerdata['paytype']==1 && $this->_doc->payed < $this->_doc->payamount) {
            $this->_doc->headerdata['waitpay'] = 1;    
+          
         }
+        $addstate='';                         
+        $cst=   $this->docform->cstate->getValue() ;
+        if($cst !='0' && $cst !=  $this->_doc->getHD('cstate','0') && $sender->id == 'execdoc') {
+            $addstate=$this->docform->cstate->getValueName() ;;  
+        }
+        $this->_doc->headerdata['cstate'] = $cst;
+          
+        $this->_doc->packDetails('cflist', $this->_cflist);
   
         $isEdited = $this->_doc->document_id > 0;
 
@@ -581,7 +614,17 @@ class ServiceAct extends \App\Pages\Base
                 }
                 $this->_doc->updateStatus(Document::STATE_INPROCESS);
                 
+                if(strlen($addstate)>0) {
+                 
+                    $msg = new \App\Entity\Message();
+                    $msg->message = $addstate;
+                    $msg->created = time();
+                    $msg->user_id = System::getUser()->user_id;
+                    $msg->item_id = $this->_doc->document_id;
+                    $msg->item_type = \App\Entity\Message::TYPE_DOC;
 
+                    $msg->save();           
+                }
             }
 
 
@@ -844,11 +887,8 @@ class ServiceAct extends \App\Pages\Base
         $this->docform->phone->setText($cust->phone);
     }
 
-    public function cancelcustOnClick($sender) {
-        $this->editcust->setVisible(false);
-        $this->docform->setVisible(true);
-    }
-  
+
+     
     public function OnCustomerFirm($sender) {
         $c = $this->docform->customer->getKey();
       
@@ -864,6 +904,12 @@ class ServiceAct extends \App\Pages\Base
     }
 
    
+    public function stlistOnRow($row) {
+      $r = $row->getDataItem();
+      $row->add(new Label('cfieldname', $r->name));
+      $row->add(new TextArea('cfieldval' ))->setText(new \Zippy\Binding\PropertyBinding($r,'val') );
+       
+    }
 
    
 }

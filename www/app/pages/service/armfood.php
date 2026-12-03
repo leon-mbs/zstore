@@ -476,7 +476,7 @@ class ARMFood extends \App\Pages\Base
 
         $this->_catlist = Category::find(" cat_id in(select cat_id from  items where  disabled <>1  ) and detail  not  like '%<nofastfood>1</nofastfood>%' ");
         usort($this->_catlist, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
 
         $this->docpanel->catpan->catlist->Reload();
@@ -915,7 +915,7 @@ class ARMFood extends \App\Pages\Base
 
         $this->_catlist = Category::find(" cat_id in(select cat_id from  items where  disabled <>1  ) and detail  not  like '%<nofastfood>1</nofastfood>%' ");
         usort($this->_catlist, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
         $this->docpanel->catpan->catlist->Reload();
 

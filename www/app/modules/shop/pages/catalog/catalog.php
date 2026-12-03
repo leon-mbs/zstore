@@ -175,25 +175,25 @@ class Catalog extends Base
         if ($sort == 0) {
             //  $order = "price asc";
             usort($this->_list, function ($a, $b) {
-                return $a->getPriceFinal() > $b->getPriceFinal();
+                return $a->getPriceFinal() <=> $b->getPriceFinal();
             });
         }
         if ($sort == 1) {
             // $order = "price desc";
             usort($this->_list, function ($a, $b) {
-                return $a->getPriceFinal() < $b->getPriceFinal();
+                return $b->getPriceFinal() <=> $a->getPriceFinal();
             });
         }
         if ($sort == 2) {
             //  $order = "rating desc";
             usort($this->_list, function ($a, $b) {
-                return $a->getRating() < $b->getRating();
+                return $b->getRating() <=> $a->getRating();
             });
         }
         if ($sort == 3) {
             //  $order = "comments desc";
             usort($this->_list, function ($a, $b) {
-                return $a->comments < $b->comments;
+                return $a->comments <=> $b->comments;
             });
         }
 
@@ -206,7 +206,7 @@ class Catalog extends Base
         if ($sort == -1) {
             // $order = "productname";
             usort($this->_list, function ($a, $b) {
-                return $a->itemname > $b->itemname;
+                return $a->itemname <=> $b->itemname;
             });
         }
 

@@ -57,7 +57,7 @@ class Custom extends \App\Pages\Base
         if (!is_array($shop)) {
             $shop = array();
         }
-        $this->_pages =    $shop['pages'];
+        $this->_pages =    $shop['pages']??[];
         if (!is_array($this->_pages)) {
             $this->_pages = array();
         }
@@ -77,10 +77,10 @@ class Custom extends \App\Pages\Base
         $this->newlist->Reload() ;
 
         
-        $this->add(new Panel('articlesspan'));
+        $this->add(new Panel('articlespan'));
 
-        $this->articlesspan->add(new ClickLink('artadd'))->onClick($this, 'artaddOnClick');
-        $this->articlesspan->add(new DataView('artlist', new ArrayDataSource($this, "_artlist"), $this, 'artlistOnRow'));
+        $this->articlespan->add(new ClickLink('artadd'))->onClick($this, 'artaddOnClick');
+        $this->articlespan->add(new DataView('artlist', new ArrayDataSource($this, "_artlist"), $this, 'artlistOnRow'));
         $this->ArtUpdate() ;
     
         $this->add(new Form('articleform'))->onSubmit($this, 'saveArtOnClick');
@@ -108,7 +108,7 @@ class Custom extends \App\Pages\Base
         $this->pageform->clean();
         $this->pageform->setvisible(true);
         $this->pagespan->setvisible(false);
-        $this->articlesspan->setvisible(false);
+        $this->articlespan->setvisible(false);
 
     }
     public function peditOnClick($sender) {
@@ -124,14 +124,14 @@ class Custom extends \App\Pages\Base
 
         $this->pageform->setvisible(true);
         $this->pagespan->setvisible(false);
-        $this->articlesspan->setvisible(false);
+        $this->articlespan->setvisible(false);
 
     }
     public function pcancelOnClick($sender) {
 
         $this->pageform->setvisible(false);
         $this->pagespan->setvisible(true);
-        $this->articlesspan->setvisible(true);
+        $this->articlespan->setvisible(true);
    
     }
     public function pdelOnClick($sender) {
@@ -165,7 +165,7 @@ class Custom extends \App\Pages\Base
         $this->_pages[$page->link] = $page;
 
         usort($this->_pages, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
         $pages=array();
         foreach($this->_pages as $p) {
@@ -197,6 +197,11 @@ class Custom extends \App\Pages\Base
             } else {
                 $xml = $xml . " <url><loc>" . _BASEURL . "sp/{$p->item_id}</loc></url>";
             }
+        }
+        foreach ( $this->_pages as $p) {
+            if (strlen($p->link) > 0) {
+                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->link}</loc></url>";
+            }  
         }
         $xml .= "</urlset>";
         file_put_contents($sm, $xml);
@@ -276,7 +281,7 @@ class Custom extends \App\Pages\Base
         $this->articleform->clean();
         $this->articleform->adate->setDate(time());
         $this->articleform->setvisible(true);
-        $this->articlesspan->setvisible(false);
+        $this->articlespan->setvisible(false);
         $this->pagespan->setvisible(false);
 
     }
@@ -291,7 +296,7 @@ class Custom extends \App\Pages\Base
         $this->articleform->adate->setDate($a->createdon) ;
       
         $this->articleform->setvisible(true);
-        $this->articlesspan->setvisible(false);
+        $this->articlespan->setvisible(false);
         $this->pagespan->setvisible(false);
     }
     
@@ -314,7 +319,7 @@ class Custom extends \App\Pages\Base
         $this->ArtUpdate() ;
 
         $this->articleform->setvisible(false);
-        $this->articlesspan->setvisible(true);
+        $this->articlespan->setvisible(true);
         $this->pagespan->setvisible(true);
  
     }
@@ -330,7 +335,7 @@ class Custom extends \App\Pages\Base
     public function artcancelOnClick($sender) {
 
         $this->articleform->setvisible(false);
-        $this->articlesspan->setvisible(true);
+        $this->articlespan->setvisible(true);
         $this->pagespan->setvisible(true);
 
     }
@@ -344,7 +349,7 @@ class Custom extends \App\Pages\Base
        }
      
         
-       $this->articlesspan->artlist->Reload() ;
+       $this->articlespan->artlist->Reload() ;
 
     }
     

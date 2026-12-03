@@ -33,7 +33,7 @@ class Main extends Base
         $this->_catlist  = Category::find(" detail  not  like '%<noshop>1</noshop>%' and  coalesce(parent_id,0)=" . $id);
 
         usort($this->_catlist, function ($a, $b) {
-            return $a->order > $b->order;
+            return $a->order <=> $b->order;
         });
 
 

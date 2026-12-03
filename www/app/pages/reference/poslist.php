@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Pages;
+namespace App\Pages\Reference;
 
 use App\Entity\Pos;
 use App\Helper as H;
@@ -26,10 +26,8 @@ class PosList extends \App\Pages\Base
 
     public function __construct() {
         parent::__construct();
-        if (System::getUser()->rolename != 'admins') {
-            System::setErrorMsg("До сторінки має доступ тільки користувачі з роллю admins  ");
-            \App\Application::RedirectError();
-            return  ;
+        if (false == \App\ACL::checkShowRef('PosList')) {
+            return;
         }
         $this->_blist = \App\Entity\Branch::getList(\App\System::getUser()->user_id);
 

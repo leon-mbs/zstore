@@ -20,6 +20,7 @@ use Zippy\Html\Form\TextArea;
 use Zippy\Html\Form\TextInput;
 use Zippy\Html\Form\CheckBox;
 use Zippy\Html\Label;
+use Zippy\Html\Panel;
 use Zippy\Html\Link\ClickLink;
 use Zippy\Html\Link\SubmitLink;
 
@@ -140,7 +141,9 @@ class Order extends \App\Pages\Base
       
         $this->docform->add(new TextInput('bayhouse'));
         $this->docform->add(new TextInput('bayflat'));
-  
+      
+        $this->docform->add(new ClickLink('fromcsv', $this, 'toimport'));
+    
         $this->OnDelivery($this->docform->delivery);
         $this->OnPayType($this->docform->paytype);
 
@@ -172,6 +175,7 @@ class Order extends \App\Pages\Base
         $this->editcust->add(new TextArea('editcustcomment'));
         $this->editcust->add(new Button('cancelcust'))->onClick($this, 'cancelcustOnClick');
         $this->editcust->add(new SubmitButton('savecust'))->onClick($this, 'savecustOnClick');
+        $this->editcust->add(new \ZCL\BT\Tags("editcusttags"))->setSuggestions(\App\Entity\Tag::getSuggestions(\App\Entity\Tag::TYPE_CUSTOMER));
 
         //добавление нового товара
         $this->add(new Form('editnewitem'))->setVisible(false);
@@ -182,7 +186,23 @@ class Order extends \App\Pages\Base
         $this->editnewitem->add(new Button('cancelnewitem'))->onClick($this, 'cancelnewitemOnClick');
         $this->editnewitem->add(new DropDownChoice('editnewcat', \App\Entity\Category::getList(), 0));
         $this->editnewitem->add(new SubmitButton('savenewitem'))->onClick($this, 'savenewitemOnClick');
+      
+        $this->add(new Panel('importpan'))->setVisible(false);
+        $form=  $this->importpan->add(new Form('cform'));
+        
+        $form->add(new SubmitButton('saveimport'))->onClick($this, 'saveImportOnClick');
+        $form->add(new ClickLink('cancelimport'))->onClick($this, 'cancelimport');
+        $cols = array(0 => '-', 'A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E', 'F' => 'F' );
+       
+        $form->add(new \Zippy\Html\Form\File("zfilename"));
 
+        $form->add(new DropDownChoice("zcolname", $cols));
+        $form->add(new DropDownChoice("zcolcode", $cols));
+        $form->add(new DropDownChoice("zcolqty", $cols));
+        $form->add(new DropDownChoice("zcolprice", $cols));
+        $form->add(new CheckBox("zpassfirst"));
+     
+       
 
         if ($docid > 0) {    //загружаем   содержимое  документа настраницу
             $this->_doc = Document::load($docid)->cast();
@@ -902,6 +922,11 @@ class Order extends \App\Pages\Base
 
         $cust->type = 1;
         $cust->save();
+        
+        $tags = $this->editcust->editcusttags->getTags() ;
+        \App\Entity\Tag::updateTags($tags,\App\Entity\Tag::TYPE_CUSTOMER,(int)$cust->customer_id) ;
+        
+        
         $this->docform->customer->setText($cust->customer_name);
         $this->docform->customer->setKey($cust->customer_id);
         $this->docform->phone->setText($cust->phone);
@@ -938,8 +963,8 @@ class Order extends \App\Pages\Base
         } else {
             $this->docform->address->setVisible(false);
         }
-        $this->docform->dt->setVisible($dtype==2);
-        $this->docform->time->setVisible($dtype==2);
+        $this->docform->dt->setVisible($dtype==1 || $dtype==2 );
+        $this->docform->time->setVisible($dtype==1 || $dtype==2);
   
         $this->docform->deliverynp->setVisible($dtype == Document::DEL_NP);
 
@@ -1166,5 +1191,108 @@ class Order extends \App\Pages\Base
         
      
     }
+    
+    
+    
+    public function toimport($sender) {
+        $this->docform->setVisible(false);
+        $this->importpan->setVisible(true);
+        
+    }
+    public function cancelimport($sender) {
+        $this->importpan->setVisible(false);
+        $this->docform->setVisible(true);
+      
+    }
+    
+    public function saveImportOnClick($sender) {
+       
+        $this->_tovarlist=[];
+        $passfirst = $this->importpan->cform->zpassfirst->isChecked();
+        $colname = $this->importpan->cform->zcolname->getValue();
+        $colcode = $this->importpan->cform->zcolcode->getValue();
+
+        $colqty = $this->importpan->cform->zcolqty->getValue();
+        $colprice = $this->importpan->cform->zcolprice->getValue();
+
+        if ($colname === '0') {
+            $this->setError('Не вказано колонку з назвою');
+            return;
+        }
+        if ($colqty === '0') {
+            $this->setError('Не вказано колонку з кількістю');
+            return;
+        }     
+        $file = $this->importpan->cform->zfilename->getFile();
+        if (strlen($file['tmp_name']) == 0) {
+
+            $this->setError('Не вибраний файл');
+            return;
+        }
+        $data = array();
+        $oSpreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file['tmp_name']); // Вариант и для xls и xlsX
+
+
+        $oCells = $oSpreadsheet->getActiveSheet()->getCellCollection();
+
+        for ($iRow = ($passfirst ? 2 : 1); $iRow <= $oCells->getHighestRow(); $iRow++) {
+
+            $row = array();
+            for ($iCol = 'A'; $iCol <= $oCells->getHighestColumn(); $iCol++) {
+                $oCell = $oCells->get($iCol . $iRow);
+                if ($oCell) {
+                    $row[$iCol] = $oCell->getValue();
+                }
+            }
+            $data[$iRow] = $row;
+        }
+
+        unset($oSpreadsheet);  
+        
+        
+    foreach ($data as $row) {
+
+
+            $item = null;
+            $itemname = trim($row[$colname] ?? '');
+            $itemcode = trim($row[$colcode] ?? '');
+
+            if (strlen($itemname) > 0) {
+
+                if (strlen($itemname) > 0) {
+                    $item = Item::getFirst('itemname=' . Item::qstr($itemname));
+                }
+                if (strlen($itemcode) > 0) {
+                    $code = Item::qstr($itemcode) ;
+                    $item = Item::getFirst("item_code={$code} or bar_code={$code}");
+                }
+
+
+                $price = str_replace(',', '.', trim($row[$colprice] ?? ''));
+                $qty = str_replace(',', '.', trim($row[$colqty] ?? ''));
+
+                if ($item == null) {
+                    $this->setError("Не знайдено товар {$itemname} {$itemcode}");
+                    return;
+                }
+                if ($qty > 0) {
+                    $item->price = $price;
+                    $item->quantity = $qty;
+
+                    $this->_tovarlist[] = $item;
+                }
+            }
+        }        
+        
+             
+        $this->docform->detail->Reload();
+        $this->calcTotal();
+        $this->calcPay();
+        $this->docform->setVisible(true);
+        $this->importpan->setVisible(false);
+ 
+    }
+        
+    
     
 }

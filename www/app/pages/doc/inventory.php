@@ -485,7 +485,7 @@ class Inventory extends \App\Pages\Base
 
     public function OnSortName($sender) {
          usort($this->_itemlist, function ($a, $b) {
-            return $a->itemname > $b->itemname;
+            return $a->itemname <=> $b->itemname;
         });
         $this->docform->detail->Reload();
         
@@ -493,7 +493,7 @@ class Inventory extends \App\Pages\Base
         
     public function OnSortCode($sender) {
          usort($this->_itemlist, function ($a, $b) {
-            return $a->item_code > $b->item_code;
+            return $a->item_code <=> $b->item_code;
         });
         $this->docform->detail->Reload();
 

@@ -50,7 +50,7 @@ class ProductList extends \App\Pages\Base
         $this->_grouplist = Category::findFullData($clist);
 
         usort($this->_grouplist, function ($a, $b) {
-            return $a->full_name > $b->full_name;
+            return $a->full_name <=> $b->full_name;
         });
 
         $fc = new Category();

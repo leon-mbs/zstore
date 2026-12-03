@@ -80,13 +80,14 @@
                         <small>Не включаючи адресу сайту. Допускаються тільки  латиничні символи (наприклад:  news,  about_us,  dostavka)</small>
                         
                     </div> 
-                    <div class="mb-2">
-                        <label for="pageorder">Порядковий  номер    </label>
-                        <input pattern="[0-9]+" required="required" style="width:40px;" zippy="pageorder" class="form-control ">
-
+                    <div class="mb-2 row">
+                        <label class="col-3 col-form-label"  for="pageorder">Порядковий  номер    </label>
+                        <div class="col-2">
+                        <input pattern="[0-9]+" required="required" style="width:60px;" zippy="pageorder" class="form-control ">
+                         </div>
                         <small>Номер  порядку виводу  в  меню</small>
-                        
-                    </div> 
+                       </div>    
+                     
                     <div class="mb-2">
                         <label for="pagetext">Зміст  </label>
                         <textarea zippy="pagetext" class="form-control ">
@@ -105,7 +106,7 @@
                </div>
  
  
-              <div class="col-12 col-md-10   col-xl-8 " zippy="articlesspan">
+              <div class="col-12 col-md-10   col-xl-8 " zippy="articlespan">
           
                 <h4>Статті блогу   </h4>
                 <a class="btn btn-info" zippy="artadd">Додати</a>

@@ -21,7 +21,11 @@ class CronTask extends \ZCL\DB\Entity
     public const TYPE_EVENTCUST='eventcust' ;
     public const TYPE_AUTOSHIFT='autoshift' ;
    
-    
+    public const STATE_NEW=0 ;
+    public const STATE_REPEAT=1 ;
+    public const STATE_DONE=2 ;
+    public const STATE_FAIL=3 ;
+     
     protected function init() {
 
         $this->id = 0;
@@ -65,10 +69,12 @@ class CronTask extends \ZCL\DB\Entity
         }
         \App\Helper::setKeyVal('lastcron', time()) ;
         \App\Helper::setKeyVal('stopcron', 'false') ;
-
+     
+        $conn = \ZDB\DB::getConnect()  ;
+        $conn->Execute("delete from crontask where starton < ADDDATE( now(), INTERVAL -3 day)");
+      
         try {
-            $conn = \ZDB\DB::getConnect()  ;
-
+          
             //задачи    при  каждом  вызове
 
             self::doQueue();
@@ -140,7 +146,7 @@ class CronTask extends \ZCL\DB\Entity
         $ret="";
         $conn=\ZDB\DB::getConnect() ;
 
-        $where =" starton <= NOW() "  ;
+        $where ="coalesce(state,0) < 2 and  starton <= NOW() "  ;
         if($task_id >0 ) {
             $where = " id = ". $task_id    ;        
         }
@@ -211,16 +217,28 @@ class CronTask extends \ZCL\DB\Entity
 
 
                 if($done) {
-                   CronTask::delete($task->id) ;
-                }   
+//                   CronTask::delete($task->id) ;
+                   $task->state=self::STATE_DONE; 
+                   $task->save() ;
+                }  
+                
+                 
+                 
             } catch(\Throwable  $e) {
                 $msg = $e->getMessage();
                 $logger->error($msg);
-             //   $task->starton +=  (12 *3600) ;
-             //   $task->save() ;//откладываем  //todo
+                if($task->state==self::STATE_REPEAT) {
+                   $task->state=self::STATE_FAIL;  
+                }
+                if($task->state==self::STATE_NEW) {
+                   $task->state=self::STATE_REPEAT;    
+                   $task->starton +=  (3600) ; //откладываем на повтор                  
+                }
+                
+                $task->save() ; 
                 
             }    
-
+             
         }
          
     }

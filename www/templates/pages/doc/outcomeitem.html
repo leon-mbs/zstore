@@ -83,12 +83,13 @@
                             <th>Назва</th>
                             <th>Код</th>
                             <th>Од.</th>
+                         
                            
                             <th> {{#usesnumber}}
                             Серія
                              {{/usesnumber}}
                             </th>
-
+                              <th> </th>
                            
                             <th   class="text-end">Кіл.</th>
                             <th   class="text-end">На суму</th>
@@ -99,9 +100,10 @@
                             <td zippy="item"></td>
                             <td zippy="item_code"></td>
                             <td zippy="msr"></td>
-                           
+                            
                             <td zippy="snumber"></td>
-
+                           <td zippy="comment"></td>
+                          
                             
                             <td zippy="quantity" class="text-end"></td>
                             <td zippy="sum" class="text-end"></td>
@@ -170,6 +172,12 @@
 
                     <input onkeydown="onItem()" style="width:100px;" type="text" zippy="editquantity" class="form-control qtyprice"
                             required="on"  pattern="[0-9,\.]+"/>
+
+                </div>
+                 <div class="mb-2">
+                    <label for="editcomment">Коментар</label>
+
+                    <input   zippy="editcomment" class="form-control  "                           />
 
                 </div>
 

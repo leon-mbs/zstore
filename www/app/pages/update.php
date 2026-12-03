@@ -46,15 +46,12 @@ class Update extends \App\Pages\Base
       
  
         
-        $this->_sql['6.13.0']='update6130to6140.sql';
-        $this->_sql['6.14.0']='update6140to6150.sql';
-        $this->_sql['6.15.0']='update6150to6160.sql';
-        $this->_sql['6.16.0']='update6160to6170.sql';
-        $this->_sql['6.17.0']='update6170to6180.sql';
+   
         $this->_sql['6.18.0']='update6180to800.sql';
         $this->_sql['8.0.0']='update800to810.sql';
         $this->_sql['8.1.0']='update810to820.sql';
         $this->_sql['8.2.0']='update820to830.sql';
+        $this->_sql['8.3.0']='update830to840.sql';
  
          
         $this->_tvars['curversion'] = System::CURR_VERSION;

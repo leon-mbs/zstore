@@ -122,7 +122,7 @@ class PayTable extends \App\Pages\Base
         $row->add(new Label("amountin"))->setText(H::fa($event->amount)) ;
         $row->add(new Label("amountout"))->setText(H::fa($event->amount)) ;
         if($event->nopay) {
-            $row->amountout->setAttribute('class', 'text-warning');
+            $row->amountout->setAttribute('class', 'text-warning-emphasis');
         }
         $row->amountin->setVisible($event->paytype==1);
         $row->amountout->setVisible($event->paytype==2);
