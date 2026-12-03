@@ -171,10 +171,10 @@ class Admin extends \App\Pages\Base
         $this->sms->smscluban->setText($sms['smscluban']);
         $this->sms->smsclubvan->setText($sms['smsclubvan']);
 
-        $this->sms->smscustlang->setValue($sms['smscustlang']);
-        $this->sms->smscustscript->setText( base64_decode($sms['smscustscript'] ));
+        $this->sms->smscustlang->setValue($sms['smscustlang']??'');
+        $this->sms->smscustscript->setText( base64_decode($sms['smscustscript']??'' ));
 
-        $this->sms->smstype->setValue($sms['smstype']);
+        $this->sms->smstype->setValue($sms['smstype']??'');
 
         $this->onSMSType($this->sms->smstype);
 
@@ -186,11 +186,11 @@ class Admin extends \App\Pages\Base
         $form->add(new TextInput('emailfrom',$opt['emailfrom']))  ;
 
         $form->add(new DropDownChoice('emailtype',[],$opt['usesmtp'] ? 1:0))->onChange($this, 'onEmailType');  ;
-        $form->add(new TextInput('emailuser',$opt['user']))  ;
-        $form->add(new TextInput('emailhost',$opt['host']))  ;
-        $form->add(new TextInput('emailport',$opt['port']))  ;
-        $form->add(new TextInput('emailpass',$opt['pass']))  ;
-        $form->add(new CheckBox('tls',$opt['tls']))  ;
+        $form->add(new TextInput('emailuser',$opt['user']??''))  ;
+        $form->add(new TextInput('emailhost',$opt['host']??''))  ;
+        $form->add(new TextInput('emailport',$opt['port']??''))  ;
+        $form->add(new TextInput('emailpass',$opt['pass']??''))  ;
+        $form->add(new CheckBox('tls',$opt['tls']??''))  ;
         $form->add(new CheckBox('usecron',$opt['usecron']?? false))  ;
          
         $form->add(new SubmitButton('saveemail'))->onClick($this, 'saveEmailOnClick');

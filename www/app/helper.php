@@ -1037,7 +1037,7 @@ class Helper
 
         $ret = $conn->GetOne("select vald from  keyval  where  keyd=" . $conn->qstr($key));
 
-        if(strlen($ret) == 0) {
+        if(strlen($ret??'') == 0) {
             $ret = "";
         }
 
