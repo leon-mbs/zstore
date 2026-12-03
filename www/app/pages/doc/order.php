@@ -963,8 +963,8 @@ class Order extends \App\Pages\Base
         } else {
             $this->docform->address->setVisible(false);
         }
-        $this->docform->dt->setVisible($dtype==2);
-        $this->docform->time->setVisible($dtype==2);
+        $this->docform->dt->setVisible($dtype==1 || $dtype==2 );
+        $this->docform->time->setVisible($dtype==1 || $dtype==2);
   
         $this->docform->deliverynp->setVisible($dtype == Document::DEL_NP);
 

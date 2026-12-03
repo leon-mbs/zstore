@@ -173,17 +173,45 @@ class OrderList extends \App\Pages\Base
         $row->add(new Label('send_date', H::fd($sd)))->setVisible(false);
         if($sd>0){
             $row->send_date->setVisible(true) ;
-             if($sd <time() )  {
-                 $row->send_date->setAttribute('class','text-danger') ;
-            }            
             if(date('Ymd')===date('Ymd',$sd) )  {
                  $row->send_date->setAttribute('class','text-warning-emphasis') ;
-            }
+            }            
+            if($sd <time() )  {
+                 $row->send_date->setAttribute('class','text-danger') ;
+            }            
+
 
             
         }
         
-        
+         $row->add(new Label('del_type' ))->setText('<i class="fa fa-truck"></i>',true)   ;  ;
+
+         $dtype=$doc->getHD('delivery',0) ;
+       
+         if($dtype==1) {
+            $row->del_type->setText('<i class="fa fa-walking"></i>',true)   ;
+         }
+         if($dtype==2) {
+            $row->del_type->setText('<i class="fa fa-bicycle"></i>',true)   ;
+         }
+    
+    
+         $row->add(new Label('del_date',"")) ;    
+         $dt=$doc->getHD('deltime',0) ;
+         if( ($dtype ==1 || $dtype ==2) &&  in_array( $doc->state,[1,7,23]) ) {
+            $row->del_date->setText(H::fdt($dt) )   ;
+            if($dt < strtotime("+3 hour") )  {
+               $row->del_date->setAttribute("class","text-warning-emphasis" )  ;  
+            }         
+            if($dt < strtotime("+1 hour") )  {
+               $row->del_date->setAttribute("class","text-danger" )  ;  
+            }
+
+            
+            
+         }
+         
+            
         $row->add(new Label('onotes', $doc->notes));
         $row->add(new Label('emp', $doc->username));
         $row->add(new Label('source', $this->_ss[$doc->getHD('salesource')]??''));
