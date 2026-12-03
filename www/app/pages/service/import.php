@@ -38,10 +38,7 @@ class Import extends \App\Pages\Base
         $form->add(new DropDownChoice("icompare", array(), 0));
 
         $form->add(new DropDownChoice("item_type", Item::getTypes(), 0));
-
-        $form->add(new DropDownChoice("store", Store::getList(), H::getDefStore()));
-        $form->add(new Date("docdate", time()));   // дата документа оприходования (например, дата начальных остатков)
-
+       
         $form->add(new \Zippy\Html\Form\File("filename"));
         $cols = array(0 => '-', 'A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E', 'F' => 'F', 'G' => 'G', 'H' => 'H', 'I' => 'I', 'J' => 'J', 'K' => 'K', 'L' => 'L', 'M' => 'M', 'N' => 'N', 'O' => 'O','P' => 'P','Q' => 'Q' );
         $form->add(new DropDownChoice("colname", $cols,$sc['colname'] ?? 0));
@@ -150,8 +147,7 @@ class Import extends \App\Pages\Base
         $form->add(new DropDownChoice("zcolqty", $cols));
         $form->add(new DropDownChoice("zcolprice", $cols));
         $form->add(new CheckBox("zpassfirst"));
-        $form->add(new CheckBox("zpreview"));
-
+       
         $form->onSubmit($this, "oZImport");
 
     
@@ -580,9 +576,7 @@ class Import extends \App\Pages\Base
     }
 
     public function onNImport($sender) {
-        $store = $this->nform->nstore->getValue();
-        $c = $this->nform->ncust->getKey();
-        //$checkname = $this->nform->ncheckname->isChecked();
+           //$checkname = $this->nform->ncheckname->isChecked();
 
         $preview = $this->nform->npreview->isChecked();
         $passfirst = $this->nform->npassfirst->isChecked();
@@ -606,10 +600,7 @@ class Import extends \App\Pages\Base
             return;
         }
 
-        if ($c == 0) {
-            $this->setError('Не обрано постачальника');
-            return;
-        }
+      
 
         $file = $this->nform->nfilename->getFile();
         if (strlen($file['tmp_name']) == 0) {
@@ -650,25 +641,7 @@ class Import extends \App\Pages\Base
 
         unset($oSpreadsheet);
 
-        if ($preview) {
-
-            $this->_tvars['preview3'] = true;
-            $this->_tvars['list'] = array();
-            foreach ($data as $row) {
-
-                $this->_tvars['list'][] = array(
-                    'colname'    => $row[$colname] ?? '',
-                    'colcode'    => $row[$colcode] ?? '',
-                    'colbarcode' => $row[$colbarcode] ?? '',
-                    'colqty'     => $row[$colqty] ?? '',
-                    'colbrand'   => $row[$colbrand] ?? '',
-                    'colmsr'     => $row[$colmsr] ?? '',
-                    'colprice'   => $row[$colprice]  ?? ''
-                );
-            }
-            return;
-        }
-
+        
         $cnt = 0;
         $items = array();
         foreach ($data as $row) {
@@ -796,23 +769,7 @@ class Import extends \App\Pages\Base
         }
 
         unset($oSpreadsheet);
-
-        if ($preview) {
-
-            $this->_tvars['preview4'] = true;
-            $this->_tvars['list'] = array();
-            foreach ($data as $row) {
-
-                $this->_tvars['list'][] = array(
-                    'colname'    => $row[$colname] ?? '',
-                    'colcode'    => $row[$colcode] ?? '',
-
-                    'colqty'     => $row[$colqty] ?? '',
-                    'colprice'   => $row[$colprice]  ?? ''
-                );
-            }
-            return;
-        }
+   
 
         $cnt = 0;
         $items = array();

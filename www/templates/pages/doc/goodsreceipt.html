@@ -136,6 +136,8 @@
                     {{#usesnumberitem}}
                        &nbsp;&nbsp;  <a zippy="opensn"  > Введення за  серійними номерами</a>
                     {{/usesnumberitem}} 
+                       <a zippy="fromcsv" class="  ms-4  "  > <i class="fa fa-download"></i> Імпорт</a>            
+                 
                     </div>
                   
 
@@ -614,7 +616,111 @@
                 </div>
             </div>
         </form>        
-        
+  <div zippy="importpan" class="col-12 col-md-10 col-xl-6   ">
+             <h3>Імпорт прибуткової накладної
+                    <i class="fa fa-info-circle" style="cursor:pointer;font-size:16px;" data-container="body"
+                       data-bs-toggle="popover"
+                       data-bs-placement="bottom"  data-bs-content="Імпорт накладної з Excel файлу.
+                       Для розташування даних необхідно вказати номери відповідних колонок (перевіряється на унікальність артикул і найменування).
+                       У результаті створюється документ Прибуткова накладна, який слід провести після введення оплат та інших атрибутів.
+                       Також є можливість попереднього перегляду даних. "></i>
+                </h3>
+
+                
+                <form zippy="cform" class="row" enctype="multipart/form-data">
+                 
+                    <div class="col-6  col-xl-6  col-xxl-4">
+                        
+                        
+
+                        <div class="mb-2">
+                            <label class="form-label" for="nfilename">Файл імпорту</label>
+                            <input type="file" zippy="nfilename" class="form-control  "/>
+
+                        </div>
+                         <div class="  form-check">
+                            <input zippy="npassfirst" type="checkbox" class="form-check-input">
+                            <label class="form-check-label" for="npassfirst">Пропустити першу строку</label>
+                        </div>
+                       
+                        <div class="mt-2">
+                            <a zippy="cancelimport" class="btn btn-secondary"    >Скасувати</a>
+                            <input  zippy="saveimport" class="btn btn-success ms-4" type="submit" value="Завантажити"/>
+                        </div>
+
+                    </div>
+               <div class="col-6 col-xl-4">
+                        <div class=" ">
+                            <label><b>Номери колонок Excel файлу</b> </label>
+
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="ncolname">Найменування</label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="ncolname" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="ncolcode">Код, артикул</label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="ncolcode" class="form-select  ">
+                            </select>   </div>
+                        </div>
+                        <div class="  row">
+                            <label  class="col-8 col-form-label" for="ncolbarcode">Штрих код</label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="ncolbarcode" class="form-select  ">
+                            </select>  </div>
+                        </div>
+
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="ncolmsr">Од. виміру</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="ncolmsr" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                   
+
+                    </div> 
+                    <div class="col-6 col-xl-4">
+                        <div class=" ">
+                            <label> &nbsp; </label>
+
+                        </div>
+                     <div class="  row">
+                            <label  class="col-8 col-form-label" for="ncolbrand">Бренд</label>
+                            <div class="col-4">
+                                <select style="width:100px;" zippy="ncolbrand" class="form-select  ">
+                                </select>  
+                           </div> 
+                        </div>
+  
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="ncoldesc">Опис </label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="ncoldesc" class="form-select  ">
+                            </select>   </div>
+                        </div>
+
+                        <div class="  row">
+                            <label class="col-8 col-form-label" data-label="ncolqty" for="ncolqty">Кількість</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="ncolqty" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="ncolprice">Вхідна ціна</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="ncolprice" class="form-select  ">
+                            </select>  </div>
+                        </div>
+
+                    </div> 
+
+
+                </form>
+ 
+            </div>          
         
         {{#usescanner}}
         <script>

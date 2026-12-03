@@ -183,6 +183,9 @@
                   
                     {{/usescanner}}                     
                     <a zippy="addrow" class="btn btn-primary  ">Додати товар</a>
+                    
+                    <a zippy="fromcsv" class="  ms-4  "  > <i class="fa fa-download"></i> Імпорт</a>            
+                 
                     <table class="table table-sm">
                         <tr>
                             <th>Назва</th>
@@ -497,6 +500,81 @@
                 </div>
             </div>
         </form>
+        
+ <div zippy="importpan" class="col-12 col-md-10 col-xl-6   ">
+                 <h3>Імпорт замовлення
+                    <i class="fa fa-info-circle" style="cursor:pointer;font-size:16px;" data-container="body"
+                       data-bs-toggle="popover"
+                       data-bs-placement="bottom"  data-bs-content="Імпорт накладної з Excel файлу.
+                       Для розташування даних необхідно вказати номери відповідних колонок (перевіряється на унікальність артикул і найменування).
+                       В результаті створюється документ Замовлення.
+                       "></i>
+                </h3>
+
+                
+                <form zippy="cform" class="row" enctype="multipart/form-data">
+                 
+                    <div class="col-6  col-xl-6  col-xxl-4">
+                        
+                        
+
+                        <div class="mb-2">
+                            <label class="form-label" for="zfilename">Файл імпорту</label>
+                            <input type="file" zippy="zfilename" class="form-control  "/>
+
+                        </div>
+                         <div class="  form-check">
+                            <input zippy="zpassfirst" type="checkbox" class="form-check-input">
+                            <label class="form-check-label" for="zpassfirst">Пропустити першу строку</label>
+                        </div>
+                       
+                        <div class="mt-2">
+                            <a zippy="cancelimport" class="btn btn-secondary"    >Скасувати</a>
+                            <input  zippy="saveimport" class="btn btn-success ms-4" type="submit" value="Завантажити"/>
+                        </div>
+
+                    </div>
+                   <div class="col-6">
+                        <div class=" ">
+                            <label><b>Номери колонок Excel файлу</b> </label>
+
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="zcolname">Найменування</label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="zcolname" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="zcolcode">Код, артикул, штрих-код</label>
+                              <div class="col-4">
+                             <select style="width:100px;" zippy="zcolcode" class="form-select  ">
+                            </select>   </div>
+                        </div>
+
+                 
+
+
+                        <div class="  row">
+                            <label class="col-8 col-form-label" data-label="zcolqty" for="zcolqty">Кількість</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="zcolqty" class="form-select  ">
+                            </select>  </div>
+                        </div>
+                        <div class="  row">
+                            <label class="col-8 col-form-label" for="zcolprice">Ціна</label>
+                             <div class="col-4">
+                              <select style="width:100px;" zippy="zcolprice" class="form-select  ">
+                            </select>  </div>
+                        </div>
+
+
+                    </div>  
+
+
+                </form>
+ 
+            </div>           
    <script>
             $(document).ready(function () {
     

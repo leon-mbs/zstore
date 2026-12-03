@@ -103,7 +103,8 @@ class GoodsReceipt extends \App\Pages\Base
         $this->docform->add(new Label('payamount', 0));
         $this->docform->add(new Label('total'));
         $this->docform->add(new \Zippy\Html\Form\File('scan'));
-
+        $this->docform->add(new ClickLink('fromcsv', $this, 'toimport'));
+  
         $this->add(new Form('editdetail'))->setVisible(false);
         $this->editdetail->add(new AutocompleteTextInput('edititem'))->onText($this, 'OnAutoItem');
         $this->editdetail->edititem->onChange($this, 'OnChangeItem',true );
@@ -158,6 +159,31 @@ class GoodsReceipt extends \App\Pages\Base
 
         $this->docform->add(new ClickLink('opensn', $this, "onOpensn"));
 
+        $this->add(new Panel('importpan'))->setVisible(false);
+        $form=  $this->importpan->add(new Form('cform'));
+        
+        $form->add(new SubmitButton('saveimport'))->onClick($this, 'saveImportOnClick');
+        $form->add(new ClickLink('cancelimport'))->onClick($this, 'cancelimport');
+        $cols = array(0 => '-', 'A' => 'A', 'B' => 'B', 'C' => 'C', 'D' => 'D', 'E' => 'E', 'F' => 'F', 'G' => 'G', 'H' => 'H', 'I' => 'I', 'J' => 'J', 'K' => 'K', 'L' => 'L', 'M' => 'M', 'N' => 'N', 'O' => 'O','P' => 'P','Q' => 'Q' );
+        
+        $form->add(new \Zippy\Html\Form\File("nfilename"));
+        $sc=[];
+        $v= H::getKeyVal('nimportcols','') ;
+        if(strlen($v)>0) {
+           $sc =     @unserialize($v) ;
+        }
+    
+       
+        $form->add(new DropDownChoice("ncolname", $cols,$sc['colname'] ?? 0));
+        $form->add(new DropDownChoice("ncolcode", $cols,$sc['colcode'] ?? 0));
+        $form->add(new DropDownChoice("ncolbarcode", $cols,$sc['colbarcode'] ?? 0));
+        $form->add(new DropDownChoice("ncolqty", $cols,$sc['colqty'] ?? 0));
+        $form->add(new DropDownChoice("ncolprice", $cols,$sc['colprice'] ?? 0));
+        $form->add(new DropDownChoice("ncolmsr", $cols,$sc['colmsr'] ?? 0));
+        $form->add(new DropDownChoice("ncoldesc", $cols,$sc['coldesc'] ?? 0));
+        $form->add(new DropDownChoice("ncolbrand", $cols,$sc['colbrand'] ?? 0));
+        $form->add(new CheckBox("npassfirst"));
+       
  
         if ($docid > 0) {    //загружаем   содержимое  документа настраницу
            // Document::checkout( $docid) ;
@@ -1229,6 +1255,128 @@ class GoodsReceipt extends \App\Pages\Base
         $this->sellastitem->sllist->Reload();
     }
 
+   public function toimport($sender) {
+        $this->docform->setVisible(false);
+        $this->importpan->setVisible(true);
+        
+    }
+    public function cancelimport($sender) {
+        $this->importpan->setVisible(false);
+        $this->docform->setVisible(true);
+      
+    }
+    
+    public function saveImportOnClick($sender) {
+       
+        $this->_itemlist=[];
+        $passfirst = $this->importpan->cform->npassfirst->isChecked();
+        
+        $colname = $this->importpan->cform->ncolname->getValue();
+        $colcode = $this->importpan->cform->ncolcode->getValue();
+        $colbarcode = $this->importpan->cform->ncolbarcode->getValue();
+        $colqty = $this->importpan->cform->ncolqty->getValue();
+        $colprice = $this->importpan->cform->ncolprice->getValue();
+        $colmsr = $this->importpan->cform->ncolmsr->getValue();
+        $coldesc = $this->importpan->cform->ncoldesc->getValue();
+        $colbrand = $this->importpan->cform->ncolbrand->getValue();
+
+        if ($colname === '0') {
+            $this->setError('Не вказано колонку з назвою');
+            return;
+        }
+        if ($colqty === '0') {
+            $this->setError('Не вказано колонку з кількістю');
+            return;
+        }
+
+      
+
+        $file = $this->importpan->cform->nfilename->getFile();
+        if (strlen($file['tmp_name']) == 0) {
+
+            $this->setError('Не вибраний файл');
+            return;
+        }
+
+        $save = array();
+        $save['colname']=$colname;
+        $save['colcode']=$colcode;
+        $save['colbarcode']=$colbarcode;
+        $save['colqty']=$colqty;
+        $save['colprice']=$colprice;
+        $save['colmsr']=$colmsr;
+        $save['coldesc']=$coldesc;
+        $save['colbrand']=$colbrand;
+        
+        H::setKeyVal('nimportcols',serialize($save)) ;
+        
+        $data = array();;
+        $oSpreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($file['tmp_name']); // Вариант и для xls и xlsX
+
+
+       $oCells = $oSpreadsheet->getActiveSheet()->getCellCollection();
+
+        for ($iRow = ($passfirst ? 2 : 1); $iRow <= $oCells->getHighestRow(); $iRow++) {
+
+            $row = array();
+            for ($iCol = 'A'; $iCol <= $oCells->getHighestColumn(); $iCol++) {
+                $oCell = $oCells->get($iCol . $iRow);
+                if ($oCell) {
+                    $row[$iCol] = $oCell->getValue();
+                }
+            }
+            $data[$iRow] = $row;
+        }
+
+        unset($oSpreadsheet); 
+        
+        
+          foreach ($data as $row) {
+
+
+            $item = null;
+            $itemname = trim($row[$colname] ?? '');
+            $itemcode = trim($row[$colcode] ?? '');
+            if (strlen($itemname) > 0) {
+
+                if (strlen($itemname) > 0) {
+                    $item = Item::getFirst('itemname=' . Item::qstr($itemname));
+                }
+                if (strlen($itemcode) > 0) {
+                    $item = Item::getFirst('item_code=' . Item::qstr($itemcode));
+                }
+ 
+                $price = doubleval( str_replace(',', '.', trim($row[$colprice] ?? '')) );
+                $qty = doubleval(str_replace(',', '.', trim($row[$colqty] ?? '')) );
+
+                if ($item == null) {
+                    $item = new Item();
+                    $item->itemname = $itemname;
+                    $item->item_code = trim($row[$colcode] ?? ''  );
+                    $item->msr = trim($row[$colmsr]  ?? '');
+                    $item->description = trim($row[$coldesc]  ?? '');
+                    $item->manufacturer = trim($row[$colbrand]  ?? '');
+               
+                    $item->save();
+                }
+                if ($qty > 0) {
+                    $item->price = $price;
+                    $item->quantity = $qty;
+
+                    $this->_itemlist[] = $item;
+                }
+            }
+        }   
+             
+        $this->docform->detail->Reload();
+        $this->calcTotal();
+        $this->calcPay();
+        $this->docform->setVisible(true);
+        $this->importpan->setVisible(false);
+ 
+    }
+       
+    
 }
 
 
