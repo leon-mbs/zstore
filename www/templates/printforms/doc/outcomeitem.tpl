@@ -1,18 +1,18 @@
-<table class="ctable" border="0" cellspacing="0" cellpadding="2">
+<table class="ctable" border="0" >
     <tr>
-        <td colspan="6" align="center">
+        <td colspan="7" align="center">
             <b>Списання ТМЦ № {{document_number}} від {{date}}</b> <br>
         </td>
     </tr>
     <tr>
-        <td colspan="6">
+        <td colspan="7">
             <b> Зі складу:</b> {{from}}
         </td>
 
     </tr>
    {{#storeemp}}
     <tr>
-        <td colspan="6">
+        <td colspan="7">
             <b>Зі співробітника:</b> {{storeemp}}
         </td>
     </tr>
@@ -20,7 +20,7 @@
     {{/storeemp}}     
    {{#customer}}
     <tr>
-        <td colspan="6">
+        <td colspan="7">
             <b>Партнер:</b> {{customer}}
         </td>
     </tr>
@@ -58,13 +58,13 @@
     </tr>
     {{/_detail}}
     <tr>
-        <td align="right" colspan="5"><b>Всього:</b></td>
+        <td align="right" colspan="6"><b>Всього:</b></td>
           <td align="right">{{amount}}</td>
     </tr>   
     
     
     <tr>
-        <td colspan="6">{{{notes}}}</td>
+        <td colspan="7">{{{notes}}}</td>
     </tr>    
 </table>
 
