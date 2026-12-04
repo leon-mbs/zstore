@@ -104,38 +104,48 @@ class Order extends Base
 
         $this->listform->pitem->Reload();
         $this->sum = 0;
+        $d   =0;
+        $cid = System::getCustomer() ;
+        if($cid > 0) {
+            $c =  Customer::load($cid);
+            $d= $c->getDiscount();
+                      
+        }     
+        
 
-
-        foreach ($this->basketlist as $product) {
+        foreach ($this->basketlist as $id=>$product) {
 
             if (!is_numeric($product->quantity)) {
 
                 $this->setWarn('Невірна кількість');
                 break;
             }
-
-
+            $item = \App\Entity\Item::load($product->item_id);
+            if($item->hasActionOpt())  {
+               $product->price = $item->getActionPrice($product->quantity)  ;     
+               $this->basketlist[$id]->price  = $product->price;
+            }
+           
+             
             $this->sum = $this->sum + ($product->price  * $product->quantity);
 
 
         }
         $this->disc =0;
-        $cid = System::getCustomer() ;
-        if($cid > 0) {
-            $c =  Customer::load($cid);
-            $d= $c->getDiscount();
-
-            if (doubleval($d) > 0) {
-                $this->disc = \App\Helper::fa(  $this->sum * ($d/100) );
-                $this->sum  =  $this->sum -  $this->disc;         
-            }              
-        }
+  
+    
+        if (doubleval($d) > 0) {
+            $this->disc = \App\Helper::fa(  $this->sum * ($d/100) );
+            $this->sum  =  $this->sum -  $this->disc;         
+        }              
+        
    
         $this->listform->disc->setVisible($this->disc >0);
 
         $basket = Basket::getBasket();
         $basket->list = $this->basketlist   ;
         $basket->sendCookie()  ;
+        $this->listform->pitem->Reload();
     }
 
 
@@ -387,6 +397,9 @@ class Order extends Base
         $item = $datarow->getDataItem();
         $datarow->setDataItem($item);
         $datarow->add(new \Zippy\Html\Link\RedirectLink('pname', '\App\Modules\Shop\Pages\Catalog\ProductView', $item->item_id))->setValue($item->itemname);
+       
+       
+       
         $datarow->add(new Label('price', $item->price));
         $datarow->add(new TextInput('quantity', new \Zippy\Binding\PropertyBinding($item, 'quantity'))) ;
         $datarow->add(new \Zippy\Html\Link\ClickLink('delete', $this, 'OnDelete'));

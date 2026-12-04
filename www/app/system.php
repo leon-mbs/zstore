@@ -89,7 +89,7 @@ class System
         if($group=='version')  {
            return $rs; 
         }
-        if (strlen($rs) > 0) {
+        if (strlen($rs??'') > 0) {
             if(strpos($rs,':')>0) {
                 $d =  @unserialize($rs);
                 $opp[$group]  = $d;

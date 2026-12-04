@@ -422,14 +422,25 @@ class Item extends \ZCL\DB\Entity
         return $price;
     }
 
-    public function hasAction($date=0) {
+    //оптовая цена
+    public function hasActionOpt( ) {
+     
+        if(doubleval($this->actionqty1) > 0) {
+            return true;
+        }
+       if(doubleval($this->actionqty1) > 0) {
+            return true;
+        }  
+        return false;
+    }
+
+    //акционная цена
+   public function hasAction($date=0) {
         $date = intval($date) ;
         if($date==0) {
             $date=time();
         }
-        if(doubleval($this->actionqty1) > 0) {
-            return true;
-        }
+      
 
         if (doubleval($this->actionprice) > 0 || doubleval($this->actiondisc > 0)) {
 
@@ -459,7 +470,7 @@ class Item extends \ZCL\DB\Entity
         }
 
 
-        return null;
+        return $this->getPurePrice();
     }
 
     //цена  со  скидкой

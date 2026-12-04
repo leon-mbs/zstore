@@ -567,7 +567,9 @@ class Order extends \App\Pages\Base
         if($this->docform->send_date->getDate() >0) {
            $this->_doc->headerdata['send_date'] = $this->docform->send_date->getDate();
         }
-       
+        if(intval($this->_doc->headerdata['send_date'])==0 && intval($this->_doc->headerdata['delivery'])>2) {
+            $this->_doc->headerdata['send_date'] = strtotime('+1 day') ;
+        }
         $this->_doc->headerdata['delivery_name'] = $this->docform->delivery->getValueName();
         $this->_doc->headerdata['deliverynp'] = $this->docform->deliverynp->getValue();
 

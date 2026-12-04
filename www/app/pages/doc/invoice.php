@@ -30,8 +30,9 @@ class Invoice extends \App\Pages\Base
 {
     public $_itemlist  = array();
     private $_doc;
-    private $_basedocid = 0;
+    private $_basedocid =  0;
     private $_rowid     = -1;
+    private $_rowedit   = false;
     private $_fops =[];
 
 
@@ -292,6 +293,7 @@ class Invoice extends \App\Pages\Base
         $this->editdetail->editprice->setText("0");
         $this->docform->setVisible(false);
         $this->_rowid = -1;
+        $this->_rowedit = false;
     }
 
     public function addserrowOnClick($sender) {
@@ -303,6 +305,7 @@ class Invoice extends \App\Pages\Base
     }
 
     public function editOnClick($sender) {
+        $this->_rowedit = true;
         $item = $sender->getOwner()->getDataItem();
         $this->docform->setVisible(false);
         if ($item instanceof Item) {
@@ -371,8 +374,7 @@ class Invoice extends \App\Pages\Base
         }
 
 
-        $this->editdetail->setVisible(false);
-        $this->docform->setVisible(true);
+ 
         $this->docform->detail->Reload();
         $this->calcTotal();
         $this->calcPay();
@@ -383,7 +385,11 @@ class Invoice extends \App\Pages\Base
         $this->editdetail->editquantity->setText("1");
 
         $this->editdetail->editprice->setText("0");
-        $this->wselitem->setVisible(false);
+        
+        if($this->_rowedit == true){
+            $this->cancelrowOnClick(null);
+        }
+      
     }
 
     public function saveserrowOnClick($sender) {
