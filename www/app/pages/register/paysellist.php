@@ -485,14 +485,17 @@ GROUP BY c.customer_name,
       $sql =  "select 
              SUM(CASE WHEN cv.amount > 0  THEN cv.amount ELSE 0 END) AS active,
              SUM(CASE WHEN cv.amount < 0  THEN 0 - cv.amount ELSE 0 END) AS passive,
-            cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_name
+            cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,br.branch_name
 
              FROM custacc_view cv
              JOIN documents_view dv 
              ON cv.document_id = dv.document_id 
+             LEFT JOIN branches br      
+             ON br.branch_id = dv.branch_id 
+            
              WHERE  cv.customer_id={$this->_cust->customer_id} 
             {$br} AND optype IN (3)    
-            GROUP BY cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_name
+            GROUP BY cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,br.branch_name
               HAVING  active <> passive
             ORDER  BY  cv.document_id ";
      
@@ -534,7 +537,7 @@ GROUP BY c.customer_name,
 
         $row->add(new Label('dname', $doc->meta_desc));
         $row->add(new Label('dnumber', $doc->document_number));
-        $row->add(new Label('dbranch_name', $doc->headerdata['branch_name']??''));
+        $row->add(new Label('dbranch_name', $doc->branch_name??''));
         $row->add(new Label('ddate', H::fd($doc->document_date)));
 
 

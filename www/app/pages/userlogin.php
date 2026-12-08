@@ -56,6 +56,7 @@ class UserLogin extends \Zippy\Html\WebPage
         $this->_tvars['capcha'] = $common['capcha'] == 1;
 
         $this->_tvars['cron']  =  \App\System::useCron() ;
+        $this->_tvars['ver']  = 'v'. \App\System::CURR_VERSION ;
           
     }
 

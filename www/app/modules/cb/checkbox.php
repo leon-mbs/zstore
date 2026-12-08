@@ -750,8 +750,9 @@ class CheckBox
         if($cb->CheckShift() != true) {
             return true;
         }
-        
-        if(true !== $cb->CloseShift()  ){
+        $r= $cb->CloseShift()  ;
+        if(true !== $r  ){
+           \App\Helper::logerror($r) ;
            return false;    
         }
         

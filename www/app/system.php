@@ -150,7 +150,6 @@ class System
 
         self::setOptions($group, $options) ;
     }
-
    
     public static function setSuccessMsg($msg) {
         Session::getSession()->smsg = $msg;
@@ -170,8 +169,6 @@ class System
         return Session::getSession()->emsg;
     }
 
-  
-
     public static function setWarnMsg($msg) {
         Session::getSession()->wmsg = $msg;
     }
@@ -183,8 +180,6 @@ class System
     public static function setInfoMsg($msg, $toppage=false) {
        Session::getSession()->imsg = $msg;
     }
-
- 
    
     public static function getInfoMsg() {
         return Session::getSession()->imsg;
@@ -316,7 +311,11 @@ class System
           if(strlen($json)>0) {
               $json = json_decode($json,true) ;
               $fv  = $json['ver'] ?? '0.0.0';
-            
+              $b= version_compare("8.1.0" ,   phpversion());
+              if($b==1)   {
+                 return true; // не  обновляем для  старого PHP
+                        
+              }       
               $b= version_compare($fv ,$ver);
               if($b == -1) {
                  return false ;  
