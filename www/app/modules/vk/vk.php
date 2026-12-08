@@ -560,8 +560,10 @@ class VK
         if($vk->CheckShift() != true) {
             return true;
         }
-        
-        if(true !== $vk->CloseShift()  ){
+        $r =$vk->CloseShift()  ;
+        if(true !== $r  ){
+           \App\Helper::logerror($r) ;
+
            return false;    
         }
         
