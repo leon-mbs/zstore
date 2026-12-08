@@ -494,14 +494,14 @@ GROUP BY c.customer_name,
           $sql =  "select 
              SUM(CASE WHEN cv.amount > 0  THEN cv.amount ELSE 0 END) AS passive,
              SUM(CASE WHEN cv.amount < 0  THEN 0 - cv.amount ELSE 0 END) AS active,
-            cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_name
+            cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_id
 
              FROM custacc_view cv
              JOIN documents_view dv 
              ON cv.document_id = dv.document_id 
              WHERE  cv.customer_id={$this->_cust->customer_id} 
             {$br} AND optype IN (2)    
-            GROUP BY cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_name
+            GROUP BY cv.document_id,cv.document_number,cv.createdon,dv.meta_desc,dv.branch_id
               HAVING  active <> passive
             ORDER  BY  cv.document_id ";
      
@@ -515,7 +515,7 @@ GROUP BY c.customer_name,
                 $r->document_id = $d['document_id'];
                 $r->meta_desc = $d['meta_desc'];
                 $r->document_number = $d['document_number'];
-                $r->branch_name = $d['branch_name'];
+              //  $r->branch_name = $d['branch_name'];
                 $r->document_date =  strtotime( $d['createdon'] );
                 $r->b_active = $d['active'];
                 $r->b_passive = $d['passive'];
