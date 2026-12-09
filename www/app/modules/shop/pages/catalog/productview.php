@@ -65,15 +65,23 @@ class ProductView extends Base
         $this->add(new \Zippy\Html\Label('manufacturername', $product->manufacturer))->SetVisible(strlen($product->manufacturer) > 0);
         $price = $product->getPurePrice($options['defpricetype']);
         $price = \App\Helper::fa($price);
+        $actionprice = $product->getPrice($options['defpricetype']);
+        $actionprice = \App\Helper::fa($actionprice);
 
+        $this->add(new Label('actiondesc', $price . ' ' . $options['currencyname']));
+        
         $this->add(new Label('price', $price . ' ' . $options['currencyname']));
-        $this->add(new Label('actionprice', \App\Helper::fa($product->getActionPrice()). ' ' . $options['currencyname']))->setVisible(false);
-        if ($product->hasAction()) {
+        $this->add(new Label('actionprice', $actionprice. ' ' . $options['currencyname']))->setVisible(false);
+        if ($actionprice < $price) {
             $this->price->setAttribute('style', 'font-size:smaller;text-decoration:line-through');
             $this->actionprice->setVisible(true);
             $this->action->setVisible(true);
+      
         }
-
+        $ad = $product->descAction();
+        $this->actiondesc->setText( $ad );
+        $this->actiondesc->setVisible(strlen($ad)>0);
+            
         $this->add(new Label('description', $product->getDescription(), true));
         $this->add(new TextInput('rated'))->setText($product->getRating());
         $this->add(new Label('comments', "Відгуків (".intval($product->comments).") "));

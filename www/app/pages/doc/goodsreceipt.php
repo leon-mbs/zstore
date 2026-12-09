@@ -592,8 +592,8 @@ class GoodsReceipt extends \App\Pages\Base
 
         $item->quantity = $this->editdetail->editquantity->getDouble();
         $item->price = $this->editdetail->editprice->getDouble();
-        $sellprice = $this->editdetail->editsellprice->getDouble();
-        $sellprice2 = $this->editdetail->editsellprice2->getDouble();
+        $sellprice = $this->editdetail->editsellprice->getText();
+        $sellprice2 = $this->editdetail->editsellprice2->getText();
         if ( ($sellprice) > 0) {
             $olditem = Item::load($item->item_id);
             if ($olditem != null) {
@@ -1255,11 +1255,12 @@ class GoodsReceipt extends \App\Pages\Base
         $this->sellastitem->sllist->Reload();
     }
 
-   public function toimport($sender) {
+    public function toimport($sender) {
         $this->docform->setVisible(false);
         $this->importpan->setVisible(true);
         
     }
+ 
     public function cancelimport($sender) {
         $this->importpan->setVisible(false);
         $this->docform->setVisible(true);

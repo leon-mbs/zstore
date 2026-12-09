@@ -8,10 +8,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" lang="uk">
 
-        <link rel="stylesheet" href="/assets/fontawesome/css/all.css?v=825">
+        <link rel="stylesheet" href="/assets/fontawesome/css/all.css ">
     
-        <link rel="stylesheet" href="/assets/css/bootstrap.css?v=825">
-        <link rel="stylesheet" href="/vendor/leon-mbs/zippy/assets/css/zippy-bundle.css?v=825">
+        <link rel="stylesheet" href="/assets/css/bootstrap.css?v=83">
+        <link rel="stylesheet" href="/vendor/leon-mbs/zippy/assets/css/zippy-bundle.css?v=83">
 
 
         <link rel="stylesheet" href="/assets/css/toastr.min.css?v=825">
@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="/assets/css/select2-bootstrap-5-theme.css?v=825">
         <link rel="stylesheet" href="/assets/css/bootstrap-rating.css?v=825">
 
-        <link rel="stylesheet" href="/assets/css/shop.css?v=825">
+        <link rel="stylesheet" href="/assets/css/shop.css?v=83">
 
 
        
@@ -81,12 +81,7 @@
                                    </li>
                                  {{/isblog}}   
                                     
-                                    
-                                   
-                              
-                                     
-                                 
-                                     
+                                        
                                
                                  </ul>    
                          
@@ -116,8 +111,9 @@
                                         
                                    </li>   
                                   <li class="nav-item">
-                                     <a class="nav-link" title="Кошик"  zippy="shopcart"><i class="fa fa-shopping-cart"></i></a>  
-                                      
+                                     <a class="nav-link" title="Кошик"  zippy="shopcart"><i class="fa fa-shopping-cart"></i>
+                                        <span class="navbar-badge badge text-bg-danger">{{cartcnt}}</span>  </a>  
+                                     
                                    </li>
                                  
                                    {{^islogined}}

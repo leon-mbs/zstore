@@ -189,7 +189,8 @@ class Custom extends \App\Pages\Base
         $sm = _ROOT . 'sitemap.xml';
         @unlink($sm);
         $xml = "<urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\">";
-
+        $xml = $xml . " <url><loc>" . _BASEURL . "</loc></url>";
+        
         
         foreach (Product::findYield(" disabled <> 1 and detail  not  like '%<noshop>1</noshop>%' ") as $p) {
             if (strlen($p->sef) > 0) {

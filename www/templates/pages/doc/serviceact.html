@@ -380,42 +380,7 @@
      
             
         </form>
-        <script>
-         $(document).ready(function () {
- 
-          
-        
-            $('#editquantity').on('input',function( ) {
-                   if(editquantity.reportValidity()==false) return
-           
-                   var id = $('#edittovar_id').val()
-                   if(id==0)   return;
-                   var q = $('#editquantity').val()
-                   
-                   $('#submitrow').attr('disabled','disabled')                     
-                      callPM('getPriceByQty',[id,q], null,(data)=> 
-                      {
-                               if(parseVal(data)) {
-                                  $('#editprice').val(data)
-                               }
-                      
-                               $('#submitrow').attr('disabled',null)                     
      
-                          
-                      });
-                    
-            })
-                 
-                $("#edittovar").focus()    
- 
-                 
-                 
-          });   
-          
-          
-                 
-              
-         </script> 
 
     </body>
 </html>

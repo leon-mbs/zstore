@@ -26,36 +26,46 @@ class Order extends Base
     public $disc = 0;
     public $orderid = 0;
     public $basketlist;
-
+    public $c;
+    public $ad= ''; 
     public function __construct() {
         parent::__construct();
-        
+   
+  
         $this->sum=0;
         $this->disc=0;
-        
-        $this->basketlist = Basket::getBasket()->list;
+        $this->c=null;
+      
+        $cid = System::getCustomer() ;
+        if($cid > 0) {
+           $this->c =  Customer::load($cid);   
+           $this->ad=  $this->c->getDiscountDesc();      
+        }
+         
+        $this->add(new Label('actiondesc', $this->ad ))->setVisible($this->ad !='');
+
+
+        $this->basketlist = Basket::getBasket()->list ??[];
+       
         $form = $this->add(new Form('listform'));
         $form->onSubmit($this, 'OnUpdate');
 
-        $form->add(new \Zippy\Html\DataList\DataView('pitem', new \Zippy\Html\DataList\ArrayDataSource(new \Zippy\Binding\PropertyBinding($this, 'basketlist')), $this, 'OnAddRow'))->Reload();
+        $form->add(new \Zippy\Html\DataList\DataView('pitem', new \Zippy\Html\DataList\ArrayDataSource(new \Zippy\Binding\PropertyBinding($this, 'basketlist')), $this, 'OnRow'))->Reload();
         $form->add(new Label('summa', new \Zippy\Binding\PropertyBinding($this, 'sum')));
         $form->add(new Label('disc', new \Zippy\Binding\PropertyBinding($this, 'disc')));
         $this->OnUpdate($this);
-
-
+ 
         $form = $this->add(new Form('orderform'));
         $form->add(new DropDownChoice('delivery', Document::getDeliveryTypes($this->_tvars['np'] == 1)))->onChange($this, 'OnDelivery');
         $form->add(new DropDownChoice('paytype', array(), 2)) ;
-
-
+ 
         if ($this->_tvars["isfood"]) {
             $form->delivery->setValue(Document::DEL_BOY);
         }
 
         $form->add(new Date('deldate', time())) ;
         $form->add(new \Zippy\Html\Form\Time('deltime', time() + 3600)) ;
-
-
+ 
         $form->add(new TextInput('email',$_COOKIE['shop_email']??''));
         $form->add(new TextInput('phone',$_COOKIE['shop_phone']??''));
         $form->add(new TextInput('firstname',$_COOKIE['shop_fn']??''));
@@ -63,15 +73,14 @@ class Order extends Base
         $form->add(new TextArea('address'))->setVisible(false);
         $form->add(new TextArea('notes'));
         $form->onSubmit($this, 'OnSave');
-
-        $cid = System::getCustomer() ;
-        if($cid > 0) {
-            $c =  Customer::load($cid);
-            $form->phone->setText($c->phone) ;
-            $form->email->setText($c->email)  ;
-            $form->address->setText($c->address)  ;
-            $form->firstname->setText( strlen( $c->firstname ??'') >0 ? $c->firstname : $c->customer_name )  ;
-            $form->lastname->setText($c->lastname)  ;
+      
+        if( $this->c != null) {
+           
+            $form->phone->setText($this->c->phone) ;
+            $form->email->setText($this->c->email)  ;
+            $form->address->setText($this->c->address)  ;
+            $form->firstname->setText( strlen( $this->c->firstname ??'') >0 ? $this->c->firstname : $this->c->customer_name )  ;
+            $form->lastname->setText($this->c->lastname)  ;
         }
 
         $form->add(new AutocompleteTextInput('baycity'))->onText($this, 'onTextBayCity');
@@ -105,13 +114,8 @@ class Order extends Base
         $this->listform->pitem->Reload();
         $this->sum = 0;
         $d   =0;
-        $cid = System::getCustomer() ;
-        if($cid > 0) {
-            $c =  Customer::load($cid);
-            $d= $c->getDiscount();
-                      
-        }     
-        
+           
+         
 
         foreach ($this->basketlist as $id=>$product) {
 
@@ -121,12 +125,10 @@ class Order extends Base
                 break;
             }
             $item = \App\Entity\Item::load($product->item_id);
-            if($item->hasActionOpt())  {
-               $product->price = $item->getActionPrice($product->quantity)  ;     
-               $this->basketlist[$id]->price  = $product->price;
-            }
-           
-             
+         
+            $product->price = $item->getPriceEx( ['quantity'=> $product->quantity,'customer'=> $this->c->customer_id ??0] )  ;     
+            $this->basketlist[$id]->price  = $product->price;
+         
             $this->sum = $this->sum + ($product->price  * $product->quantity);
 
 
@@ -393,12 +395,10 @@ class Order extends Base
 
     }
 
-    public function OnAddRow(\Zippy\Html\DataList\DataRow $datarow) {
+    public function OnRow(\Zippy\Html\DataList\DataRow $datarow) {
         $item = $datarow->getDataItem();
         $datarow->setDataItem($item);
         $datarow->add(new \Zippy\Html\Link\RedirectLink('pname', '\App\Modules\Shop\Pages\Catalog\ProductView', $item->item_id))->setValue($item->itemname);
-       
-       
        
         $datarow->add(new Label('price', $item->price));
         $datarow->add(new TextInput('quantity', new \Zippy\Binding\PropertyBinding($item, 'quantity'))) ;

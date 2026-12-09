@@ -313,7 +313,9 @@
         
             $('#editquantity').on('input',function( ) {
                    if(editquantity.reportValidity()==false) return
-           
+                   {{#nopricebyqnt}}
+                      return;
+                   {{/nopricebyqnt}}
                    var id = $('#edittovar_id').val()
                    if(id==0)   return;
                    var q = $('#editquantity').val()

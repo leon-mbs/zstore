@@ -43,11 +43,7 @@ class CustAcc extends \ZCL\DB\Entity
         }
 
 
-        $pastbonus = intval($doc->getBonus());
-        if($pastbonus != 0) {
-            return; //уже  начисленые
-        }
-
+        
         if($doc->meta_name == 'ReturnIssue') { //возврат
 
             if($doc->parent_id == 0) {
@@ -86,6 +82,17 @@ class CustAcc extends \ZCL\DB\Entity
             return;
         }
 
+        if($c->getDiscount() >0){
+           return; //заданы скидки 
+        }
+        
+        
+        $pastbonus = intval($doc->getBonus());
+        if($pastbonus != 0) {
+            return; //уже  начисленые
+        }
+        
+        
         $bonus = 0;
 
         if (($doc->headerdata['bonus']??0 ) > 0) { //списание

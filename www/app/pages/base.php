@@ -1171,11 +1171,11 @@ class Base extends \Zippy\Html\WebPage
 
     }
 
-   
+    //todo проерка  контрагента
     public function getPriceByQty($args, $post=null) {
         $item = \App\Entity\Item::load((int)$args[0]) ;
         $args[1] = str_replace(',', '.', $args[1]) ;
-        $price = $item->getActionPriceByQuantity($args[1]);
+        $price = $item->getPriceEx( ['quantity'=> $args[1] ]);
 
         return  $this->jsonOK($price);
 

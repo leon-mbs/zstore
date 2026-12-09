@@ -530,6 +530,8 @@ class Discounts extends \App\Pages\Base
             $i->actiondisc = 0;
             $i->actionqty1 = 0;
             $i->actionprice1 = 0;
+            $i->actionqty2 = 0;
+            $i->actionprice2 = 0;
             $i->fromdate = $this->itab->ifilter->isearchfrom->getDate();
             $i->todate = $this->itab->ifilter->isearchto->getDate(true);
             if ($i->fromdate > $i->todate) {
