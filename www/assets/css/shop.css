@@ -81,7 +81,14 @@ a.container-fluid-img   {
  
   text-decoration: none;
 }
-
+.navbar-badge {
+  position: relative;
+  top: -9px;
+  right: 5px;
+  padding: 2px 4px;
+  font-size: 0.6rem;
+  font-weight: 400;
+}
  
  
  

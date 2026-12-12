@@ -220,16 +220,18 @@ class Catalog extends Base
 
         $row->add(new BookmarkableLink("simage", $item->getSEF()))->setValue(  $item->getImageUrl(true,true));
         $row->add(new BookmarkableLink("scatname", $item->getSEF()))->setValue($item->itemname);
-        $price = $item->getPurePrice($options['defpricetype']);
-        $price = \App\Helper::fa($price);
-        $row->add(new Label("sprice", $price . ' ' . $options['currencyname']));
-    
         
+        $price = $item->getPurePrice( );
+        $price = \App\Helper::fa($price);
+        $actionprice = $item->getPrice( );
+        $actionprice = \App\Helper::fa($actionprice);
+        
+        $row->add(new Label("sprice", $price . ' ' . $options['currencyname']));
         $row->add(new Label("scustomsize", $item->customsize  ));
-        $row->add(new Label("sactionprice", \App\Helper::fa($item->getActionPrice()). ' ' . $options['currencyname']))->setVisible(false);
+        $row->add(new Label("sactionprice",$actionprice. ' ' . $options['currencyname']))->setVisible(false);
         $row->add(new Label('saction'))->setVisible(false);
-
-        if ($item->hasAction()) {
+       
+        if ($actionprice < $price ) {
             $row->sprice->setAttribute('style', 'font-size:smaller;text-decoration:line-through');
             $row->sactionprice->setVisible(true);
             $row->saction->setVisible(true);

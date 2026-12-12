@@ -191,13 +191,9 @@ class GoodsIssue extends \App\Pages\Base
      
                        
                         $invoice = $basedoc->cast();
-
-
-                        
+                         
                         $this->docform->contract->setValue($basedoc->headerdata['contract_id']);
-                    
-
-                        
+                         
                         $this->_itemlist = [];
                         foreach($basedoc->unpackDetails('detaildata') as $k=>$v) {
                             
@@ -348,6 +344,7 @@ class GoodsIssue extends \App\Pages\Base
             return;
         }
 
+        $this->_tvars["nopricebyqnt"] = false;   //true не вычислять цены от количества  
 
     }
 
@@ -398,6 +395,20 @@ class GoodsIssue extends \App\Pages\Base
         $this->editdetail->pricestock->setText("");
         $this->docform->setVisible(false);
         $this->_rowid = -1;
+        
+       if($this->docform->pricetype->getValue() != 'price1') {
+          $this->_tvars["nopricebyqnt"] = true;
+       }
+       $customer_id = $this->docform->customer->getKey();
+
+       if ($customer_id > 0) {
+            $cust = Customer::load($customer_id);
+            $d = $cust->getDiscount() ;
+            if($d>0) {
+               $this->_tvars["nopricebyqnt"] = true;
+            }      
+       }        
+        
     }
 
     //вставка  сканером

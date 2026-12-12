@@ -252,6 +252,7 @@ class Invoice extends \App\Pages\Base
         if (false == \App\ACL::checkShowDoc($this->_doc)) {
             return;
         }
+        $this->_tvars["nopricebyqnt"] = false;   //true не вычислять цены от количества  
 
     }
 
@@ -294,6 +295,20 @@ class Invoice extends \App\Pages\Base
         $this->docform->setVisible(false);
         $this->_rowid = -1;
         $this->_rowedit = false;
+ 
+       if($this->docform->pricetype->getValue() != 'price1') {
+          $this->_tvars["nopricebyqnt"] = true;
+       }
+       $customer_id = $this->docform->customer->getKey();
+
+       if ($customer_id > 0) {
+            $cust = Customer::load($customer_id);
+            $d = $cust->getDiscount() ;
+            if($d>0) {
+               $this->_tvars["nopricebyqnt"] = true;
+            }      
+       }        
+                
     }
 
     public function addserrowOnClick($sender) {

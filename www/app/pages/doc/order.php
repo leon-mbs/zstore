@@ -335,6 +335,7 @@ class Order extends \App\Pages\Base
             return;
         }
 
+        $this->_tvars["nopricebyqnt"] = false;   //true не вычислять цены от количества  
 
     }
 
@@ -381,6 +382,20 @@ class Order extends \App\Pages\Base
 
         $this->docform->setVisible(false);
         $this->_rowid = -1;
+        
+       if($this->docform->pricetype->getValue() != 'price1') {
+          $this->_tvars["nopricebyqnt"] = true;
+       }
+       $customer_id = $this->docform->customer->getKey();
+
+       if ($customer_id > 0) {
+            $cust = Customer::load($customer_id);
+            $d = $cust->getDiscount() ;
+            if($d>0) {
+               $this->_tvars["nopricebyqnt"] = true;
+            }      
+       }        
+                
     }
 
     public function editOnClick($sender) {
@@ -798,6 +813,7 @@ class Order extends \App\Pages\Base
         $store=     $this->docform->store->getValue() ;
         $price = $item->getPriceEx(array(
            'pricetype'=>$pt,
+           'store'=>$store,
            'customer'=>$customer_id
          ));
       

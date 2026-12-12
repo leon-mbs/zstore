@@ -324,18 +324,34 @@ class Customer extends \ZCL\DB\Entity
 
     }
 
-    
+    public function getDiscountDesc() {
+        $d =  doubleval( $this->discount );
+        if($d > 0) {
+            return  "Постійна знижка " . \App\Helper::fa($d). "%";;
+        }
+       
+        $d = $this->getDiscount();
+        if ($d > 0) {
+            return  "Накопичувальна знижка " . \App\Helper::fa($d). "%";;
+     
+        }
+            
+        return '' ;   
+    }   
 
-
+    /**
+    * скидки  в %
+    * 
+    */
     public function getDiscount() {
-        $d = $this->discount;
+        $d =  doubleval( $this->discount );
         if($d > 0) {
             return  $d;
         }
-        $d = 0;
+      
         $disc = \App\System::getOptions("discount");
-
-
+        
+        $d = 0;
         $amount = $this->sumAll();
 
         if ($disc["discsumma1"] > 0 && $disc["disc1"] > 0 && $disc["discsumma1"] < $amount) {
@@ -350,9 +366,7 @@ class Customer extends \ZCL\DB\Entity
         if ($disc["discsumma4"] > 0 && $disc["disc4"] > 0 && $disc["discsumma4"] < $amount) {
             $d = $disc["disc4"];
         }
-
-
-
+ 
         return $d ;
     }
 

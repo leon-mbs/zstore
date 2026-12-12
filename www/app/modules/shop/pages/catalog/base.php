@@ -52,6 +52,9 @@ class Base extends \Zippy\Html\WebPage
         $this->_tvars["islogined"] = $customer_id > 0;
 
         $this->_tvars["custname"] = System::getSession()->custname;
+        
+        $basketlist = \App\Modules\Shop\Basket::getBasket()->list ??[];
+        $this->_tvars["cartcnt"] = count($basketlist) > 0 ? count($basketlist) : false;
 
 
         $this->_tvars["currencyname"] = $shop["currencyname"] ?? '';

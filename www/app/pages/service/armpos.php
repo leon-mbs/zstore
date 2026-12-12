@@ -275,6 +275,7 @@ class ARMPos extends \App\Pages\Base
         $this->_tvars['simplemode']  = false;
         $common = System::getOptions("common");
 
+     
         $this->_tvars["colspan"] = 6; 
         if($common['usesnumber'] >0) {
             $this->_tvars["colspan"] = 7;
@@ -292,7 +293,7 @@ class ARMPos extends \App\Pages\Base
         if(H::getKeyVal('issimple_'.System::getUser()->user_id)=="tosimple"){
            $this->onModeOn($this->docpanel->navbar->tosimple); 
         }
-       
+        $this->_tvars["nopricebyqnt"] = false;   //true не вычислять цены от количества  
     }
 
     public function onModeOn($sender) {
@@ -722,6 +723,18 @@ class ARMPos extends \App\Pages\Base
         $this->_editrow =  false;
         
       //  $this->addJavaScript("$(\"#edittovar\").focus()",true)  ;
+       if($this->form1->pricetype->getValue() != 'price1') {
+          $this->_tvars["nopricebyqnt"] = true;
+       }
+       $customer_id = $this->docpanel->form2->customer->getKey();
+
+       if ($customer_id > 0) {
+            $cust = Customer::load($customer_id);
+            $d = $cust->getDiscount() ;
+            if($d>0) {
+               $this->_tvars["nopricebyqnt"] = true;
+            }      
+       }
     }
 
     public function addserOnClick($sender) {
@@ -1054,7 +1067,7 @@ class ARMPos extends \App\Pages\Base
             $disctext = "";
             $d = $cust->getDiscount() ;
             if (doubleval($d) > 0) {
-                $disctext = "Постійна знижка {$d}%";
+                $disctext = $cust->getDiscountDesc();
 
                 $tmp=[];
                 foreach($this->_itemlist as $i) {

@@ -303,7 +303,7 @@ class Item extends \ZCL\DB\Entity
         
     }
 
-    //Вычисляет  отпускную цену без скидок
+    //Вычисляет  отпускную цену заданнцю в  номенклвтуре ( до скидок )
     //$_price - цифра (заданая цена) или  наименование  цены из настроек
     //$store - склад
     //$partion - партия
@@ -422,18 +422,47 @@ class Item extends \ZCL\DB\Entity
         return $price;
     }
 
-    //оптовая цена
-    public function hasActionOpt( ) {
+   /**
+   * описание  акций
+   * 
+   */
+    public function descAction($customer_id=0) {
      
-        if(doubleval($this->actionqty1) > 0) {
-            return true;
+           // проверяем  по  контрагенту
+        if( $customer_id  >0) {
+            $c = \App\Entity\Customer::load($customer_id) ;
+            $d = $c->getDiscount();
+            if($d >0) {
+               
+                return "Персональна знижка {$d}%";             
+            }        
+        }        
+      
+       //по  количеству  
+        if ($this->actionprice1 >0 &&  doubleval($this->actionqty1) >1) {
+            return "Оптова ціна при покупці    {$this->actionqty1} і більше"; 
+        }        
+        if ($this->actionprice2  >1) {
+            return "Оптова ціна при покупці    {$this->actionqty2} і більше"; 
         }
-       if(doubleval($this->actionqty1) > 0) {
-            return true;
-        }  
-        return false;
-    }
+  
+        
+         
+        //акционная цена
+        if (doubleval($this->actionprice) > 0) {
+            if (intval($this->fromdate) < time() && intval($this->todate) > time()) {
+                 return "Акційна ціна до ". \App\Helper::fd($this->todate); 
+            }
+        }
 
+        // скидка
+        
+        if (doubleval($this->actiondisc) > 0 && intval($this->fromdate) < time() && intval($this->todate) > time()) {   //по  категории
+            return "Знижка {$this->actiondisc}% до ". \App\Helper::fd($this->todate); 
+        }   
+        return '';
+    }
+  
     //акционная цена
    public function hasAction($date=0) {
         $date = intval($date) ;
@@ -453,26 +482,7 @@ class Item extends \ZCL\DB\Entity
         return false;
     }
 
-
-
-    /**
-    * цена  со  скидкой по  количксиву
-    * возвращает null если  нет  акции
-    * @param mixed $qty
-    */
-    public function getActionPriceByQuantity($qty) {
-        //по  количеству
-        if ($this->actionprice2 >0 && doubleval($this->actionqty2) <= $qty && $qty>1) {
-            return $this->actionprice2;
-        }
-        if ($this->actionprice1 >0 &&  doubleval($this->actionqty1) <= $qty && $qty>1) {
-            return $this->actionprice1;
-        }
-
-
-        return $this->getPurePrice();
-    }
-
+   
     //цена  со  скидкой
     public function getActionPrice($qty=0) {
         //по  количеству
@@ -505,17 +515,14 @@ class Item extends \ZCL\DB\Entity
         if(strlen($_price_)==0) {
             $_price_ = 'price1';
         }
-        $price = $this->getPurePrice($_price_, $store, $partion);
-        if ($this->hasAction() && $_price_ == 'price1') {
-            $price = $this->getActionPrice($qty) ?? $price;
+        
+        if( $_price_ != 'price1' ) {
+            return  $this->getPurePrice($_price_, $store, $partion) ;
         }
         
-        $common = \App\System::getOptions("common");
-         
-        if ($common['sell2'] ==1   ) { 
-            $price = doubleval($price) ;
-            return  round($price);
-        }
+        $price = $this->getPriceEx(['store'=>$store,'partion'=>$partion ]);
+     
+ 
         return \App\Helper::fa($price);
     }
 
@@ -532,45 +539,60 @@ class Item extends \ZCL\DB\Entity
     *                  date
     */
     public function getPriceEx($p=array()) {
-        $common = \App\System::getOptions("common");
-
+        
         if(strlen($p['pricetype']??'')==0) {
             $p['pricetype'] = 'price1';
         }
-        $p['store']   = intval($p['store'] ?? null);
-        $p['partion']   = intval($p['partion']?? null);
-        $p['quantity']   = intval($p['quantity']?? null);
-        $p['customer']   = intval($p['customer'] ?? null);
-        $p['date']   = intval($p['date'] ?? null);
+        
+        
+        $p['store']   = intval($p['store'] ?? 0);
+        $p['partion']   = intval($p['partion']?? 0);
+        $p['quantity']   = intval($p['quantity']?? 0);
+        $p['customer']   = intval($p['customer'] ?? 0);
+        $p['quantity']   = doubleval($p['quantity'] ?? 0);
+        $p['date']   = intval($p['date'] ??  time());
 
         $pureprice = $this->getPurePrice($p['pricetype'], $p['store'], $p['partion']);
+        if($p['pricetype'] != 'price1') {
+            return $pureprice  ;
+        }
+       
         $price = $pureprice;
 
-        $pq=$this->getActionPriceByQuantity($p['quantity']);
-        if($pq < $price) {
-            if ($common['sell2'] ==1   ) { 
-                $price = doubleval($price) ;
-                return  round($price);
-            }            
-            
-            return \App\Helper::fa($price);
-        }   
-        if ($this->hasAction() && $p['pricetype']  == 'price1') {
-            $price = $this->getActionPrice($p['quantity']) ?? $price;
-
-        }
-        //если  нет скидок  проверяем  по  контрагенту
-        if($price == $pureprice &&  $p['customer']  >0) {
+        // проверяем  по  контрагенту
+        if( $p['customer']  >0) {
             $c = \App\Entity\Customer::load($p['customer']) ;
             $d = $c->getDiscount();
             if($d >0) {
-                $price = \App\Helper::fa($pureprice - ($pureprice*$d/100)) ;
+                $price = \App\Helper::fa($price - ($price*$d/100)) ;
+                return $price;  //акции игнорируются            }
+            }        
+        }        
+      
+       //по  количеству  
+        if ($this->actionprice1 >0 &&  doubleval($this->actionqty1) <= $p['quantity'] && $p['quantity']>1) {
+            $price = $this->actionprice1;
+        }   
+        
+        if ($this->actionprice2 >0 && doubleval($this->actionqty2) <= $p['quantity'] && $p['quantity']>1) {
+            $price = $this->actionprice2;
+        }
+     
+         
+        //акционная цена
+        if (doubleval($this->actionprice) > 0) {
+            if (intval($this->fromdate) <  $p['date'] && intval($this->todate) >  $p['date']) {
+                 $price = $this->actionprice;
             }
         }
-        if ($common['sell2'] ==1   ) { 
-            $price = doubleval($price) ;
-            return  round($price);
+
+        // скидка
+        
+        if (doubleval($this->actiondisc) > 0 && intval($this->fromdate) < $p['date']&& intval($this->todate) > $p['date']) {   //по  категории
+             $price =   $price - $price * $this->actiondisc / 100 ;
         }
+      
+  
 
         return \App\Helper::fa($price);
     }
