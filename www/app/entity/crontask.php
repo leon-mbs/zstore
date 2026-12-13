@@ -101,6 +101,10 @@ class CronTask extends \ZCL\DB\Entity
 
                 self::doXampp( ) ;
            
+                if($modules['shop'] == 1) {
+                    \App\Modules\Shop\Helper::updateSiteMap()  ;
+                    \App\Modules\Shop\Helper::updateGM()  ;
+                }
                 
             }
             

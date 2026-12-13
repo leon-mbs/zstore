@@ -172,6 +172,99 @@ class Helper
         return $attr;
     }
 
+    public static function updateSiteMap() {
+   
+        $sm = _ROOT . 'sitemap.xml';
+        if(file_exists($sm)){
+             unlink($sm);  
+        }
+        
+        $pages =    $shop['pages']??[];
+        if (!is_array($pages)) {
+            $pages = array();
+        } 
+        $xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?><urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\">";
+        $xml = $xml . " <url><loc>" . _BASEURL . "</loc></url>";
+        
+        
+        foreach (Product::findYield(" disabled <> 1 and detail  not  like '%<noshop>1</noshop>%' ") as $p) {
+            if (strlen($p->sef) > 0) {
+                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->sef}</loc></url>";
+            } else {
+                $xml = $xml . " <url><loc>" . _BASEURL . "sp/{$p->item_id}</loc></url>";
+            }
+        }
+        foreach ($pages as $p) {
+            if (strlen($p->link) > 0) {
+                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->link}</loc></url>";
+            }  
+        }
+        $xml .= "</urlset>";
+        file_put_contents($sm, $xml);     
+    }
+     
+    public static function  updateGM( ) {
+        $sm = _ROOT . 'gmitems.xml';
+        if(file_exists($sm)){
+             unlink($sm);  
+        }  
+        $shop = \App\System::getOptions("shop");
+   
+                             
+        $xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?><rss xmlns:g=\"http://base.google.com/ns/1.0\" version=\"2.0\"><channel>";
+        $xml .="<title>".( $shop['shopname']??'' ) ."</title>";  
+        $xml .="<link>"._BASEURL."</link>";  
+        $xml .="<description>Товарний фід для Google Merchant Center</description>";  
+        
+        foreach (Product::findYield(" disabled <> 1 and detail  not  like '%<noshop>1</noshop>%' ") as $p) {
+            $link='';
+            if (strlen($p->sef) > 0) {
+               $link = _BASEURL . $p->sef;
+            } else {
+                 $link = _BASEURL . "sp/".$p->item_id;
+            }        
+          $xml .="<item>" ;
+          $xml .="<g:id>{$p->item_code}</g:id>" ;
+          $xml .="<g:title><![CDATA[{$p->itemname}]]></g:title>" ;
+        
+          $xml .="<g:description><![CDATA[". $p->getDescription() ."]]></g:description>" ;
+        
+          $xml .="<g:link>{$link}</g:link>" ;
+         
+         
+          $link =       $p->getImageUrl(true) ;
+          if(strlen($link)>0) {
+             $link = ltrim($link,"/") ;
+             $link =_BASEURL .$link; 
+             $xml .="<g:image_link>{$link}</g:image_link>" ;              
+          }
+
+          
+           if ($p->getQuantityShop() > 0 ) {
+                $xml .="<g:availability>in_stoc</g:availability>" ;
+            } else {
+                $xml .="<g:availability>out_of_stock</g:availability>" ;
+            }          
+                            
+          
+          $xml .="<g:condition>new</g:condition>" ;
+       
+          $xml .="<g:price>".   $p->getPrice()  ." UAH</g:price>" ;
+        
+          if(strlen($p->manufacturer) >0 ){
+             $xml .="<g:brand><![CDATA[{$p->manufacturer}]]></g:brand>" ;
+          }
+         
+           
+          $xml .="</item>" ; 
+            
+        }     
+           
+        
+        file_put_contents($sm, $xml."</channel></rss>");      
+    }
+   
+    
     /**
     * подпись для wayforpay
     *
