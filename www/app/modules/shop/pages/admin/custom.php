@@ -43,6 +43,7 @@ class Custom extends \App\Pages\Base
         $this->pagespan->add(new DataView('plist', new ArrayDataSource($this, "_pages"), $this, 'plistOnRow'));
 
 
+   
         $this->add(new Form('pageform'))->onSubmit($this, 'savePageOnClick');
         $this->pageform->add(new TextArea('pagetext'));
         $this->pageform->add(new TextInput('pagelink'));
@@ -92,7 +93,8 @@ class Custom extends \App\Pages\Base
         $this->articleform->add(new TextArea('along'));  
         $this->articleform->add(new CheckBox('apublic'));  
         $this->articleform->add(new Date('adate'));  
-           
+         
+    
     }
  
     public function plistOnRow($row) {
@@ -183,32 +185,7 @@ class Custom extends \App\Pages\Base
 
     }
 
-    public function updateSiteMap($sarg, $post=null) {
-
-
-        $sm = _ROOT . 'sitemap.xml';
-        @unlink($sm);
-        $xml = "<urlset xmlns=\"https://www.sitemaps.org/schemas/sitemap/0.9\">";
-        $xml = $xml . " <url><loc>" . _BASEURL . "</loc></url>";
-        
-        
-        foreach (Product::findYield(" disabled <> 1 and detail  not  like '%<noshop>1</noshop>%' ") as $p) {
-            if (strlen($p->sef) > 0) {
-                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->sef}</loc></url>";
-            } else {
-                $xml = $xml . " <url><loc>" . _BASEURL . "sp/{$p->item_id}</loc></url>";
-            }
-        }
-        foreach ( $this->_pages as $p) {
-            if (strlen($p->link) > 0) {
-                $xml = $xml . " <url><loc>" . _BASEURL . "{$p->link}</loc></url>";
-            }  
-        }
-        $xml .= "</urlset>";
-        file_put_contents($sm, $xml);
-
-    }
-
+   
     public function newaddOnClick($sender) {
         $item_id = $sender->newitem->getKey() ;
         $itemname=$sender->newitem->getText() ;
@@ -353,5 +330,19 @@ class Custom extends \App\Pages\Base
        $this->articlespan->artlist->Reload() ;
 
     }
+    
+    
+   
+    public function updateSiteMap($sarg, $post=null) {
+
+        \App\Modules\Shop\Helper::updateSiteMap()  ;
+
+    }
+    public function updateGM($sarg, $post=null) {
+
+        \App\Modules\Shop\Helper::updateGM()  ;
+
+    }
+    
     
 }
