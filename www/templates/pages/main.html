@@ -8,11 +8,12 @@
     </head>
 
     <body>
-        {{#dashboard}}
-  
-
-        <div class="row  "  >
-            <div class="col-6 col-sm-4 col-lg-2 ">
+       
+  {{={| |}=}}   
+    
+        <div class="container-fluid"  id="vapp" >
+            <div v-show="allowed" class="row mb-4 "  >
+            <div class="col-6 col-sm-4 col-lg-2 col-xxl-1">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
                     <h4>{{biorders}}</h4>
@@ -20,7 +21,7 @@
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  ">
+           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
                <div class="info-box bg-primary  text-white">
                   <div class="inner">
                     <h4>{{biitemscnt}}</h4>
@@ -28,23 +29,23 @@
                   </div>
              </div>
             </div>
-        <div class="col-6 col-sm-4 col-lg-2  ">
+           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
                     <h4>{{binal}}</h4>
-                    <p>Готівка</p>
+                    <p>Готiвка</p>
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  ">
+           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
                     <h4>{{bibeznal}}</h4>
-                    <p>Безготівка</p>
+                    <p>Безготiвка</p>
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  ">
+           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
                     <h4>{{bicredit}}</h4>
@@ -53,7 +54,7 @@
              </div>
             </div>
 
-         <div class="col-6 col-sm-4 col-lg-2  ">
+          <div class="col-6 col-sm-4 col-lg-2   col-xxl-1">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
                     <h4>{{bidebet}}</h4>
@@ -64,26 +65,28 @@
 
       
 
-        </div>
-   
+        </div>  
+       
+          <div v-show="allowed" class="row   mb-4"  >
+          <div   class="navbar justify-content-start  "  >           
+            <h5>Статистика за   </h5>
+             <div class="btn-group ms-1"  >
+              <input   v-model="period" value="3"  type="radio" class="btn-check" name="btnradio" id="btnradio3"     checked>
+              <label class="btn btn-sm btn-outline-primary" for="btnradio3">3 місяці</label>
 
-        <div class="row">
-            <div   class="col-12    ">
-             <h4>Статистика за 
-                  {{#mc3}} три місяці  {{/mc3}}  
-                  {{^mc3}} <a onclick="document.getElementById('dialogwait').showModal()" href="/index.php?p=/App/Pages/Main&arg=1">  3 місяці </a> {{/mc3}}  
-                  {{#mc6}} 6 місяців {{/mc6}}  
-                  {{^mc6}} <a  onclick="document.getElementById('dialogwait').showModal()" href="/index.php?p=/App/Pages/Main&arg=2"> 6 місяців </a> {{/mc6}}  
-                  {{#mc12}} 12 місяців {{/mc12}}  
-                  {{^mc12}} <a  onclick="document.getElementById('dialogwait').showModal()" href="/index.php?p=/App/Pages/Main&arg=3"> 12 місяців </a> {{/mc12}}  
-                  
-                  
-             
-             </h4>
-            
-           </div>
-            <div   class="col-12  col-lg-4   ">
-                <div    class="p-box pb-3">
+              <input  v-model="period" value="6"   type="radio" class="btn-check" name="btnradio" id="btnradio6"      >
+              <label class="btn btn-sm btn-outline-primary" for="btnradio6">6 місяців</label>
+
+              <input v-model="period" value="12"  type="radio" class="btn-check" name="btnradio" id="btnradio12"        >
+              <label class="btn btn-sm btn-outline-primary" for="btnradio12">12 місяців</label>
+            </div>
+              <span id="loader" style="display: none;"   class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+ 
+         </div>
+          <div class="row">
+
+            <div   class="col-12  col-lg-4       ">
+                <div    class="card pb-3">
 
 
                         <div style="width:100%" id="paystructure"></div>
@@ -94,112 +97,177 @@
 
   
  
-           <div   class="col-12  col-lg-4 ">
-                <div    class="p-box pb-3">
+           <div   class="col-12  col-lg-4     ">
+                <div    class="card pb-3">
                     
                         <div style="width:100%" id="paycompare"></div>
                   
                 </div>    
             </div>
          
-          <div   class="col-12  col-lg-4 ">
-                <div    class="p-box pb-3">
+          <div   class="col-12  col-lg-4     ">
+                <div    class="card pb-3">
                    
 
                         <div style="width:100%;" id="sellstat"></div>
                      
                 </div>    
             </div>
-        </div>     
-     
-        {{/dashboard}}    
+        </div>   
+     </div>
 
-        <div class="row">  
-           
-        
-            
-  
-          
-            
-  {{#dashboard}}            
-               
-             <div   class="col-12 col-lg-6 ">
-    
-         
-                <div   class="p-box ">
-                    
-                        <h4>Критична кількість </h4>
-                        <small>Товари для яких задана мінімальна кількість на складі та актуальна кількість менше заданої</small>
-                        <br><a zippy="mqcsv">Експорт у Excel</a>
-                        <table class="table   table-sm">
-                            <tr>
-                              
-                           
-                                <th>Товар</th>
+      <div class="row g-4">  
+         <div   class="col-12 col-lg-6   ">
+             <h4>Мої документи</h4>
+                        <small>Документи, створені поточним користувачем</small>
+                      
+              <table class="table table-sm table-hover">
+                        <tr >
+                                <th>Номер</th>
+                                <th>Тип</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Контрагент</th>
+                                <th class="text-end">Сума</th>
+                   
+                        </tr>
+                        
+                             
+                        <tr v-for="(doc) in mydocs" >
+                          <td style="cursor:pointer" v-on:click="clickdoc( doc.document_id)"    >
+                              {{doc.md_number}}
+                                
+                          </td>
+                          <td>  {{doc.md_type}}</td>
+                          <td>  {{doc.md_date}} </td>
+                          <td>  {{doc.md_state}} </td>
+                          <td>  {{doc.md_cust}} </td>
+                          <td  class="text-end">  {{doc.md_amount}}</td>
+                          
+                          
+                        </tr>   
+                   
+                     </table>
+                            <paginator  v-on:onpage="changepagemd"  v-bind:rows="mdrows" v-bind:pagesize="pagesize" buttonscnt="10"></paginator>
+ 
+        </div>    
+         <div  v-show="allowed"  class="col-12 col-lg-6 col-   ">
+             <h4>Останні документи</h4>
+                        <small>Нещодавно змiненi документи</small>
+                      
+              <table class="table table-sm table-hover">
+                        <tr >
+                                <th>Номер</th>
+                                <th>Тип</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Контрагент</th>
+                                <th class="text-end">Сума</th>
+                   
+                        </tr>
+                        
+                             
+                        <tr v-for="(doc) in ldocs" >
+                          <td style="cursor:pointer" v-on:click="clickdoc( doc.document_id)"    >
+                              {{doc.md_number}}
+                                
+                          </td>
+                          <td>  {{doc.md_type}}</td>
+                          <td>  {{doc.md_date}} </td>
+                          <td>  {{doc.md_state}} </td>
+                          <td>  {{doc.md_cust}} </td>
+                          <td  class="text-end">  {{doc.md_amount}}</td>
+                          
+                          
+                        </tr>   
+                   
+                     </table>
+                            <paginator  v-on:onpage="changepageld"  v-bind:rows="ldrows" v-bind:pagesize="pagesize" buttonscnt="10"></paginator>
+ 
+        </div>    
+         <div  v-show="allowed"  class="col-12 col-lg-6 col-   ">
+           <h4>Критична кiлькiсть </h4>
+                <small>Товари для яких задана мiнiмальна кiлькiсть на складi та актуальна кiлькiсть менше заданої</small>
+                                 
+              <table class="table table-sm table-hover">
+                        <tr >
+                               <th>Товар</th>
                                 <th>Код</th>
                                 <th>Поставив</th>
 
                                 <th class="text-end">Факт</th>
-                                <th class="text-end">Мін.</th>
-                            </tr>
-                            <tr zippy="mqlist">
-                               
-                                <td zippy="wmq_itemname"></td>
-                                <td zippy="wmq_item_code"></td>
-                                <td zippy="wmq_cust"></td>
-                                <td zippy="wmq_qty" class="text-end"></td>
-                                <td zippy="wmq_minqty" class="text-end"></td>
-                            </tr>
-                        </table>             
-                        <div zippy="mqpag"></div>        
-                    </div>
-                 
-           </div>    
-            <div   class="col-12 col-lg-6 ">
+                                <th class="text-end">Мiн.</th>
                    
-            {{#usesnumberdate}}
-                   <div   class="p-box ">
-                  
-                        <h4>Прострочені товари</h4>
-                        <small>Товари для котрих закінчився термін придатності</small>
-                        <br><a zippy="sdcsv">Експорт у Excel</a>
-                        <table class="table   table-sm">
-                            <tr>
-
-                                <th>Склад</th>
-                                <th>Товар</th>
-                                <th>Серія</th>
+                        </tr>
+                        
+                             
+                        <tr v-for="(item) in mqitems" >
+                         
+                          <td>  {{item.itemname}}</td>
+                          <td>  {{item.item_code}} </td>
+                          <td>  {{item.cust}} </td>
+                         
+                          <td  class="text-end">  {{item.qty}}</td>
+                          <td  class="text-end">  {{item.minqty}}</td>
+                          
+                          
+                        </tr>   
+                   
+                     </table>
+                            <paginator  v-on:onpage="changepagemq"  v-bind:rows="mqrows" v-bind:pagesize="pagesize" buttonscnt="10"></paginator>
+ 
+        </div>    
+         <div  v-show="allowed && usesnumberdate"  class="col-12 col-lg-6 col-   ">
+           <h4>Простроченi товари </h4>
+                <small>Товари для котрих закiнчився термін придатностi</small>
+                                 
+              <table class="table table-sm table-hover">
+                        <tr >
+                               <th>Склад</th>
+                               <th>Товар</th>
+                                <th>Серiя</th>
                                 <th>Придатний до</th>
-                                <th class="text-end">Кіл.</th>
-                            </tr>
-                            <tr zippy="sdlist" >
-                                <td zippy="wsd_storename"></td>
-                                <td zippy="wsd_itemname"></td>
-                                <td zippy="wsd_snumber"></td>
-                                <td><span zippy="wsd_edate"></span></td>
-                                <td zippy="wsd_qty" class="text-end"></td>
-                            </tr>
-                        </table>
-                        <div zippy="sdpag" ></div>               
 
-                    
-                </div>
-         
-            {{/usesnumberdate}}
-            
-                     
-      
-        </div>
-        
-   {{/dashboard}}         
-      </div>
-   
+                                <th class="text-end">Кiл.</th>
+                              
+                   
+                        </tr>
+                        
+                             
+                        <tr v-for="(item) in titems" >
+                         
+                          <td>  {{item.storename}}</td>
+                          <td>  {{item.itemname}} </td>
+                          <td>  {{item.snumber}} </td>
+                          <td v-html="item.sdate">   </td>
+                         
+                          <td  class="text-end">  {{item.qty}}</td>
+                           
+                          
+                        </tr>   
+                   
+                     </table>
+                            <paginator  v-on:onpage="changepaget"  v-bind:rows="trows" v-bind:pagesize="pagesize" buttonscnt="10"></paginator>
+ 
+        </div>    
+    
+    
+    
+     </div>    
+  
+  
+  </div>    
+     
+     
+    {|={{ }}=|}        
+       
+     
  
  
      <script type="text/javascript">
       google.charts.load('current', {'packages':['corechart'], 'language': 'uk'});
-      google.charts.setOnLoadCallback(drawChart);
-
+  
+   
       
     var fontcolor='#000' ;
     var bgcolor='#fff' ;
@@ -208,23 +276,185 @@
             bgcolor='#333' ;
         {{/darkmode}}            
       
-      
-      
-      function drawChart() {
 
-        //структура видатків
+ 
+ 
+     var vapp = new Vue({
+            el: '#vapp',
+      
+      data() { return {
+         
+          biorders: '-'   ,
+          biitemscnt: '-' ,
+          binal: '-' ,
+          bibeznal: '-' ,
+          bicredit:'-' ,
+          bidebet: '-',
+          allowed:  false ,
+          usesnumberdate:  false ,
+        
+          period: 3 ,
+       
+          mydocs: [] ,
+          ldocs: [] ,
+          mqitems: [] ,
+          titems: [] ,
+           
+           
           
-        var psdata = google.visualization.arrayToDataTable( 
-        
-          {{{ps}}}
-        
-        );
+          mdrows:10  , 
+          ldrows:10  , 
+          mqrows:10  , 
+          trows:10  , 
+          pagesize:10  
+       
+      } } ,
+     components: {
+ 
+        'paginator': httpVueLoader('/assets/js/vue/paginator.vue')
 
-        
-        
-        
-        var psoptions = {
-          title: 'Структура видатків' ,
+     }, 
+
+      watch:   { 
+              period(newVal, oldVal) { 
+                   
+                 drawChart(newVal)
+                  
+                } 
+           }  
+         ,           
+        methods: {
+         
+         
+
+            clickdoc:function(id ){
+               
+                window.location="index.php?p=App/Pages/Register/DocList&arg="+id                   
+             
+            } , 
+           
+            changepagemd:function( page ){    
+               
+                 this.loadmd( page-1 );
+            }   ,        
+            changepageld:function( page ){    
+               
+                 this.loadld( page-1 );
+            }   ,        
+            changepagemq:function( page ){    
+               
+                 this.loadmq( page-1 );
+            }   ,        
+            changepaget:function( page ){    
+               
+                 this.loadt( page-1 );
+            }   ,        
+          
+            loadmq:function(page =0){
+                                 
+                  callPM('loadmq',[page,this.pagesize], null,(data)=> 
+                  {
+                       
+                      this.mqrows =  data.rows 
+                      this.mqitems =  data.items 
+                    
+                  });       
+            } , 
+           loadt:function(page =0){
+                                 
+                  callPM('loadt',[page,this.pagesize], null,(data)=> 
+                  {
+                       
+                      this.trows =  data.rows 
+                      this.titems =  data.items 
+                    
+                  });       
+            } , 
+            loadmd:function(page =0){
+                                 
+                  callPM('mydoc',[page,this.pagesize], null,(data)=> 
+                  {
+                       
+                      this.mdrows =  data.rows 
+                      this.mydocs =  data.docs 
+                    
+                  });       
+            } , 
+            loadld:function(page =0){
+                                 
+                  callPM('lastdoc',[page,this.pagesize], null,(data)=> 
+                  {
+                       
+                      this.ldrows =  data.rows 
+                      this.ldocs =  data.docs 
+                      
+                    
+                  });       
+            }  ,
+            info:function( ){
+                                 
+                  callPM('info',[], null,(data)=> 
+                  {
+                       
+      
+                      this.biorders =  data.biorders
+                      this.biitemscnt =  data.biitemscnt
+                      this.binal =  data.binal
+                      this.bibeznal =  data.bibeznal
+                      this.bicredit =  data.bicredit
+                      this.bidebet =  data.bidebet
+                      google.charts.setOnLoadCallback(drawChart);
+     
+                    
+                  });       
+            }  
+         
+           
+            
+        }  ,
+        mounted: function(){
+            
+                  callPM('init',null, null,(data)=> 
+                  {
+         
+      
+                    
+                      this.allowed =  data.allowed
+                      this.usesnumberdate =  data.usesnumberdate
+                     
+                      this.loadmd(   ); 
+                      if(this.allowed) {
+                         this.info(); 
+                         this.loadld(   ); 
+                         this.loadmq(   );          
+                      }
+                      if(this.allowed && this.usesnumberdate ) {
+                          this.loadt(   );    
+                      }                          
+                         
+                        
+                         
+                      
+                  });            
+
+                   
+        }
+      
+    })
+ 
+
+  
+ 
+      
+      
+      function drawChart(period=3) {
+
+  
+                 
+      
+ 
+    var psoptions = {
+          title: 'Структура видаткiв ' ,
           sliceVisibilityThreshold: 0.025,         
           backgroundColor: {
             "fill":bgcolor 
@@ -241,26 +471,8 @@
              "color":fontcolor 
           } ,
                   
-        };
-
-  
-       //старвнение
-        var pschart = new google.visualization.PieChart(document.getElementById('paystructure'));
-
-        pschart.draw(psdata, psoptions);
-        
-        
-  
-     
-      var pcdata = new google.visualization.DataTable();
-      pcdata.addColumn('string', 'Місяць');
-      pcdata.addColumn('number', 'Прибутки');
-      pcdata.addColumn('number', 'Видатки');
-
-      pcdata.addRows(
-          {{{pc}}}
-      );
-
+        };    
+    
       var pcoptions = {
         title: 'Прибутки та видатки',
         legend:{
@@ -294,27 +506,10 @@
               }
             } ,                 
       };
-      
-      var pcchart = new google.visualization.ColumnChart(document.getElementById('paycompare'));
-      pcchart.draw(pcdata, pcoptions);
-      
-     
-       //продажи
-          
-         
-        var tsdata = new google.visualization.DataTable();
-      tsdata.addColumn('string', 'Місяць');
-      tsdata.addColumn('number', 'Послуги');
-      tsdata.addColumn('number', 'Товари');
-
-      tsdata.addRows( 
-       {{{ts}}}
-     )
+ 
         
-        
-        
-        var tsoptions = {
-          title: 'Реалізація',
+      var tsoptions = {
+          title: 'Реалiзацiя',
           curveType: 'function',
           legend: { position: 'bottom' } ,
           chartArea : {
@@ -348,16 +543,47 @@
                    
         };
 
-        var tschart = new google.visualization.LineChart(document.getElementById('sellstat'));
+        
+     
 
-        tschart.draw(tsdata, tsoptions);       
-        
-        
-        
-        
-        
-        
-        
+
+          $('#loader').show()
+          callPM('loadraph',[period], null,(data)=> 
+          {     
+             $('#loader').hide()        
+              var psdata = google.visualization.arrayToDataTable(data.ps );
+            
+              var pschart = new google.visualization.PieChart(document.getElementById('paystructure'));
+         
+              pschart.draw(psdata, psoptions);
+               
+               var pcdata = new google.visualization.DataTable();
+                  pcdata.addColumn('string', 'Мiсяць');
+                  pcdata.addColumn('number', 'Прибутки');
+                  pcdata.addColumn('number', 'Видатки');
+
+                  pcdata.addRows( data.pc  );      
+                  var pcchart = new google.visualization.ColumnChart(document.getElementById('paycompare'));
+                  pcchart.draw(pcdata, pcoptions);
+                  
+      
+                   var tsdata = new google.visualization.DataTable();
+                  tsdata.addColumn('string', 'Мiсяць');
+                  tsdata.addColumn('number', 'Послуги');
+                  tsdata.addColumn('number', 'Товари');
+
+                  tsdata.addRows( data.ts )
+                           
+                    var tschart = new google.visualization.LineChart(document.getElementById('sellstat'));
+
+                    tschart.draw(tsdata, tsoptions);       
+                             
+                           
+                   
+             
+          });  
+
+     
         
       }
     </script>
