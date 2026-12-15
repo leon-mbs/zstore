@@ -707,7 +707,7 @@ class Item extends \ZCL\DB\Entity
         
  
         if($price==0) {
-            \App\System::setWarnMsg("Для {$this->itemname} не  вирахувано собівартість") ;
+            \App\Entity\Notify::toSystemLog("Для {$this->itemname} не  вирахувано собівартість") ;
         }
     
         

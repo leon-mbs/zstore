@@ -13,43 +13,43 @@
     
         <div class="container-fluid"  id="vapp" >
             <div v-show="allowed" class="row mb-4 "  >
-            <div class="col-6 col-sm-4 col-lg-2 col-xxl-1">
+            <div class="col-6 col-sm-4 col-lg-2  ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h4>{{biorders}}</h4>
-                    <p>Замовлень</p>
+                    <h3>{{biorders}}</h3>
+                    <h5>Замовлень</h5>
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
+           <div class="col-6 col-sm-4 col-lg-2    ">
                <div class="info-box bg-primary  text-white">
                   <div class="inner">
-                    <h4>{{biitemscnt}}</h4>
-                    <p>ТМЦ   (на суму)</p>
+                    <h3>{{biitemscnt}}</h3>
+                    <h5>ТМЦ   (на суму)</h5>
+                  </div>
+             </div>
+            </div>
+           <div class="col-6 col-sm-4 col-lg-2    ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h3>{{binal}}</h3>
+                    <h5>Готiвка</h5>
+                  </div>
+             </div>
+            </div>
+           <div class="col-6 col-sm-4 col-lg-2    ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h3>{{bibeznal}}</h3>
+                    <h5>Безготiвка</h5>
                   </div>
              </div>
             </div>
            <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h4>{{binal}}</h4>
-                    <p>Готiвка</p>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{bibeznal}}</h4>
-                    <p>Безготiвка</p>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{bicredit}}</h4>
-                    <p>Кред. борг</p>
+                    <h3>{{bicredit}}</h3>
+                    <h5>Кред. борг</h5>
                   </div>
              </div>
             </div>
@@ -80,7 +80,7 @@
               <input v-model="period" value="12"  type="radio" class="btn-check" name="btnradio" id="btnradio12"        >
               <label class="btn btn-sm btn-outline-primary" for="btnradio12">12 місяців</label>
             </div>
-              <span id="loader" style="display: none;"   class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              <span id="loader"    class="spinner-border spinner-border-sm" aria-hidden="true"></span>
  
          </div>
           <div class="row">

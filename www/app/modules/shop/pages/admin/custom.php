@@ -62,7 +62,14 @@ class Custom extends \App\Pages\Base
         if (!is_array($this->_pages)) {
             $this->_pages = array();
         }
-
+      
+        $this->add(new Form('pviewform'))->onSubmit($this, 'saveTextOnClick');
+        $this->pviewform->add(new TextInput('pmsgonstore',$shop['pmsgonstore']??''  ));  
+        $this->pviewform->add(new TextInput('pmsgoutstore',$shop['pmsgoutstore']??''));  
+        $this->pviewform->add(new TextInput('pbtnonstore',$shop['pbtnonstore']??''));  
+        $this->pviewform->add(new TextInput('pbtnoutstore',$shop['pbtnoutstore']??''));  
+   
+        
         $this->add(new Form('newform'))->onSubmit($this, 'newaddOnClick');
         $this->newform->add(new AutocompleteTextInput('newitem'))->onText($this, 'OnAutoItem');
 
@@ -318,6 +325,7 @@ class Custom extends \App\Pages\Base
 
     }
   
+
     public function ArtUpdate() {
        
        $this->_artlist=[];
@@ -331,7 +339,16 @@ class Custom extends \App\Pages\Base
 
     }
     
-    
+    public function saveTextOnClick($sender) {
+        $shop = System::getOptions("shop");
+        $shop['pmsgonstore']   =  $this->pviewform->pmsgonstore->getText()  ;
+        $shop['pmsgoutstore']  =  $this->pviewform->pmsgoutstore->getText()  ;
+        $shop['pbtnonstore']   =  $this->pviewform->pbtnonstore->getText()  ;
+        $shop['pbtnoutstore']  =  $this->pviewform->pbtnoutstore->getText()  ;
+        System::setOptions("shop", $shop);
+  
+        $this->setSuccess('Збережено') ;
+    }   
    
     public function updateSiteMap($sarg, $post=null) {
 

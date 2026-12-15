@@ -263,6 +263,54 @@ class Util
     }
  
     
+  /**
+  * генерация ЧПУ ссылок
+  *  
+  * @param mixed $title
+  */
+  public static function sef($title,$lang='uk'){
+   
+    $separator ='-';
+ 
+    $title = mb_strtolower(trim($title), 'UTF-8');
+
+    // Базовая таблица (учитывает украинскую и русскую кириллицу)
+    $map = [
+        'а' => 'a',  'б' => 'b',  'в' => 'v',  'г' => 'h',  'ґ' => 'g',
+        'д' => 'd',  'е' => 'e',  'є' => 'ye', 'ж' => 'zh', 'з' => 'z',
+        'и' => 'y',  'і' => 'i',  'ї' => 'yi', 'й' => 'y',  'к' => 'k',
+        'л' => 'l',  'м' => 'm',  'н' => 'n',  'о' => 'o',  'п' => 'p',
+        'р' => 'r',  'с' => 's',  'т' => 't',  'у' => 'u',  'ф' => 'f',
+        'х' => 'kh', 'ц' => 'ts', 'ч' => 'ch', 'ш' => 'sh', 'щ' => 'shch',
+        'ь' => '',   'ю' => 'yu', 'я' => 'ya',
+        // Доп. символы русской раскладки
+        'ё' => 'yo', 'ъ' => '',   'ы' => 'y',  'э' => 'e',
+    ];
+
+    if ($lang === 'ru') {
+        $map['г'] = 'g';
+        $map['и'] = 'i';
+        $map['щ'] = 'sch';
+    }
+
+    $slug = strtr($title, $map);
+
+    // Если установлено расширение intl — дочищаем оставшиеся диакритики
+    if (class_exists(\Transliterator::class)) {
+        $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
+        if ($transliterator !== null) {
+            $slug = $transliterator->transliterate($slug);
+        }
+    }
+
+    // Оставляем только латиницу, цифры и разделитель
+    $quotedSep = preg_quote($separator, '/');
+    $slug = preg_replace('/[^a-z0-9' . $quotedSep . ']+/i', $separator, $slug);
+    $slug = preg_replace('/' . $quotedSep . '{2,}/', $separator, $slug);
+
+    return trim((string)$slug, $separator);
+ }
+ 
 }
 
 

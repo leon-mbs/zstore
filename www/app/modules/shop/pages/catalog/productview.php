@@ -112,11 +112,20 @@ class ProductView extends Base
         } else {
 
             if ($product->getQuantityShop() > 0 || $this->_tvars["isfood"]==true) {
-                $this->onstore->setText('В наявності');
-                $this->buy->setValue('Купити');
+                $on= $options['pmsgonstore'] ??'';
+                $onb= $options['pbtnonstore']??'' ;
+                if(strlen($on)==0)  $on= 'В наявності' ;
+                if(strlen($onb)==0)  $onb= 'Купити' ;
+                $this->onstore->setText( $on);
+                $this->buy->setValue($onb);
             } else {
-                $this->onstore->setText('Під замовлення');
-                $this->buy->setValue('Замовити');
+                $off= $options['pmsgoutstore'] ??'';
+                $offb= $options['pbtnoutstore']??'' ;
+                if(strlen($off)==0)  $off= 'Під замовлення' ;
+                if(strlen($offb)==0)  $onb= 'Замовити' ;
+             
+                $this->onstore->setText($off);
+                $this->buy->setValue($offb);
             }
         }
 

@@ -560,7 +560,11 @@ class ItemList extends \App\Pages\Base
         $this->_item->noprint = $this->itemdetail->editnoprint->isChecked() ? 1 : 0;
         $this->_item->autooutcome = $this->itemdetail->editautooutcome->isChecked() ? 1 : 0;
         $this->_item->autoincome = $this->itemdetail->editautoincome->isChecked() ? 1 : 0;
-
+        if( strlen($this->_item->sef ??'') == 0 ) {
+           $this->_item->sef = \App\Util::sef($this->_item->itemname)  ;
+        }
+        
+        
         //проверка  уникальности артикула
         if ($this->_item->checkUniqueArticle()==false) {
             $this->setError('Такий артикул вже існує');
