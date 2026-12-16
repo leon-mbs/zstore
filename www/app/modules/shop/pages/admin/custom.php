@@ -341,10 +341,10 @@ class Custom extends \App\Pages\Base
     
     public function saveTextOnClick($sender) {
         $shop = System::getOptions("shop");
-        $shop['pmsgonstore']   =  $this->pviewform->pmsgonstore->getText()  ;
-        $shop['pmsgoutstore']  =  $this->pviewform->pmsgoutstore->getText()  ;
-        $shop['pbtnonstore']   =  $this->pviewform->pbtnonstore->getText()  ;
-        $shop['pbtnoutstore']  =  $this->pviewform->pbtnoutstore->getText()  ;
+        $shop['pmsgonstore']   =   trim( $this->pviewform->pmsgonstore->getText() ) ;
+        $shop['pmsgoutstore']  =  trim( $this->pviewform->pmsgoutstore->getText() )  ;
+        $shop['pbtnonstore']   =  trim( $this->pviewform->pbtnonstore->getText()  ) ;
+        $shop['pbtnoutstore']  =  trim( $this->pviewform->pbtnoutstore->getText()  ) ;
         System::setOptions("shop", $shop);
   
         $this->setSuccess('Збережено') ;

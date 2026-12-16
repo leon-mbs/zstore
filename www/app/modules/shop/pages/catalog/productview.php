@@ -122,7 +122,7 @@ class ProductView extends Base
                 $off= $options['pmsgoutstore'] ??'';
                 $offb= $options['pbtnoutstore']??'' ;
                 if(strlen($off)==0)  $off= 'Під замовлення' ;
-                if(strlen($offb)==0)  $onb= 'Замовити' ;
+                if(strlen($offb)==0)  $offb= 'Замовити' ;
              
                 $this->onstore->setText($off);
                 $this->buy->setValue($offb);

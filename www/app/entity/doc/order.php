@@ -203,7 +203,7 @@ class Order extends \App\Entity\Doc\Document
                 }  
                 //оприходуем
                 $price = $item->getProdprice();
-
+                 //todo
                 if ($price == 0) {
                     throw new \Exception('Не розраховано собівартість готової продукції '. $item->itemname);
                 }
@@ -219,7 +219,7 @@ class Order extends \App\Entity\Doc\Document
                
             }
         
-            
+            //todo
             if (false == $item->checkMinus($item->quantity, $this->headerdata['store'])) {
                 throw new \Exception("На складі всього ".H::fqty($onstore) ." ТМЦ {$item->itemname} з необхідних {$item->quantity}. Списання у мінус заборонено");
             }
@@ -363,7 +363,7 @@ class Order extends \App\Entity\Doc\Document
 
                 $sc->save();
             }
-
+            
             if (false == $item->checkMinus($item->quantity, $store_id)) {
                 throw new \Exception("На складі всього ".H::fqty($item->getQuantity($store_id))." ТМЦ {$item->itemname} з необхідних {$item->quantity} . Списання у мінус заборонено");
 
