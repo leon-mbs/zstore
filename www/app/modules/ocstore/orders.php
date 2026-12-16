@@ -343,7 +343,7 @@ class Orders extends \App\Pages\Base
         
       
         $store = $this->_m->storeid;
-        //todo
+        
         $allowminus = \App\System::getOption("common", "allowminus");
 
         if ($allowminus != 1) {
@@ -366,7 +366,7 @@ class Orders extends \App\Pages\Base
 
                     $qty = $tovar->getQuantity($store);
                     if ($qty < $tovar->quantity) {
-                        $this->setError("На складі всього ".\App\Helper::fqty($qty)." ТМЦ {$tovar->itemname}. Списання у мінус заборонено");
+                        $this->setWarn("На складі всього ".\App\Helper::fqty($qty)." ТМЦ {$tovar->itemname}. Списання у мінус заборонено");
                         return;
                     }
                 }

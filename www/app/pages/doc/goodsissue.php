@@ -1021,9 +1021,9 @@ class GoodsIssue extends \App\Pages\Base
         $cust->phone = $this->editcust->editphone->getText();
         $cust->phone = \App\Util::handlePhone($cust->phone);
 
-        if (strlen($cust->phone) > 0 && strlen($cust->phone) != H::PhoneL()) {
-            $this->setError("");
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($cust->phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
         }
 

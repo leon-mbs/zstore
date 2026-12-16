@@ -59,10 +59,12 @@ class UserProfile extends Base
         $this->c->firstname = $sender->firstname->getText();
         $this->c->lastname = $sender->lastname->getText();
         $this->c->customer_name = $this->c->firstname.' '.$this->c->lastname;
-        if (strlen($this->c->phone) > 0 && strlen($this->c->phone) != H::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($this->c->phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }       
+    
         if (!$this->isError()) {
 
             $this->c->save();

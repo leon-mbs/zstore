@@ -69,15 +69,17 @@
                     <div class="mb-2 row">
                      <div class="col-6">
                         <label     for="shopordertype">Формувати  по  замовленню             </label>
-                             <i class="fa fa-info-circle  " data-bs-toggle="tooltip" data-bs-placement="top"
-                                   title=" В касовому  чеку немає  доставки. В кафе не показуються  фільтри та  відгуки. В доставці 
+                              {{#usefood}} 
+                              <i class="fa fa-info-circle  " data-bs-toggle="tooltip" data-bs-placement="top"
+                                   title="   В кафе не показуються фільтри та  відгуки. В доставці 
                                    тільки адреса, зазначена в  налаштуваннях кафе "></i>
+                               {{/usefood}}       
                                </div>     
                              <div class="col-6">
                             <select class="form-select " zippy="shopordertype">
 
                                 <option value="0">Звичайне замовлення</option>
-                           {{#hideblock}} <option value="1">Касовий чек</option> {{/hideblock}}
+                           
                              {{#usefood}}     <option value="2">Замовлення кафе</option>    {{/usefood}} 
 
                             </select>

@@ -203,13 +203,12 @@ class Order extends Base
             return;
         }
 
-
-
-        if (strlen($phone) != \App\Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+       
+        $chp=\App\Util::checkPhone($phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
         }
-
         if ($this->_tvars["isfood"] && $time < (time() + 1800)) {
             $this->setError("Невірний час доставки");
             return;
@@ -342,11 +341,9 @@ class Order extends Base
           //  $this->orderid = intval(preg_replace('/[^0-9]/', '', $order->document_number));
             $order->updateStatus(Document::STATE_NEW);
 
-            if ($shop['ordertype'] == 1) {  //Кассовый чек
-             //   $order->updateStatus(Document::STATE_EXECUTED);
-            } else {
-             //   $order->updateStatus(Document::STATE_INPROCESS);
-            }
+            if ($shop['ordertype'] == 0) {  
+                $order->updateStatus(Document::STATE_WAIT);
+            }  
 
             /*
             if ($shop['ordertype'] == 2) {  //уведомление  в арм  кухни

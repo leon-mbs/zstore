@@ -156,10 +156,15 @@ class Util
 
     //очистка  номера  телефона
     public static function handlePhone($tel) {
+   
+        $phonel = intval( System::getOption("common", 'phonel') );
+        if($phonel==0) {
+           return $tel; 
+        }
         $tel = str_replace(' ', '', $tel);
         $tel = preg_replace("/[^0-9.]/", "", $tel);
-
-        $phonel = System::getOption("common", 'phonel');
+        
+        
         if($phonel==12 && strlen($tel)==10) {
             $tel = '38'.$tel ;
         }
@@ -168,6 +173,20 @@ class Util
         }
 
         return $tel;
+    }
+   
+    //проверка  номера. если норм врщвращает пустую строку  мначе  сообщение
+    public static function checkPhone($tel) {
+      $phonel = intval( System::getOption("common", 'phonel') );
+      if($phonel==0 || strlen($tel??'')==0) {
+         return '';  // не проверяем
+      }  
+      
+      if(strlen($tel) != $phonel) {
+          return "Номер телефону має мати {$phonel} цифр";
+      }   
+            
+      return '';
     }
 
     //генерация случайного цвета
