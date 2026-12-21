@@ -464,7 +464,7 @@ class Item extends \ZCL\DB\Entity
     }
   
     //акционная цена
-   public function hasAction($date=0) {
+    public function hasAction($date=0) {
         $date = intval($date) ;
         if($date==0) {
             $date=time();
@@ -641,7 +641,7 @@ class Item extends \ZCL\DB\Entity
     public function getPartion($store = 0, $snumber = "",$emp=0) {
         $conn = \ZDB\DB::getConnect();
 
-        $sql = "  select coalesce(sum(partion*qty),0) as p,coalesce(sum(qty),0) as q from  store_stock st  where     st.item_id = {$this->item_id}   ";
+        $sql = "  select coalesce(sum(partion*qty),0) as p,coalesce(sum(qty),0) as q from  store_stock st  where  qty > 0 and  st.item_id = {$this->item_id}   ";
 
         if ($store > 0) {
             $sql = $sql . " and st.store_id=" . $store;
@@ -657,7 +657,7 @@ class Item extends \ZCL\DB\Entity
 
         $r=$conn->GetRow($sql) ;
         
-        if($r['q'] <> 0) {
+        if($r['q'] > 0) {
           $price  =  abs($r['p']/$r['q']); 
         }
         
@@ -665,12 +665,10 @@ class Item extends \ZCL\DB\Entity
         
         return doubleval($price);
     }
-    
-    
-    
+     
 
    /**
-     * себестоимость  для  готовой продукции
+     * себестоимость  для оприходования готовой продукции
      *
      */
     public function getProdprice() {
@@ -686,7 +684,14 @@ class Item extends \ZCL\DB\Entity
                     if($it != null ) {
                         
                         if($it->item_type==self::TYPE_HALFPROD)  {
-                           $pr = $it->getProdprice();  
+                            
+                           $onstore = $it->getQuantity();
+                           if($onstore >0) {
+                              $pr = $it->getPartion();   
+                           }   else {
+                              $pr = $it->getProdprice();     
+                           }
+                               
                         }   else {
                            $pr = $it->getPartion(); 
                         }
@@ -713,9 +718,7 @@ class Item extends \ZCL\DB\Entity
         
         return $price;
     }
-        
-    
-    
+     
     
     public static function getPriceTypeList() {
 
@@ -1082,8 +1085,7 @@ class Item extends \ZCL\DB\Entity
 
         return $list;
     }
-
- 
+  
 
     public function getID() {
         return $this->item_id;
