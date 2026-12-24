@@ -199,7 +199,7 @@ class Item extends \ZCL\DB\Entity
         $this->detail .= "<shortname><![CDATA[{$this->shortname}]]></shortname>";
         $this->detail .= "<warranty><![CDATA[{$this->warranty}]]></warranty>";
         $this->detail .= "<term><![CDATA[{$this->term}]]></term>";
-        $this->detail .= "<snumber><![CDATA[{$this->warranty}]]></snumber>";
+        $this->detail .= "<snumber><![CDATA[{$this->snumber}]]></snumber>";
         $this->detail .= "<extdata><![CDATA[{$this->extdata}]]></extdata>";
         $this->detail .= "<country><![CDATA[{$this->country}]]></country>";
         $this->detail .= "<notes><![CDATA[{$this->notes}]]></notes>";

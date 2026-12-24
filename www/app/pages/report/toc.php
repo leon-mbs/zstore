@@ -223,7 +223,7 @@ class Toc extends \App\Pages\Base
         }     
      
      
-        //todo убрать =  
+        
         $header = array(
            "_detail1" => $detail1,
            "isdetail1" => count($detail1) > 0,

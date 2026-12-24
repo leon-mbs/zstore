@@ -12,44 +12,32 @@
   {{={| |}=}}   
     
         <div class="container-fluid"  id="vapp" >
-            <div v-show="allowed" class="row mb-4 "  >
-            <div class="col-6 col-sm-4 col-lg-2  ">
+            <div v-show="allowed" class="row mb-4 g-2 "  >
+
+           <div class="col-6 col-sm-4 col-lg-2   col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h3>{{biorders}}</h3>
-                    <h5>Замовлень</h5>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2    ">
-               <div class="info-box bg-primary  text-white">
-                  <div class="inner">
-                    <h3>{{biitemscnt}}</h3>
-                    <h5>ТМЦ   (на суму)</h5>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2    ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h3>{{binal}}</h3>
                     <h5>Готiвка</h5>
+                    <h3>{{binal}}</h3>
+                   
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2    ">
+           <div class="col-6 col-sm-4 col-lg-2   col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h3>{{bibeznal}}</h3>
                     <h5>Безготiвка</h5>
+                    <h3>{{bibeznal}}</h3>
+                    
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
+           <div class="col-6 col-sm-4 col-lg-2 col-xxl-1 ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h3>{{bicredit}}</h3>
                     <h5>Кред. борг</h5>
+                    <h3>{{bicredit}}</h3>
+                    
                   </div>
              </div>
             </div>
@@ -57,12 +45,30 @@
           <div class="col-6 col-sm-4 col-lg-2   col-xxl-1">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h4>{{bidebet}}</h4>
-                    <p>Деб. борг</p>
+                    <h5>Деб. борг</h5>
+                    <h3>{{bidebet}}</h4>
+                    
                   </div>
              </div>
             </div>
-
+              <div class="col-6 col-sm-4 col-lg-2 col-xxl-1 ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h5>Документів</h5>
+                    <h3>{{bidocs}}</h3>
+                    
+                  </div>
+             </div>
+            </div>
+           <div class="col-6 col-sm-4 col-lg-2 col-xxl-1   ">
+               <div class="info-box bg-primary  text-white">
+                  <div class="inner">
+                    <h5>ТМЦ   (на суму)</h5>
+                    <h3>{{biitemscnt}}</h3>
+                    
+                  </div>
+             </div>
+            </div>
       
 
         </div>  
@@ -284,7 +290,7 @@
       
       data() { return {
          
-          biorders: '-'   ,
+          bidocs: '-'   ,
           biitemscnt: '-' ,
           binal: '-' ,
           bibeznal: '-' ,
@@ -397,7 +403,7 @@
                   {
                        
       
-                      this.biorders =  data.biorders
+                      this.bidocs =  data.bidocs
                       this.biitemscnt =  data.biitemscnt
                       this.binal =  data.binal
                       this.bibeznal =  data.bibeznal

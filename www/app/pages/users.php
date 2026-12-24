@@ -90,7 +90,7 @@ class Users extends \App\Pages\Base
         $this->listpan->setVisible(false);
         $this->editpan->setVisible(true);
 
-        $this->_tvars['otpcode']  = false; //todo
+        $this->_tvars['otpcode']  = false;  
         
         $this->user = $sender->getOwner()->getDataItem();
          
