@@ -461,11 +461,11 @@ class CheckBox
         if (  $sum > 0) {
          
             if ($type == 2) {
-                $payment=array("type"=>"CARD","label"=>"Післяплата","value"=> intval(round($payed*100)));
+                $payment=array("type"=>"CARD","label"=>"Післяплата","value"=> $sum) ;
             } 
             
            if ($type == 1) {
-                $payment=array("type"=>"CASH","label"=>"Післяплата","value"=>intval(round($payed*100)));
+                $payment=array("type"=>"CASH","label"=>"Післяплата","value"=>$sum) ;
             }
             $check["payments"][] = $payment;
 

@@ -40,11 +40,9 @@ class Main extends Base
        
         $ret['allowed']   =  (($user->dashboard ==1 ) ||  ($user->rolename=='admins') );
         $ret['usesnumberdate']   =  $options['usesnumber']  == 2;
-  
-         
-     
- 
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+        
+        return $this->jsonOK($ret) ;
+      
        
     }
     public function info() {
@@ -104,11 +102,8 @@ class Main extends Base
         $ret['bibeznal'] = intval($conn->GetOne($sql));
 
      
-     
-     
- 
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+        return $this->jsonOK($ret) ;
+
     }
  
     public function loadraph($args) {
@@ -269,8 +264,8 @@ class Main extends Base
     
         $ret['ts'] =  $ts;
         
-       return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+     
     }   
     
     //мои документы
@@ -316,8 +311,8 @@ class Main extends Base
       $ret['rows']    =  Document::findCnt("1=1   {$br}  and   user_id={$user->user_id}" )  ;;
       $ret['docs']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+      
     }
      
     //последние документы
@@ -366,7 +361,7 @@ class Main extends Base
       $ret['rows']    =  Document::findCnt("1=1   {$br}  and  document_date >= " . $dt )  ;;
       $ret['docs']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+        return $this->jsonOK($ret) ;
        
     }
 
@@ -437,7 +432,7 @@ class Main extends Base
       $ret['rows']    =  $cnt;
       $ret['items']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+         return $this->jsonOK($ret) ;
        
     }
  
@@ -495,8 +490,8 @@ class Main extends Base
       $ret['rows']    =  Stock::findCnt(" {$cstr}   qty > 0 and sdate is not null  and sdate <  ADDDATE( now(), INTERVAL 7 day)  ");
       $ret['items']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+      
     }
       
      

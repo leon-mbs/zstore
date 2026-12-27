@@ -1202,7 +1202,7 @@ class CustomerDataSource implements \Zippy\Interfaces\DataSource
 
         $conn = \ZDB\DB::getConnect();
 
-        $type = $this->page->customertable->filter->searchtype->getValue();
+        $type = intval( $this->page->customertable->filter->searchtype->getValue() );
         $holding = $this->page->customertable->filter->searchholding->getValue();
         $search = trim($this->page->customertable->filter->searchkey->getText());
        

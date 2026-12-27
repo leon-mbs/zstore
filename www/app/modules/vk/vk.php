@@ -475,7 +475,7 @@ class VK
 
         $ret =[];
 
-        $ret["fiscnumber"] = $response['info']['doccode'];
+        $ret["fiscnumber"] = $response['info']['doccode']??'';
     //    $ret["tax_url"] = $response['info']['qr'];
         $ret["tax_url"] = "https://kasa.vchasno.ua/check-viewer/". $response['info']['doccode'];
         $ret["checkid"] = $response['info']['dataid'];

@@ -1149,6 +1149,8 @@ class Helper
             foreach ($res['data'] as $row) {
                 $list[$row['Number']] = array('StatusCode' => $row['StatusCode'], 'Status' => $row['Status']);
             }
+        }  else {
+              \App\System::setErrorMsg($res['errors']) ;
         }
         return $list;
 

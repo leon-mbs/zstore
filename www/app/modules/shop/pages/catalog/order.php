@@ -118,12 +118,13 @@ class Order extends Base
          
 
         foreach ($this->basketlist as $id=>$product) {
-
-            if (!is_numeric($product->quantity)) {
+            $qty  = doubleval($product->quantity) ;
+            if ( !($qty >0) ) {
 
                 $this->setWarn('Невірна кількість');
-                break;
+                
             }
+           
             $item = \App\Entity\Item::load($product->item_id);
          
             $product->price = $item->getPriceEx( ['quantity'=> $product->quantity,'customer'=> $this->c->customer_id ??0] )  ;     
@@ -202,8 +203,20 @@ class Order extends Base
             $this->setError("Виберіть оплату");
             return;
         }
+        if ( count($this->basketlist )==0 ) {
 
-       
+                $this->setError('Порожній кошик');
+                returm;
+        }       
+        foreach ($this->basketlist as $product) {
+            
+            $qty  = doubleval($product->quantity) ;
+            if ( !($qty >0) ) {
+
+                $this->setError('Невірна кількість');
+                returm;
+            }
+        }
         $chp=\App\Util::checkPhone($phone) ;
         if ($chp !='') {
             $this->setError($chp);

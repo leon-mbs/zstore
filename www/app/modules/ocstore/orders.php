@@ -191,7 +191,7 @@ class Orders extends \App\Pages\Base
             $tlist = array();
             foreach ($shoporder->_products_ as $product) {
                 //ищем по артикулу
-                if (strlen($product['sku']) == 0) {
+                if (strlen($product['sku']??'') == 0) {
                     continue;
                 }
                 $code = Item::qstr($product['sku']);
@@ -348,7 +348,8 @@ class Orders extends \App\Pages\Base
 
         if ($allowminus != 1) {
             foreach ($this->_neworders as $shoporder) {
-
+                if(!$shoporder->ch ) continue;
+                
                 foreach ($shoporder->_products_ as $product) {
                     //ищем по артикулу
                     if (strlen($product['sku']) == 0) {
@@ -378,7 +379,7 @@ class Orders extends \App\Pages\Base
 
             $i = 0;
             foreach ($this->_neworders as $shoporder) {
-
+                if(!$shoporder->ch ) continue;
 
                 $neworder = Document::create('TTN');
                 $neworder->document_date = time();

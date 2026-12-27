@@ -1973,7 +1973,7 @@ class ARMPos extends \App\Pages\Base
                         if(strlen($ret['doclocnumber'] ??'')> 0){
                            $this->pos->fiscdocnumber = $ret['doclocnumber'];
                            $this->pos->save();
-                           $ret = \App\Modules\PPO\PPOHelper::checkpay(  $this->pos->pos_id,$mf,$sum,$doc->headerdata["fiscalnumber"],$doc->payamount, $doc->payed >= $doc->payamount);
+                           $ret = \App\Modules\PPO\PPOHelper::checkpay(  $this->pos->pos_id,$mf,$doc->headerdata["fiscalnumber"],$sum,$doc->payamount, $doc->payed >= $doc->payamount);
                         }
                        
   

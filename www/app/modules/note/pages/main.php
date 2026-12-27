@@ -353,7 +353,7 @@ class Main extends \App\Pages\Base
         $n = Node::load((int) $args[1]) ;
         $user = \App\System::getUser();
   
-            
+        
         $ret = array();
         $ret['ispublic'] = $t->ispublic == "1" ;
         $ret['detail'] = $t->detail;
@@ -369,7 +369,12 @@ class Main extends \App\Pages\Base
      
         $ret['canedit'] = $user->user_id==$t->user_id ;
         
-        if($ret['ispublic'] )  {
+        if($ret['ispublic'] !=true)  {
+           if($user->user_id != $t->user_id  && !in_array( $user->user_id,$t->accusers))    {
+               return $this->jsonError("Приватний топiк");      
+           }
+        }
+        if($ret['ispublic'] ==true)  {
             if(in_array( $user->user_id,$t->accusers)) {
                $ret['canedit'] = true;
             }
@@ -379,8 +384,8 @@ class Main extends \App\Pages\Base
         $ret['canacc'] = $user->user_id==$t->user_id ;
   
        
-   
-        return json_encode($ret, JSON_UNESCAPED_UNICODE);
+        return $this->jsonOK($ret);
+       
 
     }
 
@@ -462,7 +467,13 @@ class Main extends \App\Pages\Base
    
     public function saveUsers($args, $post=null) {
         $post= json_decode($post)    ;
-        $t = Topic::load((int) $args[0]) ;
+        $t = Topic::load( intval( $args[0])) ;
+        if($t==null)  return;
+   
+        $user = \App\System::getUser();
+     
+        if( $t->user_id != $user->user_id  )  return;
+        
         $t->accusers=[];
         foreach($post as $u){
             $t->accusers[]=$u->id;  
