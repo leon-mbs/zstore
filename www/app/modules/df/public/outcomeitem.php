@@ -229,33 +229,36 @@ class OutcomeItem extends  Base
 
 
         $isEdited = $this->_doc->document_id > 0;
+        if ($sender->id == 'execdoc') {
+      
+            // проверка на минус  в  количестве
+            $allowminus = \App\System::getOption("common", "allowminus");
+            if ($allowminus != 1) {
 
+                foreach ($this->_itemlist as $item) {
+                    $qty = $item->getQuantity($this->_store_id);
+                    if ($qty < $item->quantity) {
+                        $this->setError("На складі всього ".H::fqty($qty)." ТМЦ {$item->itemname}. Списання у мінус заборонено");
+                        return;
+                    }
+                }
+            }      
+        } 
+         
         $conn = \ZDB\DB::getConnect();
         $conn->BeginTrans();
         try {
 
-            $this->_doc->save();
+            $this->_doc->save(); 
+         
             if ($sender->id == 'execdoc') {
+               
+            
                 if (!$isEdited) {
                     $this->_doc->updateStatus(Document::STATE_NEW);
-                }
-
-                // проверка на минус  в  количестве
-                $allowminus = \App\System::getOption("common", "allowminus");
-                if ($allowminus != 1) {
-
-                    foreach ($this->_itemlist as $item) {
-                        $qty = $item->getQuantity($this->_store_id);
-                        if ($qty < $item->quantity) {
-                            $this->setError("На складі всього ".H::fqty($qty)." ТМЦ {$item->itemname}. Списання у мінус заборонено");
-                            return;
-                        }
-                    }
-                }
+                }  
                 $this->_doc->updateStatus(Document::STATE_EXECUTED);
-
-               
-               
+                
             } else {
                 $this->_doc->updateStatus($isEdited ? Document::STATE_EDITED : Document::STATE_NEW);
             }
@@ -273,7 +276,7 @@ class OutcomeItem extends  Base
 
             $logger->error('Line '. $ee->getLine().' '.$ee->getFile().'. '.$ee->getMessage()  );
 
-            return;
+          
         }
     }
 

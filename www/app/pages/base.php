@@ -18,10 +18,11 @@ use Zippy\Binding\PropertyBinding as Bind;
 
 class Base extends \Zippy\Html\WebPage
 {
+    public $user_id = 0;
     public $branch_id = 0;
     public $_pritems=[] ;
     protected $_printitems = [];
-   
+    
 
     public function __construct( ) {
         global $_config;
@@ -36,7 +37,9 @@ class Base extends \Zippy\Html\WebPage
             App::Redirect("\\App\\Pages\\Userlogin");
             return;
         }
-       
+        
+        $this->user_id = $user->user_id ;
+        
         //миграция  данных
         if(  Session::getSession()->migrationcheck != true && ($this instanceof \App\Pages\Update)==false) {
             H::migration() ;
