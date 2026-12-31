@@ -274,14 +274,9 @@ class Base extends \Zippy\Html\WebPage
 
         $this->_tvars["darkmode"] = $user->darkmode == 1 ?"dark":"light";
         $this->_tvars["darkmodecss"] = $user->darkmode == 1 ?true:false;
-     
-
-    
-      
+        
         $this->_tvars["scalescript"] = $user->scalescript  ;
-
-       
-
+ 
         //для скрытия блока разметки  в  шаблоне страниц
         $this->_tvars["hideblock"] = false;
 
@@ -298,9 +293,7 @@ class Base extends \Zippy\Html\WebPage
                   \App\Session::getSession()->lastcron = time();
               }         
         }
-        
-          
-    
+     
     }
 
     public function LogoutClick($sender) {

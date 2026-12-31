@@ -36,6 +36,17 @@ class Orders extends Base
             return;
         }
         $this->_c  = Customer::load($id);
+        $ad=  $this->_c->getDiscountDesc();      
+        if($ad == '') {
+           $b = $this->_c->getBonus() ;
+           if($b > 0) {
+               $ad = "Нараховані бонуси: {$b}";
+           }
+        }
+         
+        $this->add(new Label('actiondesc', $ad ))->setVisible($ad !='');
+       
+       
         $this->add(new Panel("plist"));
 
         $this->plist->add(new DataView('list', new \Zippy\Html\DataList\ArrayDataSource($this, '_list'), $this, 'OnRow'));

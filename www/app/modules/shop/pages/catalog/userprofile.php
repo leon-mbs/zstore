@@ -30,6 +30,18 @@ class UserProfile extends Base
         }
         $this->c  = Customer::load($id);
 
+        $ad=  $this->c->getDiscountDesc();      
+        if($ad == '') {
+           $b = $this->c->getBonus() ;
+           if($b > 0) {
+               $ad = "Нараховані бонуси: {$b}";
+           }
+        }
+        $this->add(new Label('actiondesc', $ad ))->setVisible($ad !='');
+       
+        
+        
+        
         $form = new Form('profileform');
         $form->onSubmit($this, 'onsubmit');
         $form->add(new TextInput('email', $this->c->email));
