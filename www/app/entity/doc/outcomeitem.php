@@ -23,8 +23,8 @@ class OutcomeItem extends Document
 
             $listst = Stock::pickup($this->headerdata['store'], $item,$this->headerdata['storeemp']??0);
             if (count($listst) == 0) {
-                \App\System::setErrorMsg("Недостатньо товару"  . $item->itemname);
-                return false;
+              
+                throw new \Exception("Недостатньо товару"  . $item->itemname);
             }
             foreach ($listst as $st) {
                 $sc = new Entry($this->document_id, 0 - $st->quantity * $st->partion, 0 - $st->quantity);

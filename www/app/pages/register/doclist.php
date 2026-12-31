@@ -189,7 +189,7 @@ class DocList extends \App\Pages\Base
         //$this->doclist->setPageSize($this->filter->rowscnt->getValue());
         $this->statusform->setVisible(false);       
 
-        $this->doclist->Reload();
+        $this->doclist->Reload();   
     }
 
     public function doclistOnRow(\Zippy\Html\DataList\DataRow $row) {

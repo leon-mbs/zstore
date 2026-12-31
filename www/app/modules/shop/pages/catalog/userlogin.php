@@ -47,10 +47,13 @@ class UserLogin extends \Zippy\Html\WebPage
 
     public function onrcsubmit($sender) {
         $phone = $sender->rcuserphone->getText();
-        if (strlen($phone) != Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        
+        $chp=\App\Util::checkPhone($phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }        
+        
         $c = Customer::getByPhone($phone);
         if ($c == null) {
             $this->setError("Користувач з таким телефоном не знайдений");
@@ -78,10 +81,11 @@ class UserLogin extends \Zippy\Html\WebPage
         $name = $sender->sname->getText();
         $pass = $sender->suserpassword->getText();
         $conf = $sender->sconfirm->getText();
-        if (strlen($phone) != Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }  
         if (strlen($pass) ==0) {
             $this->setError("Введіть пароль") ;
             return;
@@ -118,10 +122,11 @@ class UserLogin extends \Zippy\Html\WebPage
         $phone = \App\Util::handlePhone($phone);
         $sender->userpassword->setText('');
 
-        if (strlen($phone) != Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }  
         $c = Customer::getByPhone($phone);
         if ($c == null) {
             $this->setError("Користувач з таким телефоном не знайдений");
@@ -138,7 +143,7 @@ class UserLogin extends \Zippy\Html\WebPage
                 return;
             }
         }
-        System::setCustomer($c->customer_id)  ;
+        System::setCustomer( intval( $c->customer_id) ) ;
         System::getSession()->custname = $c->customer_name;
         if ($sender->remember->isChecked()) {
             setcookie("remembercust", $c->customer_id . '_' . md5($c->customer_id . Helper::getSalt()), time() + 60 * 60 * 24 * 30);

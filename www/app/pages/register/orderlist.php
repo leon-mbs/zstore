@@ -184,15 +184,15 @@ class OrderList extends \App\Pages\Base
             
         }
         
-         $row->add(new Label('del_type' ))->setText('<i class="fa fa-truck"></i>',true)   ;  ;
+         $row->add(new Label('del_type' ))->setText('<i title="Служба доставки" class="fa fa-truck"></i>',true)   ;  ;
 
          $dtype=$doc->getHD('delivery',0) ;
        
          if($dtype==1) {
-            $row->del_type->setText('<i class="fa fa-walking"></i>',true)   ;
+            $row->del_type->setText('<i title="Самовивіз" class="fa fa-walking"></i>',true)   ;
          }
          if($dtype==2) {
-            $row->del_type->setText('<i class="fa fa-bicycle"></i>',true)   ;
+            $row->del_type->setText('<i  title="Кур`єр" class class="fa fa-bicycle"></i>',true)   ;
          }
     
     
@@ -241,13 +241,13 @@ class OrderList extends \App\Pages\Base
         $row->add(new Label('state', $stname));
      //   $row->state->setText('<span class="badge  text-bg-secondary">' . $stname . '</span>', true);
         if ($doc->state == Document::STATE_NEW || $doc->state == Document::STATE_WAIT ) {
-            $row->state->setText('<span class="badge  text-bg-primary">' . $stname . '</span>', true);
+            $row->state->setText('<span class="badge  text-bg-info">' . $stname . '</span>', true);
         }
         if ($doc->state == Document::STATE_READYTOSHIP || $doc->state == Document::STATE_INSHIPMENT || $doc->state == Document::STATE_DELIVERED) {
             $row->state->setText('<span class="badge  text-bg-success">' . $stname . '</span>', true);
         }
         if ($doc->state == Document::STATE_INPROCESS) {
-            $row->state->setText('<span class="badge  text-bg-success">' . $stname . '</span>', true);
+            $row->state->setText('<span class="badge  text-bg-primary">' . $stname . '</span>', true);
         }
 
         if ($doc->state == Document::STATE_EDITED || $doc->state == Document::STATE_CANCELED) {

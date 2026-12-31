@@ -118,12 +118,13 @@ class Order extends Base
          
 
         foreach ($this->basketlist as $id=>$product) {
-
-            if (!is_numeric($product->quantity)) {
+            $qty  = doubleval($product->quantity) ;
+            if ( !($qty >0) ) {
 
                 $this->setWarn('Невірна кількість');
-                break;
+                
             }
+           
             $item = \App\Entity\Item::load($product->item_id);
          
             $product->price = $item->getPriceEx( ['quantity'=> $product->quantity,'customer'=> $this->c->customer_id ??0] )  ;     
@@ -202,14 +203,25 @@ class Order extends Base
             $this->setError("Виберіть оплату");
             return;
         }
+        if ( count($this->basketlist )==0 ) {
 
+                $this->setError('Порожній кошик');
+                returm;
+        }       
+        foreach ($this->basketlist as $product) {
+            
+            $qty  = doubleval($product->quantity) ;
+            if ( !($qty >0) ) {
 
-
-        if (strlen($phone) != \App\Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+                $this->setError('Невірна кількість');
+                returm;
+            }
+        }
+        $chp=\App\Util::checkPhone($phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
         }
-
         if ($this->_tvars["isfood"] && $time < (time() + 1800)) {
             $this->setError("Невірний час доставки");
             return;
@@ -342,11 +354,9 @@ class Order extends Base
           //  $this->orderid = intval(preg_replace('/[^0-9]/', '', $order->document_number));
             $order->updateStatus(Document::STATE_NEW);
 
-            if ($shop['ordertype'] == 1) {  //Кассовый чек
-             //   $order->updateStatus(Document::STATE_EXECUTED);
-            } else {
-             //   $order->updateStatus(Document::STATE_INPROCESS);
-            }
+            if ($shop['ordertype'] == 0) {  
+                $order->updateStatus(Document::STATE_WAIT);
+            }  
 
             /*
             if ($shop['ordertype'] == 2) {  //уведомление  в арм  кухни

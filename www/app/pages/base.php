@@ -18,10 +18,11 @@ use Zippy\Binding\PropertyBinding as Bind;
 
 class Base extends \Zippy\Html\WebPage
 {
+    public $user_id = 0;
     public $branch_id = 0;
     public $_pritems=[] ;
     protected $_printitems = [];
-   
+    
 
     public function __construct( ) {
         global $_config;
@@ -36,7 +37,9 @@ class Base extends \Zippy\Html\WebPage
             App::Redirect("\\App\\Pages\\Userlogin");
             return;
         }
-       
+        
+        $this->user_id = $user->user_id ;
+        
         //миграция  данных
         if(  Session::getSession()->migrationcheck != true && ($this instanceof \App\Pages\Update)==false) {
             H::migration() ;
@@ -271,14 +274,9 @@ class Base extends \Zippy\Html\WebPage
 
         $this->_tvars["darkmode"] = $user->darkmode == 1 ?"dark":"light";
         $this->_tvars["darkmodecss"] = $user->darkmode == 1 ?true:false;
-     
-
-    
-      
+        
         $this->_tvars["scalescript"] = $user->scalescript  ;
-
-       
-
+ 
         //для скрытия блока разметки  в  шаблоне страниц
         $this->_tvars["hideblock"] = false;
 
@@ -295,9 +293,7 @@ class Base extends \Zippy\Html\WebPage
                   \App\Session::getSession()->lastcron = time();
               }         
         }
-        
-          
-    
+     
     }
 
     public function LogoutClick($sender) {
@@ -1171,7 +1167,7 @@ class Base extends \Zippy\Html\WebPage
 
     }
 
-    //todo проерка  контрагента
+    
     public function getPriceByQty($args, $post=null) {
         $item = \App\Entity\Item::load((int)$args[0]) ;
         $args[1] = str_replace(',', '.', $args[1]) ;

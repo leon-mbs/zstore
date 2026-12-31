@@ -64,14 +64,14 @@ class Shahmatka extends \App\Pages\Base
         
         $sql="CREATE TABLE if not exists acc_entry_tmp (
           id int NOT NULL AUTO_INCREMENT,
-          accdt varchar(5)  NULL,
-          accct varchar(5)  NULL,
-          amount decimal(12, 2) NOT NULL,
+          accdt varchar(5) default NULL,
+          accct varchar(5) default NULL,
+          amount decimal(12, 2)  default NULL,
+          user_id int default 0,
           PRIMARY KEY (id)
         ) ENGINE=MEMORY DEFAULT CHARSET=utf8  ";
         $conn->Execute($sql);
-        $conn->Execute("delete from acc_entry_tmp");
-        
+     
         $from_ = $this->filter->from->getDate();
         $to_ = $this->filter->to->getDate();
        
@@ -82,9 +82,10 @@ class Shahmatka extends \App\Pages\Base
         $bc = \App\ACL::getBranchConstraint();
         if (strlen($bc) > 0) {
             $w .= " and " . $bc  ;
-        }       
-        $sql =" INSERT  INTO  acc_entry_tmp (accdt,accct,amount)   
-                select accdt,accct, coalesce( SUM(amount),0) as am FROM acc_entry_view where {$w}  GROUP  by  accdt,accct ";
+        }   
+
+        $sql =" INSERT  INTO  acc_entry_tmp (accdt,accct,amount,user_id)   
+                select accdt,accct, coalesce( SUM(amount),0) as am,{$this->user_id} FROM acc_entry_view where {$w}  GROUP  by  accdt,accct ";
                 
         $conn->Execute($sql);
          
@@ -125,7 +126,7 @@ class Shahmatka extends \App\Pages\Base
                $acc_dt = $conn->qstr($acc . '%');
                $acc_ct = $conn->qstr($acc2 . '%');
 
-               $sql = "select coalesce(sum(amount),0) from   acc_entry_tmp where   accdt like {$acc_dt} and  accct like {$acc_ct} "  ;
+               $sql = "select coalesce(sum(amount),0) from   acc_entry_tmp where user_id={$this->user_id} and accdt like {$acc_dt} and  accct like {$acc_ct} "  ;
 
                $am = $conn->GetOne($sql);
                 
@@ -144,7 +145,7 @@ class Shahmatka extends \App\Pages\Base
             'cols' => count($acclist) +2
         );
    
-        $conn->Execute("drop TABLE if   exists acc_entry_tmp");  
+        $conn->Execute("delete from   acc_entry_tmp where user_id={$this->user_id}");  
      
         $report = new \App\Report('report/shahmatka.tpl');
 

@@ -191,7 +191,7 @@ class Orders extends \App\Pages\Base
             $tlist = array();
             foreach ($shoporder->_products_ as $product) {
                 //ищем по артикулу
-                if (strlen($product['sku']) == 0) {
+                if (strlen($product['sku']??'') == 0) {
                     continue;
                 }
                 $code = Item::qstr($product['sku']);
@@ -343,12 +343,13 @@ class Orders extends \App\Pages\Base
         
       
         $store = $this->_m->storeid;
-  
+        
         $allowminus = \App\System::getOption("common", "allowminus");
 
         if ($allowminus != 1) {
             foreach ($this->_neworders as $shoporder) {
-
+                if(!$shoporder->ch ) continue;
+                
                 foreach ($shoporder->_products_ as $product) {
                     //ищем по артикулу
                     if (strlen($product['sku']) == 0) {
@@ -366,7 +367,7 @@ class Orders extends \App\Pages\Base
 
                     $qty = $tovar->getQuantity($store);
                     if ($qty < $tovar->quantity) {
-                        $this->setError("На складі всього ".\App\Helper::fqty($qty)." ТМЦ {$tovar->itemname}. Списання у мінус заборонено");
+                        $this->setWarn("На складі всього ".\App\Helper::fqty($qty)." ТМЦ {$tovar->itemname}. Списання у мінус заборонено");
                         return;
                     }
                 }
@@ -378,7 +379,7 @@ class Orders extends \App\Pages\Base
 
             $i = 0;
             foreach ($this->_neworders as $shoporder) {
-
+                if(!$shoporder->ch ) continue;
 
                 $neworder = Document::create('TTN');
                 $neworder->document_date = time();

@@ -40,11 +40,9 @@ class Main extends Base
        
         $ret['allowed']   =  (($user->dashboard ==1 ) ||  ($user->rolename=='admins') );
         $ret['usesnumberdate']   =  $options['usesnumber']  == 2;
-  
-         
-     
- 
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+        
+        return $this->jsonOK($ret) ;
+      
        
     }
     public function info() {
@@ -71,15 +69,14 @@ class Main extends Base
             $brf = " and branch_id in ({$brids}) ";
         } 
         
-         $sql = " select coalesce(count(*),0) as cnt  from  documents_view d where  meta_name in ('Order','ServiceAct')  
-         {$br}   and d.state in (7,8,21,16)      ";
+         $sql = " select coalesce(count(*),0) as cnt  from  documents d where  1=1  {$br}        ";
 
-         $ret['biorders']  = $conn->GetOne($sql);
+         $ret['bidocs']  = intval( $conn->GetOne($sql) );
 
         $sql = " SELECT coalesce( SUM( qty * partion),0)  from store_stock where {$cstr} item_id in (select item_id from items where  disabled<>1) ";
         
                  
-        $ret['biitemscnt']= H::fa($conn->GetOne($sql));
+        $ret['biitemscnt']= intval($conn->GetOne($sql));
         
         $cust_acc_view = \App\Entity\CustAcc::get_acc_view()  ;
         
@@ -88,28 +85,25 @@ class Main extends Base
         $sum = doubleval($conn->GetOne($sql));
         $sql = "SELECT COALESCE( SUM(   a.b_active - a.b_passive    ) ,0) AS d   FROM {$cust_acc_view} a where  a.b_active > a.b_passive   ";
         $sum += doubleval($conn->GetOne($sql));
-        $ret['bicredit'] = H::fa($sum);
+        $ret['bicredit'] = intval($sum);
 
         //ожидается  оплата
         $sql = "SELECT COALESCE( SUM( a.s_passive -  a.s_active      ) ,0) AS d   FROM {$cust_acc_view}  a where  a.s_active < a.s_passive   ";
         $sum = doubleval($conn->GetOne($sql));
         $sql = "SELECT COALESCE( SUM(  a.b_passive -  a.b_active      ) ,0) AS d   FROM {$cust_acc_view}  a where  a.b_active < a.b_passive   ";
         $sum += doubleval($conn->GetOne($sql));
-        $ret['bidebet'] = H::fa($sum);
+        $ret['bidebet'] = intval($sum);
 
 
         $sql = "select coalesce(sum(amount),0)  from paylist_view where  paytype <=1000 and mf_id  in (select mf_id  from mfund where detail not like '%<beznal>1</beznal>%' {$brf})";
 
-        $ret['binal']  = H::fa($conn->GetOne($sql));
+        $ret['binal']  =intval($conn->GetOne($sql));
         $sql = "select coalesce(sum(amount),0)  from paylist_view where  paytype <=1000 and mf_id  in (select mf_id  from mfund where detail like '%<beznal>1</beznal>%' {$brf})";
-        $ret['bibeznal'] = H::fa($conn->GetOne($sql));
+        $ret['bibeznal'] = intval($conn->GetOne($sql));
 
      
-     
-     
- 
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+        return $this->jsonOK($ret) ;
+
     }
  
     public function loadraph($args) {
@@ -270,8 +264,8 @@ class Main extends Base
     
         $ret['ts'] =  $ts;
         
-       return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+     
     }   
     
     //мои документы
@@ -317,8 +311,8 @@ class Main extends Base
       $ret['rows']    =  Document::findCnt("1=1   {$br}  and   user_id={$user->user_id}" )  ;;
       $ret['docs']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+      
     }
      
     //последние документы
@@ -367,7 +361,7 @@ class Main extends Base
       $ret['rows']    =  Document::findCnt("1=1   {$br}  and  document_date >= " . $dt )  ;;
       $ret['docs']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+        return $this->jsonOK($ret) ;
        
     }
 
@@ -438,7 +432,7 @@ class Main extends Base
       $ret['rows']    =  $cnt;
       $ret['items']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
+         return $this->jsonOK($ret) ;
        
     }
  
@@ -496,8 +490,8 @@ class Main extends Base
       $ret['rows']    =  Stock::findCnt(" {$cstr}   qty > 0 and sdate is not null  and sdate <  ADDDATE( now(), INTERVAL 7 day)  ");
       $ret['items']    = $data;
       
-      return json_encode($ret, JSON_UNESCAPED_UNICODE);
-       
+         return $this->jsonOK($ret) ;
+      
     }
       
      

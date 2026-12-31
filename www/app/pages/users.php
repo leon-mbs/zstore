@@ -90,7 +90,7 @@ class Users extends \App\Pages\Base
         $this->listpan->setVisible(false);
         $this->editpan->setVisible(true);
 
-        $this->_tvars['otpcode']  = false; //todo
+        $this->_tvars['otpcode']  = false;  
         
         $this->user = $sender->getOwner()->getDataItem();
          
@@ -129,11 +129,12 @@ class Users extends \App\Pages\Base
         $this->user->email = $this->editpan->editform->editemail->getText();
         $this->user->phone = $this->editpan->editform->editphone->getText();
         $this->user->userlogin = $this->editpan->editform->editlogin->getText();
-        
-        if (strlen($this->user->phone) > 0 && strlen($this->user->phone) != \App\Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона має бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($this->user->phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }      
+      
        
         if ($emp != null && $this->user->userlogin != $emp->login) {
             $emp->login = $this->user->userlogin;

@@ -30,6 +30,18 @@ class UserProfile extends Base
         }
         $this->c  = Customer::load($id);
 
+        $ad=  $this->c->getDiscountDesc();      
+        if($ad == '') {
+           $b = $this->c->getBonus() ;
+           if($b > 0) {
+               $ad = "Нараховані бонуси: {$b}";
+           }
+        }
+        $this->add(new Label('actiondesc', $ad ))->setVisible($ad !='');
+       
+        
+        
+        
         $form = new Form('profileform');
         $form->onSubmit($this, 'onsubmit');
         $form->add(new TextInput('email', $this->c->email));
@@ -59,10 +71,12 @@ class UserProfile extends Base
         $this->c->firstname = $sender->firstname->getText();
         $this->c->lastname = $sender->lastname->getText();
         $this->c->customer_name = $this->c->firstname.' '.$this->c->lastname;
-        if (strlen($this->c->phone) > 0 && strlen($this->c->phone) != H::PhoneL()) {
-            $this->setError("Довжина номера телефона повинна бути ".\App\Helper::PhoneL()." цифр");
+        $chp=\App\Util::checkPhone($this->c->phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
+        }       
+    
         if (!$this->isError()) {
 
             $this->c->save();

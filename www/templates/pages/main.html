@@ -12,57 +12,63 @@
   {{={| |}=}}   
     
         <div class="container-fluid"  id="vapp" >
-            <div v-show="allowed" class="row mb-4 "  >
-            <div class="col-6 col-sm-4 col-lg-2 col-xxl-1">
+            <div v-show="allowed" class="row mb-4   "  >
+
+           <div class="col-6 col-sm-4 col-lg-2     ">
                <div class="info-box bg-primary text-white">
                   <div class="inner">
-                    <h4>{{biorders}}</h4>
-                    <p>Замовлень</p>
+                    <h5>Готiвка</h5>
+                    <h3>{{binal}}</h3>
+                   
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
+           <div class="col-6 col-sm-4 col-lg-2     ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h5>Безготiвка</h5>
+                    <h3>{{bibeznal}}</h3>
+                    
+                  </div>
+             </div>
+            </div>
+           <div class="col-6 col-sm-4 col-lg-2   ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h5>Кред. борг</h5>
+                    <h3>{{bicredit}}</h3>
+                    
+                  </div>
+             </div>
+            </div>
+
+          <div class="col-6 col-sm-4 col-lg-2    ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h5>Деб. борг</h5>
+                    <h3>{{bidebet}}</h4>
+                    
+                  </div>
+             </div>
+            </div>
+              <div class="col-6 col-sm-4 col-lg-2   ">
+               <div class="info-box bg-primary text-white">
+                  <div class="inner">
+                    <h5>Документів</h5>
+                    <h3>{{bidocs}}</h3>
+                    
+                  </div>
+             </div>
+            </div>
+           <div class="col-6 col-sm-4 col-lg-2     ">
                <div class="info-box bg-primary  text-white">
                   <div class="inner">
-                    <h4>{{biitemscnt}}</h4>
-                    <p>ТМЦ   (на суму)</p>
+                    <h5>ТМЦ   (на суму)</h5>
+                    <h3>{{biitemscnt}}</h3>
+                    
                   </div>
              </div>
             </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{binal}}</h4>
-                    <p>Готiвка</p>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{bibeznal}}</h4>
-                    <p>Безготiвка</p>
-                  </div>
-             </div>
-            </div>
-           <div class="col-6 col-sm-4 col-lg-2  col-xxl-1 ">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{bicredit}}</h4>
-                    <p>Кред. борг</p>
-                  </div>
-             </div>
-            </div>
-
-          <div class="col-6 col-sm-4 col-lg-2   col-xxl-1">
-               <div class="info-box bg-primary text-white">
-                  <div class="inner">
-                    <h4>{{bidebet}}</h4>
-                    <p>Деб. борг</p>
-                  </div>
-             </div>
-            </div>
-
       
 
         </div>  
@@ -80,7 +86,7 @@
               <input v-model="period" value="12"  type="radio" class="btn-check" name="btnradio" id="btnradio12"        >
               <label class="btn btn-sm btn-outline-primary" for="btnradio12">12 місяців</label>
             </div>
-              <span id="loader" style="display: none;"   class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              <span id="loader"    class="spinner-border spinner-border-sm" aria-hidden="true"></span>
  
          </div>
           <div class="row">
@@ -284,7 +290,7 @@
       
       data() { return {
          
-          biorders: '-'   ,
+          bidocs: '-'   ,
           biitemscnt: '-' ,
           binal: '-' ,
           bibeznal: '-' ,
@@ -397,7 +403,7 @@
                   {
                        
       
-                      this.biorders =  data.biorders
+                      this.bidocs =  data.bidocs
                       this.biitemscnt =  data.biitemscnt
                       this.binal =  data.binal
                       this.bibeznal =  data.bibeznal
@@ -416,9 +422,7 @@
             
                   callPM('init',null, null,(data)=> 
                   {
-         
-      
-                    
+                     
                       this.allowed =  data.allowed
                       this.usesnumberdate =  data.usesnumberdate
                      
@@ -432,9 +436,7 @@
                           this.loadt(   );    
                       }                          
                          
-                        
-                         
-                      
+                       
                   });            
 
                    

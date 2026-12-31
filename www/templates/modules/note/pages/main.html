@@ -19,7 +19,7 @@
    <div class="row" id="vapp">
      <div class="  col-12" >
        <div class="row">
-         <div class="col-md-4 col-12">
+         <div class=" col-12 col-md-4">
                    <div class=" mb-1" style="height:30px;">
                        <a v-on:click.prevent="onNewNode"    v-show="selectedNode != null"  class="btn btn-primary btn-sm me-2"             ><i class="fa fa-plus-circle"></i> Новий вузол</a>
                        <a v-on:click.prevent="onEditNode"   v-show="selectedNode != null && selectedNode.pid > 0" title="Редагувати вузол" class=" me-2" ><i  class="fa fa-edit"></i></a>
@@ -32,7 +32,7 @@
                    
 
         </div>        
-         <div class="col-md-8 col-12" v-show="selectedNode != null">
+         <div class=" col-12 col-md-8" v-show="selectedNode != null">
              <div class="row">
                <div class="col-md-5 col-12">
                     <div class=" mb-1" style="height:30px;">
@@ -65,7 +65,7 @@
                    </tr>
                    </table>
               </div>        
-               <div class="col-md-7 col-12" v-show="selectedTopic != null">
+               <div class="col-md-7 col-12 mt-2" v-show="selectedTopic != null">
                     <div   class="row">
                         <div class="col-12">
                           <div v-html="topicData"></div>     
@@ -106,7 +106,7 @@
                     <hr>
                 </div>
 
-                <div class="col-sm-12">
+                <div class="col-12">
                   
                         <div class="nawbar">
                             <form    >
@@ -448,13 +448,12 @@
             },
                 
             onTopic:function(t){    //завантаження  топіку
-                   console.log(this.selectedNode)
+                  
                    this.selectedTopic = t
                
-                   callPageMethod('loadTopic',[t.topic_id, this.selectedNode.id], null,(data)=> 
+                   callPM('loadTopic',[t.topic_id, this.selectedNode.id], null,(data)=> 
                    {    
-                      data = JSON.parse(data)
-                     
+                       
                       this.topicData = data.detail
                       this.isPublic = data.ispublic  
                       this.topicTags = data.tags

@@ -167,11 +167,12 @@ class UserProfile extends \App\Pages\Base
         $this->user->pagesize = $sender->pagesize->getValue();
         $this->user->mainpage = $sender->mainpage->getValue();
         $this->user->usemobileprinter = $this->profileform->usemobileprinter->isChecked() ? 1 : 0;
-        if (strlen($this->user->phone) > 0 && strlen($this->user->phone) != \App\Helper::PhoneL()) {
-            $this->setError("Довжина номера телефона має бути ".\App\Helper::PhoneL()." цифр");
+    
+        $chp=\App\Util::checkPhone($this->user->phone) ;
+        if ($chp !='') {
+            $this->setError($chp);
             return;
-        }
-   
+        }  
         $this->user->save();
         $this->setSuccess('Збережено');
         System::setUser($this->user);

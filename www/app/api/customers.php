@@ -11,7 +11,7 @@ class customers extends JsonRPC
     public function list() {
         $list = array();
 
-        foreach (Customer::findYield('', 'customer_name') as $cust) {
+        foreach (Customer::findYield('status=0', 'customer_name') as $cust) {
 
             $c = array(
                 'customer_id'   => $cust->customer_id,
@@ -20,7 +20,7 @@ class customers extends JsonRPC
                 'email'         => $cust->email,
                 'city'          => $cust->city,
                 'type'          => $cust->type,
-                'country'       => $cust->country,
+            
                 'address'       => $cust->address,
                 'description'   => base64_encode($cust->comment)
             );
@@ -42,7 +42,7 @@ class customers extends JsonRPC
         $cust->customer_name = $args['customer_name'];
         $cust->phone = $args['phone'];
         $cust->email = $args['email'];
-        $cust->city = $args['city'];
+      
         $cust->type = $args['type'];
         $cust->address = $args['address'];
         $cust->comment = base64_encode($args['description']);

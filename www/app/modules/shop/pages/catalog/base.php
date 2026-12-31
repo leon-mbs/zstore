@@ -33,7 +33,7 @@ class Base extends \Zippy\Html\WebPage
 
             if ($arr[0] > 0 && $arr[1] === md5($arr[0] . '_' . Helper::getSalt())) {
                 $customer = \App\Entity\Customer::load($arr[0]);
-                \App\System::setCustomer($customer->customer_id)  ;
+                \App\System::setCustomer($customer->customer_id??0)  ;
                 \App\System::getSession()->custname = $customer->customer_name;
 
             }

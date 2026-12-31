@@ -831,7 +831,7 @@ class SerList extends \App\Pages\Base
          $code=$form->fcode->getText();
          $name=$form->fname->getText();
       
-         $r= new \app\DataItem()  ;
+         $r= new \App\DataItem()  ;
          $r->code = $code;
          $r->name = $name;
          $r->val = "";
@@ -857,7 +857,7 @@ class SerList extends \App\Pages\Base
          $code=$form->scode->getText();
          $name=$form->sname->getText();
       
-         $r= new \app\DataItem()  ;
+         $r= new \App\DataItem()  ;
          $r->code = $code;
          $r->name = $name;
          $this->_stlist[$code]= $r;

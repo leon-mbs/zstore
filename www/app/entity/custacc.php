@@ -218,7 +218,8 @@ class CustAcc extends \ZCL\DB\Entity
           s_passive decimal (11,2) , 
           b_active decimal (11,2) , 
           b_passive decimal (11,2) , 
-        
+          user_id int default 0,
+  
    
           KEY (customer_id),
           PRIMARY KEY (id)
@@ -247,7 +248,8 @@ class CustAcc extends \ZCL\DB\Entity
                  ";
         $conn->Execute($sql);
                
-        return "cust_acc_view_tmp";
+        return "   cust_acc_view_tmp ";
+      //todo раскоментировать через пару  обновлений  return " ( select * from  cust_acc_view_tmp where user_id{$this->user_id} )";
         
     }
         
