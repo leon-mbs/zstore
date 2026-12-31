@@ -198,7 +198,7 @@
         <form class="row" zippy="customerdetail" method="post">
             <h4>&nbsp; Редагувати  </h4>
             <div class="w-100"></div>
-            <div class="col-12 col-md-4 ">
+            <div class="col-12 col-md-4 col-xl-3 ">
 
                 <div class="mb-2">
                     <label for="editcustomername">Назва</label>
@@ -210,19 +210,19 @@
 
                 <div class="mb-2">
                     <label for="editemail">E-Mail</label>
-                    <input type="email"  class="form-control" zippy="editemail"/>
+                    <input  style="width:300px" type="email"  class="form-control" zippy="editemail"/>
                 </div>
                 <div class="mb-2">
                     <label for="editphone">Телефон</label>
-                    <input pattern="[0-9()\+\s]+" class="form-control" zippy="editphone"/>
+                    <input style="width:300px" pattern="[0-9()\+\s]+" class="form-control" zippy="editphone"/>
                 </div>
                 <div class="mb-2">
                     <label for="editviber">Viber</label>
-                    <input class="form-control" zippy="editviber"/>
+                    <input style="width:300px" class="form-control" zippy="editviber"/>
                 </div>
                 <div class="mb-2">
                     <label for="edittelega">Телеграм</label>
-                    <input class="form-control" zippy="edittelega"/>
+                    <input style="width:300px" class="form-control" zippy="edittelega"/>
                 </div>
 
 
@@ -269,12 +269,23 @@
                         <option value="0">Не обрано</option>
                     </select>
                 </div>
-            
-                <div class="form-check">
-                    <input zippy="editnosubs" type="checkbox" class="form-check-input">
-                    <label class="form-check-label" for="editnosubs">Не враховувати в підписках</label>
+                 <div class="mb-2">
+                        <label for="editpricetype">Тип ціни</label>
+                        <select class="form-select" zippy="editpricetype">
+                         <option value="none">Не обрано</option>                         </select>
+                         <small>Для підстановки в  накладних<small>
+                    </div>  
+                <div class="mb-2">
+                    <label for="editedrpou">ЄДРПОУ</label>
+                    <input style="width:200px" value="0" class="form-control"   zippy="editedrpou">
                 </div>
+
                 <div class="form-check">
+                    <input zippy="editjurid" type="checkbox" class="form-check-input">
+                    <label class="form-check-label" for="editjurid">Юр. особа</label>
+                </div>
+                 
+                <div class="form-check  my-4">
                     <input zippy="editdisabled" type="checkbox" class="form-check-input">
                     <label class="form-check-label" for="editdisabled">Більше не використовується</label>
                 </div>        
@@ -282,7 +293,7 @@
        
             </div>
 
-            <div class="col-12 col-md-4 ">
+            <div class="col-12 col-md-4  col-xl-3">
                 {{^leadmode}}  
                 {{#hideblock}}
                 <div class="mb-2">
@@ -304,22 +315,9 @@
                     <input class="form-control" zippy="editaddressdel"/>
                 </div>
 
-                <div class="mb-2">
-                    <label for="editedrpou">ЄДРПОУ</label>
-                    <input value="0" class="form-control"   zippy="editedrpou">
-                </div>
-
-                <div class="form-check">
-                    <input zippy="editjurid" type="checkbox" class="form-check-input">
-                    <label class="form-check-label" for="editjurid">Юр. особа</label>
-                </div>
+              
                 
-           <div class="mb-2">
-                        <label for="editpricetype">Тип ціни</label>
-                        <select class="form-select" zippy="editpricetype">
-                         <option value="none">Не обрано</option>                         </select>
-                         <small>Для підстановки в  накладних<small>
-                    </div>         
+                 
                 
                 {{/leadmode}} 
                 
@@ -337,9 +335,30 @@
                <div class="form-check">
                     <input zippy="editallowedshop" type="checkbox" class="form-check-input">
                     <label class="form-check-label" for="editallowedshop"   data-label="editallowedshop">Дозвіл на перегляд онлайн каталогу</label>
+                     <small>Якщо доступ в каталог по логіну</small>
                 </div>        
                 {{/shop}}  
+                <div class="form-check">
+                    <input zippy="editnosubs" type="checkbox" class="form-check-input">
+                    <label class="form-check-label" for="editnosubs">Не враховувати в підписках</label>
+                </div>  
                                
+                <div class="mb-2">
+                    <label for="editcomment">Дозволи на оозсилки </label>
+                    <div class="form-check">
+                      <input zippy="editadspush" type="checkbox" class="form-check-input">
+                      <label class="form-check-label" for="editadspush"> push повідомлення</label>
+                    </div>      
+                  <div class="form-check">
+                      <input zippy="editadssms" type="checkbox" class="form-check-input">
+                      <label class="form-check-label" for="editadssms">SMS/Viber</label>
+                    </div>      
+                  <div class="form-check">
+                      <input zippy="editadsemail" type="checkbox" class="form-check-input">
+                      <label class="form-check-label" for="editadsemail">Розсилка  по  e-mail</label>
+                    </div>      
+                 
+               </div> 
                 <div class="mb-2">
                     <label for="editcomment">Примітка</label>
                     <textarea style="height:100px" class="form-control" zippy="editcomment"></textarea>

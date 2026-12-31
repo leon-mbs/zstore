@@ -10,8 +10,8 @@ use App\Entity\User;
  */
 class System
 {
-    public const CURR_VERSION = "8.3.0"; // текущая  версия
-    public const PREV_VERSION = "8.2.12"; // предыдущая версия (для отката кода в случае  проблем)
+    public const CURR_VERSION = "8.3.1"; // текущая  версия
+    public const PREV_VERSION = "8.3.0"; // предыдущая версия (для отката кода в случае  проблем)
     public const REQUIRED_DB  = "8.3.0"; // требуемая  версия  структуры БД
      
 

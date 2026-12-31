@@ -110,6 +110,9 @@ class CustomerList extends \App\Pages\Base
         $this->customerdetail->add(new CheckBox('editallowedshop'))->setVisible( ($shop["uselogin"]??0) == 1);
         $this->customerdetail->add(new CheckBox('editnosubs'));
         $this->customerdetail->add(new CheckBox('editdisabled'));
+        $this->customerdetail->add(new CheckBox('editadspush'));
+        $this->customerdetail->add(new CheckBox('editadssms'));
+        $this->customerdetail->add(new CheckBox('editadsemail'));
 
 
         $this->customerdetail->add(new TextArea('editcomment'));
@@ -345,6 +348,9 @@ class CustomerList extends \App\Pages\Base
         $this->customerdetail->editallowedshop->setChecked($this->_customer->allowedshop == 1);
         $this->customerdetail->editdisabled->setChecked($this->_customer->status == 1);
         $this->customerdetail->editjurid->setChecked($this->_customer->jurid);
+        $this->customerdetail->editadspush->setChecked($this->_customer->adspush);
+        $this->customerdetail->editadssms->setChecked($this->_customer->adssms);
+        $this->customerdetail->editadsemail->setChecked($this->_customer->adsemail);
         $this->customerdetail->editisholding->setChecked($this->_customer->isholding);
         
         $this->customerdetail->edittags->setTags(\App\Entity\Tag::getTags(\App\Entity\Tag::TYPE_CUSTOMER,(int)$this->_customer->customer_id));
@@ -425,6 +431,9 @@ class CustomerList extends \App\Pages\Base
             $this->_customer->status = $this->customerdetail->editdisabled->isChecked() ? 1 : 0;
         }
         $this->_customer->jurid = $this->customerdetail->editjurid->isChecked() ? 1 : 0;
+        $this->_customer->adspush = $this->customerdetail->editadspush->isChecked() ? 1 : 0;
+        $this->_customer->adssms = $this->customerdetail->editadssms->isChecked() ? 1 : 0;
+        $this->_customer->adsemail = $this->customerdetail->editadsemail->isChecked() ? 1 : 0;
         $this->_customer->nosubs = $this->customerdetail->editnosubs->isChecked() ? 1 : 0;
         $this->_customer->allowedshop = $this->customerdetail->editallowedshop->isChecked() ? 1 : 0;
 

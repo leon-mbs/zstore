@@ -75,6 +75,10 @@ class Customer extends \ZCL\DB\Entity
         $this->detail .= "<nppointref><![CDATA[{$this->nppointref}]]></nppointref>";
         $this->detail .= "<nppointname><![CDATA[{$this->nppointname}]]></nppointname>";
         $this->detail .= "<custitemcode>{$this->custitemcode}</custitemcode>";
+        $this->detail .= "<adsemail>{$this->adsemail}</adsemail>";
+        $this->detail .= "<adssms>{$this->adssms}</adssms>";
+        $this->detail .= "<adspush>{$this->adspush}</adspush>";
+      
         if($this->df > 0) {
            $this->detail .= "<df>{$this->df}</df>";
         }
@@ -123,6 +127,10 @@ class Customer extends \ZCL\DB\Entity
         $this->nppointref = (string)($xml->nppointref[0]);
         $this->nppointname = (string)($xml->nppointname[0]);
         $this->custitemcode = (string)($xml->custitemcode[0]);
+       
+        $this->adspush = (int)($xml->adspush[0]);
+        $this->adssms = (int)($xml->adssms[0]);
+        $this->adsemail = (int)($xml->adspush[0]);
         $this->df = (int)($xml->df[0]);
 
         $this->createdon = strtotime($this->createdon ?? '');
