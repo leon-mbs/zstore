@@ -39,7 +39,7 @@
 
     </head>
     <body class="bg-body-tertiary"  data-bs-theme="light">
-        <div class="  wrapper">
+        <div class="  container-fluid">
         
        <nav class="  navbar navbar-expand-lg bg-body ">
        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topnavbar" aria-controls="topnavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -161,31 +161,36 @@
                      
         <main class="main mb-4" >
              
-           <div class="content">
-       
-              <div class="container-fluid"> 
+            
                 
                     <childpage/>
-                
-            </div>
-            </div>
+              
        </main>
-
+        
              
-            <footer class="footer    shop-footer mt-4 " data-bs-theme="dark">
-                <div class=" ">
-                    <div class="row">
+            <footer class="footer    shop-footer mt-4 " >
+                   <div class="container">
+
+                    <div class="row   "  >
                         
-                        <div  class="col-12 text-center mt-2 mb-2">
-                                <a href="https://zippy.com.ua/" target="_blank"> Zippy CRM</a> 
-                             &nbsp;&nbsp;&nbsp;
-                               <a href="/"  >Каталог</a>  
-                             &nbsp;&nbsp;&nbsp;
-                           <a href="/admin" target="_blank">Адмін панель</a>  
+                        <div  class="col-12   d-flex justify-content-center">
+                                 <a href="/"  >Каталог</a>  
+                           
+                           <a class="ms-4" href="/admin" >Адмін панель</a>  
                         </div>
+
+              <div  class="col-12   d-flex justify-content-center">
+                             <span style="font-size:smaller"> Виконано на   <a href="ttps://zippy.com.ua/" target="_blank"> Zippy CRM</a> </span>
+                           
+                        </div>
+                         
+                        
                     </div>
-                </div>
+                  </div>
+                
             </footer>
+            
+              
         </div>
 
         <script>
